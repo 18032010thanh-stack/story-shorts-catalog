@@ -44,7 +44,7 @@ export function stage(f:number):Stage{
   kid([8.4,0,6.9],[[0,'lookSide','surprised'],[60,'laugh','grin'],[110,'think','neutral']]);
   break;
  case 'townPanic':
-  kid(travel(10.9,7.05,15,7.05,0,s.len-1),[[0,'walk','worried']],{pace:1.2});
+  kid(travel(10.9,8.25,15,8.25,0,s.len-1),[[0,'walk','worried']],{pace:1.2});
   at('grandma',[11,0,5.8],[[0,'lookSide','worried'],[30,'facepalm','scared'],[90,'cower','worried']]);
   at('teacher',[12.6,0,5.8],[[0,'idle','neutral'],[65,'headShake','worried'],[95,'wave','nervousGrin']]);
   at('oldman',travel(14,5.8,14.3,5.8,100,130),[[0,'lookSide','suspicious'],[100,'walk','worried'],[130,'cower','worried']]);
@@ -56,7 +56,7 @@ export function stage(f:number):Stage{
   break;
  case 'windowCheck':
   at('banker',[22,0,6.2],[[0,'holdOut','worried']],{prop:'pouchFull'});
-  kid(travel(21,7.15,23.4,7.15,0,Math.floor((s.len-10)*.55)),[[0,'walk','suspicious'],[s.len-10,'lookSide','surprised']],{pace:1.5,gaze:[23.4,1.25,4.12]});
+  kid(travel(21,6.8,23.4,7.15,15,s.len-10),[[0,'think','suspicious'],[15,'walk','suspicious'],[s.len-10,'lookSide','surprised']],{pace:1.5,gaze:[23.4,1.25,4.12]});
   break;
  case 'revealSafe':break;
  case 'bankerLie':
