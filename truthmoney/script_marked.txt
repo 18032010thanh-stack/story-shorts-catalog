@@ -1,0 +1,11 @@
+[hookTown] Một đồng xu biến mất ngay khi bà khách nói: Tôi chẳng mua gì!
+[ruleReveal] Ở thị trấn này, cứ cố tình nói dối là số tiền đang giữ biến mất sạch.
+[bakerLie] Cô bán bánh vừa cắn một miếng, lại bảo: Tôi có ăn vụng đâu!
+[bakerGone] Ba đồng xu bốc hơi. Cô há hốc miệng, còn tôi suýt bật cười.
+[copLie] Đến bác cảnh sát đang ngủ gật bên đồng hồ, bác giật mình: Tôi luôn tỉnh táo!
+[copGone] Chiếc ví rỗng tuếch. Bác lắc mạnh đến mức cái mũ lệch hẳn.
+[townPanic] Tin đồn lan khắp phố. Bà cụ bịt miệng, cô giáo vội xua tay, ai cũng né nhau.
+[bankerIntro] Chỉ ông chủ ngân hàng ôm khư khư một túi tiền, tay run như cầy sấy.
+[windowCheck] Tôi chạy tới cửa kính. [revealSafe] Bên trong, két mở toang, khay tiền trống trơn, sổ ghi rút hết tiền.
+[bankerLie] Tôi hỏi tiền ở đâu. Ông giơ túi lên, quả quyết: Tiền của mọi người vẫn nằm trong két!
+[bankerExposed] Túi xẹp lép. Ông thú nhận đã lấy tiền. Bác cảnh sát dẫn ông đi. Từ đó, cả phố bảo nhau phải nói thật.
