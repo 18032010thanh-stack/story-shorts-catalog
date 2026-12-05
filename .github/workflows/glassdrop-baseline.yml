@@ -1,0 +1,59 @@
+name: Glassdrop original 1080p baseline
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/glassdrop-baseline.yml
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      VIDEO: glassdrop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract unchanged source
+        run: |
+          test "$(git hash-object catalog-source.zip)" = de83f3a61e6b01cfb693fba9ebdda94f78d785f0
+          unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Render original full HD stills
+        working-directory: story-shorts-studio/code
+        run: |
+          mkdir -p out/baseline
+          for frame in 15 60 195 285; do
+            printf -v name 'frame-%04d' "$frame"
+            npx remotion still src/index.ts Video "out/baseline/$name.png" --frame="$frame" --image-format=png --gl=swangle --timeout=120000
+          done
+      - name: Verify dimensions and provenance
+        working-directory: story-shorts-studio/code
+        run: |
+          python - <<'PY'
+          import pathlib, struct, hashlib, json, os
+          p = pathlib.Path('out/baseline')
+          result = []
+          for frame in (15,60,195,285):
+              f = p / f'frame-{frame:04d}.png'
+              data = f.read_bytes()
+              assert data[:8] == b'\x89PNG\r\n\x1a\n'
+              w,h = struct.unpack('>II', data[16:24])
+              assert (w,h)==(1080,1920), (f,w,h)
+              result.append(dict(file=f.name,frame=frame,time_seconds=frame/30,width=w,height=h,sha256=hashlib.sha256(data).hexdigest()))
+          assert len(list(p.glob('*.png')))==4
+          (p/'manifest.json').write_text(json.dumps(dict(video='glassdrop',composition='Video',fps=30,commit=os.environ['GITHUB_SHA'],source_blob='de83f3a61e6b01cfb693fba9ebdda94f78d785f0',gl='swangle',frames=result),indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glassdrop-original-baseline-1080p
+          path: story-shorts-studio/code/out/baseline/
+          if-no-files-found: error
+          retention-days: 14
