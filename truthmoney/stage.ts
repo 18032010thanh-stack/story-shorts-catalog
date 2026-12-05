@@ -66,7 +66,7 @@ export function stage(f:number):Stage{
  case 'bankerExposed':
   at('banker',travel(22,6.2,23.3,6.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'holdOut','shock'],[rel(start(165)),'slump','sheepish'],[rel(start(173)),'walk','sad']],{prop:'pouchEmpty'});
   at('cop',travel(23.35,6.2,24.65,6.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'hips','stern'],[rel(start(173)),'walk','stern']]);
-  kid(travel(23.3,6.9,21.1,7.0,0,rel(start(173))-5),[[0,'walk','neutral'],[rel(start(173))-5,'lookSide','calm']]);
+  kid(travel(23.3,6.9,24.9,7.15,0,40),[[0,'walk','neutral'],[40,'point','stern'],[rel(start(173))-5,'lookSide','calm']]);
   at('grandma',[19.7,0,6.05],[[0,'cower','worried'],[rel(start(173))+10,'cheer','happy']]);
   at('teacher',[20.1,0,7.35],[[0,'lookSide','worried'],[rel(start(173))+10,'nod','happy']]);
   break;
