@@ -21,6 +21,10 @@ jobs:
           cache-dependency-path: story-shorts-studio/code/package-lock.json
       - working-directory: story-shorts-studio/code
         run: npm ci
+      - name: Install FFmpeg and ffprobe
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
       - name: Render identical two-second samples
         working-directory: story-shorts-studio/code
         run: |
@@ -91,6 +95,7 @@ jobs:
             ffmpeg -hide_banner -loglevel error -i A-left_B-right.mp4 -vf "select=eq(n\\,$f)" -frames:v 1 "A-left_B-right-frame-$((36+f)).png"
           done
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: glassdrop-local-shading-ab
           path: story-shorts-studio/code/results/
