@@ -18,14 +18,20 @@ jobs:
             folder: characters
             count: 40
             cols: 2
+            page_size: 10
+            tile_width: 1200
           - composition: SceneCatalog
             folder: scenes
             count: 29
-            cols: 2
+            cols: 3
+            page_size: 12
+            tile_width: 960
           - composition: PoseCatalog
             folder: poses
             count: 61
-            cols: 3
+            cols: 4
+            page_size: 16
+            tile_width: 540
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q catalog-source.zip
@@ -50,12 +56,11 @@ jobs:
         run: |
           python3 -m venv .catalog-venv
           .catalog-venv/bin/pip install Pillow
-          .catalog-venv/bin/python src/catalog/sheet.py "out/${{ matrix.folder }}" "${{ matrix.count }}" "${{ matrix.cols }}"
-      - name: Upload images
-        if: always()
+          .catalog-venv/bin/python ../../scripts/catalog_contact_sheets.py "out/${{ matrix.folder }}" "out/sheets/${{ matrix.folder }}" "${{ matrix.count }}" "${{ matrix.cols }}" "${{ matrix.page_size }}" "${{ matrix.tile_width }}"
+      - name: Upload contact sheets
         uses: actions/upload-artifact@v4
         with:
           name: catalog-${{ matrix.folder }}
-          path: story-shorts-studio/code/out/${{ matrix.folder }}/
-          if-no-files-found: warn
+          path: story-shorts-studio/code/out/sheets/${{ matrix.folder }}/
+          if-no-files-found: error
           retention-days: 7
