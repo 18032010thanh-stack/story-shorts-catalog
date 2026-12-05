@@ -1,0 +1,89 @@
+name: Render 64-second story demo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/story-demo.yml
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    env:
+      VIDEO: glassdrop
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - working-directory: story-shorts-studio/code
+        run: npx tsx --tsconfig src/videos/glassdrop/tsconfig.json src/engine/check/gates.ts
+  render:
+    needs: gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      VIDEO: glassdrop
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Render segment
+        working-directory: story-shorts-studio/code
+        run: |
+          i=${{ matrix.part }}
+          start=$((i * 120))
+          end=$((start + 119))
+          if [ "$end" -gt 1908 ]; then end=1908; fi
+          mkdir -p parts
+          printf -v name '%02d' "$i"
+          npx remotion render src/index.ts Preview "parts/part-$name.mp4" --frames="$start-$end" --muted --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --timeout=120000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-part-${{ matrix.part }}
+          path: story-shorts-studio/code/parts/*.mp4
+          if-no-files-found: error
+          retention-days: 2
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: story-part-*
+          merge-multiple: true
+          path: parts
+      - name: Assemble full story and verify
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          test "$(find parts -name 'part-*.mp4' | wc -l)" -eq 16
+          for f in parts/part-*.mp4; do printf "file '%s/%s'\n" "$PWD" "$f"; done > concat.txt
+          mkdir -p output
+          ffmpeg -hide_banner -y -f concat -safe 0 -i concat.txt -i story-shorts-studio/code/public/glassdrop/voice.wav -map 0:v:0 -map 1:a:0 -c:v copy -af apad,loudnorm=I=-14:TP=-1.5:LRA=11 -c:a aac -b:a 160k -t 63.633333 -movflags +faststart output/glassdrop-64s.mp4
+          ffprobe -v error -show_streams -show_format output/glassdrop-64s.mp4 > output/verification.txt
+          ffmpeg -hide_banner -i output/glassdrop-64s.mp4 -vf blackdetect=d=0.03:pix_th=0.10 -an -f null - 2> output/blackdetect.log
+          ffmpeg -hide_banner -y -i output/glassdrop-64s.mp4 -vf "fps=1/4,scale=180:320,tile=4x4" -frames:v 1 output/storyboard.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glassdrop-full-video
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
