@@ -1,0 +1,46 @@
+name: Truthmoney - asset visual QA
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/truthmoney-assets-qa.yml
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q catalog-source.zip
+          python3 truthmoney/patch_props.py story-shorts-studio/code
+          mkdir -p story-shorts-studio/code/src/videos/truthmoney
+          cp truthmoney/{bank.tsx,asset_preview.tsx} story-shorts-studio/code/src/videos/truthmoney/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Render asset preview using original rig
+        working-directory: story-shorts-studio/code
+        env:
+          VIDEO: 01_example
+          CI: 'true'
+        run: |
+          mkdir -p out/assets
+          npx remotion render src/videos/truthmoney/asset_preview.tsx TruthmoneyAssets out/assets --sequence --image-format=png --concurrency=1 --gl=swangle --timeout=120000
+      - name: Assemble two asset contact sheets
+        working-directory: story-shorts-studio/code
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install Pillow
+          .venv/bin/python ../../scripts/catalog_contact_sheets.py out/assets out/asset-sheets 12 3 6 720
+      - uses: actions/upload-artifact@v4
+        with:
+          name: truthmoney-asset-sheets
+          path: story-shorts-studio/code/out/asset-sheets/
+          if-no-files-found: error
+          retention-days: 7
