@@ -1,0 +1,61 @@
+name: Render cast and set catalog
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - catalog-source.zip
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - composition: CastCatalog
+            folder: characters
+            count: 40
+            cols: 2
+          - composition: SceneCatalog
+            folder: scenes
+            count: 29
+            cols: 2
+          - composition: PoseCatalog
+            folder: poses
+            count: 61
+            cols: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - name: Install dependencies
+        working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Render PNG sequence
+        working-directory: story-shorts-studio/code
+        env:
+          VIDEO: 01_example
+          CI: 'true'
+        run: |
+          mkdir -p "out/${{ matrix.folder }}"
+          npx remotion render src/catalog/index.tsx "${{ matrix.composition }}" "out/${{ matrix.folder }}" --sequence --image-format=png --concurrency=1 --gl=swangle --timeout=120000
+      - name: Check count and create contact sheets
+        working-directory: story-shorts-studio/code
+        run: |
+          python3 -m venv .catalog-venv
+          .catalog-venv/bin/pip install Pillow
+          .catalog-venv/bin/python src/catalog/sheet.py "out/${{ matrix.folder }}" "${{ matrix.count }}" "${{ matrix.cols }}"
+      - name: Upload images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-${{ matrix.folder }}
+          path: story-shorts-studio/code/out/${{ matrix.folder }}/
+          if-no-files-found: warn
+          retention-days: 7
