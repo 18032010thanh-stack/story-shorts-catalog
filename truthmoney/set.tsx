@@ -9,5 +9,5 @@ import type {Stage} from './stage';
 export const AUDIO:{voice:string|null;bed:string|null}={voice:'truthmoney/voice.wav',bed:null};
 export const useSetData=()=>useMats();
 type P={d:Mats;f:number;st:Stage;cam:THREE.Vector3;vel:(THREE.Vector3|null)[];tod:Tod};
-export const SetBefore:React.FC<P>=({d,f,st,tod})=>shotAt(f).name==='revealSafe'?<BankVaultInsert/>:<><Set m={d} f={f}/><Town tod={tod}/><StreetClock hours={st.clock}/></>;
+export const SetBefore:React.FC<P>=({d,f,st,tod})=>shotAt(f).name==='revealSafe'?<group position={[20,0,0]}><BankVaultInsert/></group>:<><Set m={d} f={f}/><Town tod={tod}/><StreetClock hours={st.clock}/></>;
 export const SetAfter:React.FC<P>=()=>null;

@@ -44,11 +44,11 @@ export function stage(f:number):Stage{
   kid([8.4,0,6.9],[[0,'lookSide','surprised'],[60,'laugh','grin'],[110,'think','neutral']]);
   break;
  case 'townPanic':
-  kid(travel(10,5.8,15,5.8,0,s.len-1),[[0,'walk','worried']],{pace:1.2});
-  at('grandma',[11,0,6.95],[[0,'lookSide','worried'],[30,'facepalm','scared'],[90,'cower','worried']]);
-  at('teacher',[12.6,0,6.95],[[0,'idle','neutral'],[65,'headShake','worried'],[95,'wave','nervousGrin']]);
-  at('oldman',travel(14,6.95,14,7.45,100,130),[[0,'lookSide','suspicious'],[100,'walk','worried'],[130,'cower','worried']]);
-  at('shopper2',[15.5,0,6.95],[[0,'lookSide','neutral'],[115,'recoil','worried']]);
+  kid(travel(10.9,7.05,15,7.05,0,s.len-1),[[0,'walk','worried']],{pace:1.2});
+  at('grandma',[11,0,5.8],[[0,'lookSide','worried'],[30,'facepalm','scared'],[90,'cower','worried']]);
+  at('teacher',[12.6,0,5.8],[[0,'idle','neutral'],[65,'headShake','worried'],[95,'wave','nervousGrin']]);
+  at('oldman',travel(14,5.8,14.3,5.8,100,130),[[0,'lookSide','suspicious'],[100,'walk','worried'],[130,'cower','worried']]);
+  at('shopper2',[15.8,0,5.8],[[0,'lookSide','neutral'],[115,'recoil','worried']]);
   break;
  case 'bankerIntro':
   at('banker',travel(22,6,22,6.2,45,65),[[0,'holdOut','nervousGrin'],[48,'tremble','worried'],[90,'holdOut','suspicious']],{prop:'pouchFull',sweat:true});
@@ -56,17 +56,17 @@ export function stage(f:number):Stage{
   break;
  case 'windowCheck':
   at('banker',[22,0,6.2],[[0,'holdOut','worried']],{prop:'pouchFull'});
-  kid(travel(21,6.8,23.4,4.85,0,s.len-10),[[0,'walk','suspicious'],[s.len-10,'lookSide','surprised']],{pace:1.5,gaze:[23.4,1.25,4.12]});
+  kid(travel(21,7.15,23.4,7.15,0,Math.floor((s.len-10)*.55)),[[0,'walk','suspicious'],[s.len-10,'lookSide','surprised']],{pace:1.5,gaze:[23.4,1.25,4.12]});
   break;
  case 'revealSafe':break;
  case 'bankerLie':
   at('banker',[22,0,6.2],[[0,'holdOut','worried'],[rel(start(150)),'holdUp','fake'],[rel(end(160)),'holdOut','shock']],{prop:f<end(160)?'pouchFull':'pouchEmpty',say:dialogue(153,160)});
-  kid(travel(23.4,4.85,23.3,6.9,0,45),[[0,'walk','suspicious'],[45,'point','stern'],[rel(end(160))+3,'jawDrop','surprised']]);
+  kid(travel(23.4,7.15,23.3,6.9,0,45),[[0,'walk','suspicious'],[45,'point','stern'],[rel(end(160))+3,'jawDrop','surprised']]);
   break;
  case 'bankerExposed':
-  at('banker',travel(22,6.2,26.3,6.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'holdOut','shock'],[rel(start(165)),'slump','sheepish'],[rel(start(173)),'walk','sad']],{prop:'pouchEmpty'});
-  at('cop',travel(24.5,7.2,28.8,7.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'hips','stern'],[rel(start(173)),'walk','stern']]);
-  kid(travel(23.3,6.9,21.1,7.0,40,rel(start(173))-5),[[0,'point','stern'],[40,'walk','neutral'],[rel(start(173))-5,'lookSide','calm']]);
+  at('banker',travel(22,6.2,23.3,6.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'holdOut','shock'],[rel(start(165)),'slump','sheepish'],[rel(start(173)),'walk','sad']],{prop:'pouchEmpty'});
+  at('cop',travel(23.35,6.2,24.65,6.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'hips','stern'],[rel(start(173)),'walk','stern']]);
+  kid(travel(23.3,6.9,21.1,7.0,0,rel(start(173))-5),[[0,'walk','neutral'],[rel(start(173))-5,'lookSide','calm']]);
   at('grandma',[19.7,0,6.05],[[0,'cower','worried'],[rel(start(173))+10,'cheer','happy']]);
   at('teacher',[20.1,0,7.35],[[0,'lookSide','worried'],[rel(start(173))+10,'nod','happy']]);
   break;
