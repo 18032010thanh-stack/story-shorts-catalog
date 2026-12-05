@@ -36,11 +36,11 @@ export function stage(f:number):Stage{
   kid(travel(-5.3,6.9,-4.6,6.9,115,s.len-5),[[0,'lookSide','surprised'],[75,'laugh','grin'],[115,'walk','happy']]);
   break;
  case 'copLie':
-  at('cop',[9.5,0,6.1],[[0,'slump','closed'],[rel(start(70)),'recoil','startled'],[rel(start(70))+12,'holdOut','fake'],[rel(end(75)),'holdOut','shock']],{prop:lf>=rel(start(70))+12?(f<end(75)?'walletFull':'walletEmpty'):undefined,say:dialogue(72,75),blinks:[]});
+  at('cop',[9.5,0,6.1],[[0,'slump','closed'],[rel(start(70)),'recoil','startled'],[rel(start(70))+12,'holdUp','fake'],[rel(end(75)),'holdUp','shock']],{prop:lf>=rel(start(70))+12?(f<end(75)?'walletFull':'walletEmpty'):undefined,say:dialogue(72,75),blinks:[]});
   kid(travel(8,6.9,8.4,6.9,0,25),[[0,'walk','neutral'],[25,'wave','happy'],[rel(start(70))+4,'recoil','surprised']]);
   break;
  case 'copGone':
-  at('cop',[9.5,0,6.1],[[0,'holdOut','shock'],[32,'tremble','worried'],[75,'holdUp','surprised'],[108,'shrug','sheepish']],{prop:'walletEmpty',tilt:lf>75?.16:0});
+  at('cop',[9.5,0,6.1],[[0,'holdUp','shock'],[32,'holdUp','worried'],[75,'tremble','surprised'],[108,'holdUp','sheepish']],{prop:'walletEmpty',tilt:lf>75?.16:0});
   kid([8.4,0,6.9],[[0,'lookSide','surprised'],[60,'laugh','grin'],[110,'think','neutral']]);
   break;
  case 'townPanic':
