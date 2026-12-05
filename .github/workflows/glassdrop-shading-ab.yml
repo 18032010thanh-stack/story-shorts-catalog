@@ -1,0 +1,98 @@
+name: Glassdrop local shading A-B
+on:
+  push:
+    branches: [research/glassdrop-local-shading]
+    paths: [.github/workflows/glassdrop-shading-ab.yml]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      VIDEO: glassdrop
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Render identical two-second samples
+        working-directory: story-shorts-studio/code
+        run: |
+          mkdir -p results
+          cat > /tmp/glassdrop-shading.patch <<'PATCH'
+          diff --git a/src/engine/chars/charparts.ts b/src/engine/chars/charparts.ts
+          index 4771074..ee3fc0f 100644
+          --- a/src/engine/chars/charparts.ts
+          +++ b/src/engine/chars/charparts.ts
+          @@ -511,7 +511,17 @@ export function bodyTex(who: Who, view: View, kneel = false): PartTex {
+               const P = () => poly(g, pts);
+               inkUnder(g, P);
+               const side = view === 'side', back = view === 'back', fx = side ? 1 : 0; // fx: details shift to the front edge in side view
+          -    g.beginPath(); P(); g.fillStyle = L.main; g.fill();
+          +    g.beginPath(); P();
+          +    g.fillStyle = L.main;
+          +    if (who === 'king' || who === 'duke') {
+          +      const cloth = g.createLinearGradient(-wb * 0.5, 0, wb * 0.55, 0);
+          +      cloth.addColorStop(0, shade(L.main, -0.13));
+          +      cloth.addColorStop(0.30, shade(L.main, 0.13));
+          +      cloth.addColorStop(0.57, L.main);
+          +      cloth.addColorStop(1, shade(L.main, -0.25));
+          +      g.fillStyle = cloth;
+          +    }
+          +    g.fill();
+               g.save(); g.beginPath(); P(); g.clip();
+               const thin = 0.0075;
+               const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+          @@ -718,7 +728,16 @@ export function headTex(who: Who, view: View, sk?: Skin): PartTex {
+               if (big) wigBack(g, L, rx, ry, view);
+               const hp = headPts(who, view, rx, ry), P = () => poly(g, hp), S = SHAPES[who];
+               inkUnder(g, P);
+          -    g.beginPath(); P(); g.fillStyle = sk?.pale ? '#e6e9f0' : FACE; g.fill();   // FACES: near-white ball for everybody
+          +    g.beginPath(); P();
+          +    g.fillStyle = sk?.pale ? '#e6e9f0' : FACE;
+          +    if ((who === 'king' || who === 'duke') && view !== 'back' && !sk?.pale) {
+          +      const face = g.createRadialGradient(-rx * 0.25, -ry * 0.30, 0, -rx * 0.04, -ry * 0.12, Math.max(rx, ry) * 1.22);
+          +      face.addColorStop(0, FACE);
+          +      face.addColorStop(0.50, FACE);
+          +      face.addColorStop(1, '#d9cdd4');
+          +      g.fillStyle = face;
+          +    }
+          +    g.fill();
+               if (sk?.flood || sk?.green || sk?.soot) { g.save(); g.beginPath(); P(); g.clip(); faceSkin(g, sk, rx * S.w, ry * S.h); g.restore(); }
+               celBand(g, P, 0.03, -0.035, '#ebe7ee');               // FACES: barely-there cel band (RC faces stay white)
+               g.beginPath(); P(); inkS(g);
+          PATCH
+          patch --dry-run --batch --fuzz=0 -p1 < /tmp/glassdrop-shading.patch
+          render() {
+            /usr/bin/time -f 'wall_seconds=%e max_rss_kb=%M' -o "results/$1.timing.txt" \
+              npx remotion render src/index.ts Preview "results/$1.mp4" \
+                --frames=36-95 --muted --codec=h264 --pixel-format=yuv420p \
+                --gl=swangle --concurrency=2 --timeout=120000
+          }
+          render A
+          patch --batch --fuzz=0 -p1 < /tmp/glassdrop-shading.patch
+          render B
+      - name: Verify and pair clips
+        working-directory: story-shorts-studio/code/results
+        run: |
+          for variant in A B; do
+            frames="$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$variant.mp4")"
+            test "$frames" = 60
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_frames -of json "$variant.mp4" > "$variant.probe.json"
+          done
+          ffmpeg -hide_banner -loglevel error -i A.mp4 -i B.mp4 -filter_complex hstack -c:v libx264 -crf 15 -pix_fmt yuv420p A-left_B-right.mp4
+          for f in 0 24 51; do
+            ffmpeg -hide_banner -loglevel error -i A-left_B-right.mp4 -vf "select=eq(n\\,$f)" -frames:v 1 "A-left_B-right-frame-$((36+f)).png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glassdrop-local-shading-ab
+          path: story-shorts-studio/code/results/
+          if-no-files-found: error
+          retention-days: 7
