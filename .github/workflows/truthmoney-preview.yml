@@ -1,0 +1,137 @@
+name: Truthmoney - full preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/truthmoney-preview.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    env:
+      VIDEO: truthmoney
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q catalog-source.zip
+          python3 truthmoney/patch_props.py story-shorts-studio/code
+          python3 truthmoney/patch_dual_prop.py story-shorts-studio/code
+          cp -r story-shorts-studio/code/src/videos/01_example story-shorts-studio/code/src/videos/truthmoney
+          cp truthmoney/{stage.ts,takes.ts,set.tsx,bank.tsx} story-shorts-studio/code/src/videos/truthmoney/
+      - uses: actions/download-artifact@v4
+        with:
+          name: truthmoney-narration
+          run-id: 47505079004
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: story-shorts-studio/code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Verify original engine gates
+        working-directory: story-shorts-studio/code
+        run: npx tsx --tsconfig src/videos/truthmoney/tsconfig.json src/engine/check/gates.ts
+  render:
+    needs: gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    env:
+      VIDEO: truthmoney
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q catalog-source.zip
+          python3 truthmoney/patch_props.py story-shorts-studio/code
+          python3 truthmoney/patch_dual_prop.py story-shorts-studio/code
+          cp -r story-shorts-studio/code/src/videos/01_example story-shorts-studio/code/src/videos/truthmoney
+          cp truthmoney/{stage.ts,takes.ts,set.tsx,bank.tsx} story-shorts-studio/code/src/videos/truthmoney/
+      - uses: actions/download-artifact@v4
+        with:
+          name: truthmoney-narration
+          run-id: 47505079004
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: story-shorts-studio/code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Render segment
+        working-directory: story-shorts-studio/code
+        run: |
+          set -euo pipefail
+          total=$(npx tsx --tsconfig src/videos/truthmoney/tsconfig.json -e 'import {TOTAL} from "./src/engine/core/clock"; console.log(TOTAL)' | tail -n1)
+          [[ "$total" =~ ^[0-9]+$ ]]
+          test "$total" -gt 1600
+          i=${{ matrix.part }}
+          start=$((i * total / 16))
+          end=$(((i + 1) * total / 16 - 1))
+          printf -v name '%02d' "$i"
+          mkdir -p parts
+          echo "Rendering frames $start-$end of $total"
+          npx remotion render src/index.ts Preview "parts/part-$name.mp4" --frames="$start-$end" --muted --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --timeout=120000
+          printf '%s %s %s\n' "$start" "$end" "$total" > "parts/part-$name.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: truthmoney-preview-part-${{ matrix.part }}
+          path: story-shorts-studio/code/parts/
+          if-no-files-found: error
+          retention-days: 2
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: truthmoney-preview-part-*
+          merge-multiple: true
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: truthmoney-narration
+          run-id: 47505079004
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source
+      - name: Assemble and verify
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          test "$(find parts -name 'part-*.mp4' | wc -l)" -eq 16
+          expected=0
+          for f in parts/part-*.txt; do
+            read -r start end total < "$f"
+            test "$start" -eq "$expected"
+            expected=$((end + 1))
+          done
+          test "$expected" -eq "$total"
+          duration=$(awk -v n="$total" 'BEGIN{printf "%.9f",n/30}')
+          for f in parts/part-*.mp4; do printf "file '%s/%s'\n" "$PWD" "$f"; done > concat.txt
+          voice=source/public/truthmoney/voice.wav
+          test -s "$voice"
+          mkdir -p output
+          ffmpeg -hide_banner -y -f concat -safe 0 -i concat.txt -i "$voice" -map 0:v:0 -map 1:a:0 -c:v copy -af apad -c:a aac -b:a 160k -t "$duration" -movflags +faststart output/truthmoney-preview.mp4
+          ffprobe -v error -show_streams -show_format -of json output/truthmoney-preview.mp4 > output/verification.json
+          frames=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 output/truthmoney-preview.mp4)
+          test "$frames" -eq "$total"
+          ffmpeg -hide_banner -i output/truthmoney-preview.mp4 -vf blackdetect=d=0.03:pix_th=0.10 -an -f null - 2> output/blackdetect.log
+          ffmpeg -hide_banner -y -i output/truthmoney-preview.mp4 -vf "fps=1/4,scale=180:320,tile=4x4" -frames:v 1 output/storyboard.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: truthmoney-full-preview
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
