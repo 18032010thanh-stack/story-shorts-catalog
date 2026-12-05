@@ -5,7 +5,7 @@ export const PROPS:Props={safe:[[81.5,.86,5.03],[.57,.78,.36]],ledger:[[80.3,.91
 export const TAKES:Take[]=[
 {name:'hookTown',why:'show coin and shopping evidence then the empty hand',keys:[K(R.hookTown,['arms:shopper','paperboy'],'FS',5,4,47,{key:'arms:shopper',zoom:.8}),K(2.25,'arms:shopper','MCU',5,5,43,{move:'push',key:'arms:shopper'}),K(e(13)+.35,'arms:shopper','MCU',8,5,43,{move:'arc',key:'arms:shopper'})]},
 {name:'ruleReveal',keys:[K(R.ruleReveal,['shopper','paperboy'],'FS',8,4,49),K(6.8,'paperboy','MS',5,4,45,{shot:'follow',follow:'track',track:8,move:'arc',zoom:.8})]},
-{name:'bakerLie',keys:[K(R.bakerLie,['arms:baker','paperboy'],'FS',8,3,50),K(t(35),'arms:baker','MCU',9,5,44,{move:'push',key:'arms:baker'}),K(e(44)-.15,'arms:baker','MCU',6,5,43,{move:'arc',key:'arms:baker'})]},
+{name:'bakerLie',keys:[K(R.bakerLie,['arms:baker','paperboy'],'FS',8,3,50),K(t(35),'arms:baker','MCU',9,5,44,{move:'push',key:'arms:baker',zoom:.85}),K(e(44)-.15,'arms:baker','MCU',6,5,43,{move:'arc',key:'arms:baker'})]},
 {name:'bakerGone',keys:[K(R.bakerGone,'arms:baker','MS',6,4,46,{key:'arms:baker'}),K(16.5,['baker','paperboy'],'FS',8,4,49,{move:'pull'})]},
 {name:'copLie',keys:[K(R.copLie,['cop','paperboy'],'FS',-6,4,48,{zoom:.8}),K(t(70),'cop','MS',-5,4,46,{move:'push'}),K(e(75)-.2,'arms:cop','MS',-6,4,43,{move:'push',key:'arms:cop',zoom:.7})]},
 {name:'copGone',keys:[K(R.copGone,'arms:cop','MS',-5,5,45,{key:'arms:cop',zoom:.7}),K(25.8,['cop','paperboy'],'FS',-4,4,48,{move:'pull'})]},
