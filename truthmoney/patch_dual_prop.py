@@ -16,10 +16,11 @@ s=s.replace(needle,"| 'eatBread' | 'showWallet' | 'hugPouch' | 'tremble' | 'look
 needle="  holdOut: (c) =>"
 assert needle in s
 s=s.replace(needle,'''  eatBread: (c) => {
-    const p=idle(c), k=sm(Math.min(1,c.lf/8));
-    const a=armIK(0.14,HEAD_Y-0.13,1);
+    const p=idle(c), k=sm(Math.min(1,c.lf/7));
+    const a=armIK(0.025,HEAD_Y-0.12,1,c.view);
     p.aR=blendArm([1.25,0.45,0],a,k); p.hR='fist'; p.af=1;
-    p.aL=BELLY; p.hd=-0.055*k; p.look=0.35; p.lookY=-0.018;
+    p.aL=BELLY; p.hd=-0.10*k; p.hy=-0.022*k; p.look=0.15; p.lookY=-0.026;
+    p.hd+=k*0.035*Math.sin(c.lf*0.8); p.hsq=1+0.025*k*Math.sin(c.lf*0.8);
     return p;
   },
   showWallet: (c) => {

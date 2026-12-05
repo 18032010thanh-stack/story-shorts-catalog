@@ -50,7 +50,7 @@ jobs:
       - name: Render contact stills after gates
         working-directory: story-shorts-studio/code
         run: |
-          for f in 75 106 294 325 365 400 580 649 669 715 900 1070 1190 1240 1330 1455 1515 1535 1570 1710 1790; do
+          for f in 280 290 300 308 325 1650 1695 1710 1740 1770 1800; do
             npx remotion still src/index.ts Preview "out/truthmoney-qa/frame-$f.png" --frame="$f" --gl=swangle --timeout=120000
           done
       - uses: actions/upload-artifact@v4

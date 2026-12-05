@@ -28,7 +28,7 @@ export function stage(f:number):Stage{
   kid(travel(-.95,6.9,-3.3,6.9,68,s.len-5),[[0,'point','surprised'],[40,'think','suspicious'],[68,'walk','neutral']]);
   break;
  case 'bakerLie':
-  at('baker',[-6.7,0,6],[[0,'holdOut','happy'],[rel(start(35))-7,'eatBread','happy'],[rel(end(37))+4,'holdOut','sheepish'],[rel(start(40)),'holdOut','fake'],[rel(end(44)),'holdOut','shock']],{prop:f<end(37)?'breadWhole':'breadBitten',prop2:f<end(44)?'coinThree':undefined,say:dialogue(40,44)});
+  at('baker',[-6.7,0,6],[[0,'holdOut','happy'],[rel(start(35))-9,'eatBread','happy'],[rel(start(35))+1,'eatBread','shock'],[rel(end(37))+6,'holdOut','sheepish'],[rel(start(40)),'holdOut','fake'],[rel(end(44)),'holdOut','shock']],{view:'front',prop:f<end(37)?'breadWhole':'breadBitten',prop2:f<end(44)?'coinThree':undefined,say:dialogue(40,44)});
   kid([-5.3,0,6.9],[[0,'lookSide','neutral'],[rel(end(37))+5,'point','suspicious'],[rel(end(44))+3,'jawDrop','surprised']]);
   break;
  case 'bakerGone':
@@ -67,7 +67,7 @@ export function stage(f:number):Stage{
  case 'bankerExposed':
   at('banker',travel(22,6.2,23.3,6.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'hugPouch','shock'],[rel(start(165)),'slump','sheepish'],[rel(start(173)),'walk','sad']],{prop:'pouchEmpty'});
   at('cop',travel(23.35,6.2,24.65,6.2,rel(start(173)),Math.min(s.len-20,rel(start(173))+80)),[[0,'hips','stern'],[rel(start(173)),'walk','stern']]);
-  kid(travel(23.3,6.9,24.9,7.15,0,40),[[0,'walk','neutral'],[40,'point','stern'],[rel(start(173))-5,'lookSide','calm']]);
+  kid(travel(23.3,6.9,21.2,7.15,0,65),[[0,'walk','neutral'],[65,'point','stern'],[rel(start(173))-5,'lookSide','calm'],[rel(start(178)),'wave','happy']]);
   at('grandma',[19.7,0,6.05],[[0,'cower','worried'],[rel(start(173))+10,'cheer','happy']]);
   at('teacher',[20.1,0,7.35],[[0,'lookSide','worried'],[rel(start(173))+10,'nod','happy']]);
   break;
