@@ -73,7 +73,9 @@ jobs:
         working-directory: story-shorts-studio/code
         run: |
           set -euo pipefail
-          total=$(npx tsx --tsconfig src/videos/truthmoney/tsconfig.json -e 'import {TOTAL} from "./src/engine/core/clock"; console.log(TOTAL)' | tail -n1)
+          printf '%s\n' 'import {TOTAL} from "../core/clock"; console.log(TOTAL);' > src/engine/check/truthmoney-frame-count.ts
+          total=$(npx tsx --tsconfig src/videos/truthmoney/tsconfig.json src/engine/check/truthmoney-frame-count.ts | tail -n1)
+          echo "Engine TOTAL=$total"
           [[ "$total" =~ ^[0-9]+$ ]]
           test "$total" -gt 1600
           i=${{ matrix.part }}
