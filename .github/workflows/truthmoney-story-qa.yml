@@ -1,0 +1,62 @@
+name: Truthmoney - story gates and stills
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/truthmoney-story-qa.yml
+      - truthmoney/stage.ts
+      - truthmoney/takes.ts
+      - truthmoney/set.tsx
+      - truthmoney/patch_dual_prop.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      VIDEO: truthmoney
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q catalog-source.zip
+          python3 truthmoney/patch_props.py story-shorts-studio/code
+          python3 truthmoney/patch_dual_prop.py story-shorts-studio/code
+          cp -r story-shorts-studio/code/src/videos/01_example story-shorts-studio/code/src/videos/truthmoney
+          cp truthmoney/{stage.ts,takes.ts,set.tsx,bank.tsx} story-shorts-studio/code/src/videos/truthmoney/
+      - uses: actions/download-artifact@v4
+        with:
+          name: truthmoney-narration
+          run-id: 47505079004
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: story-shorts-studio/code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Check native story gates
+        working-directory: story-shorts-studio/code
+        run: |
+          mkdir -p out/truthmoney-qa
+          test -s public/truthmoney/voice.wav
+          test -s src/videos/truthmoney/timeline.ts
+          set -o pipefail
+          npx tsx --tsconfig src/videos/truthmoney/tsconfig.json src/engine/check/gates.ts 2>&1 | tee out/truthmoney-qa/gates.log
+      - name: Render contact stills after gates
+        working-directory: story-shorts-studio/code
+        run: |
+          for f in 75 106 168 294 365 400 580 669 715 900 1070 1190 1240 1330 1455 1535 1570 1710 1790; do
+            npx remotion still src/index.ts Preview "out/truthmoney-qa/frame-$f.png" --frame="$f" --gl=swangle --timeout=120000
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: truthmoney-story-qa
+          path: story-shorts-studio/code/out/truthmoney-qa/
+          if-no-files-found: warn
+          retention-days: 7
