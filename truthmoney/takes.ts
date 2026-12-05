@@ -11,7 +11,7 @@ export const TAKES:Take[]=[
 {name:'copGone',keys:[K(R.copGone,'arms:cop','MS',-5,5,45,{key:'arms:cop',zoom:.85}),K(25.8,['cop','paperboy'],'FS',-4,4,48,{move:'pull'})]},
 {name:'townPanic',keys:[K(R.townPanic,'paperboy','WS',-10,5,53,{shot:'follow',follow:'track',track:8,zoom:.85}),K(30.1,'grandma','MS',-10,5,45,{move:'glide',zoom:.85,dur:1.2}),K(31.7,'teacher','MS',-10,5,45,{move:'glide',zoom:.85}),K(33.2,'paperboy','FS',-10,4,48,{shot:'follow',follow:'track',track:8,move:'glide',zoom:.8})]},
 {name:'bankerIntro',keys:[K(R.bankerIntro,['banker','paperboy'],'FS',6,3,49,{zoom:.78}),K(t(116),'arms:banker','MCU',8,4,44,{move:'push',key:'arms:banker'})]},
-{name:'windowCheck',keys:[K(R.windowCheck,['banker','paperboy'],'WS',8,5,48,{zoom:.72}),K(R.revealSafe-.35,'paperboy','FS',8,5,43,{shot:'follow',follow:'track',track:8,move:'push',zoom:.85})]},
+{name:'windowCheck',keys:[K(R.windowCheck,['banker','paperboy'],'WS',8,5,48,{zoom:.72,shot:'follow',follow:'tilt',track:30,lead2:0}),K(R.revealSafe-.35,'paperboy','FS',8,5,43,{shot:'follow',follow:'tilt',track:25,lead2:0,move:'push',zoom:.85})]},
 {name:'revealSafe',enter:{kind:'cut'},keys:[K(R.revealSafe,'prop:safe','FS',-10,8,49,{key:'prop:safe'}),K(43.65,'prop:ledger','CU',0,60,45,{move:'glide',key:'prop:ledger'})]},
 {name:'bankerLie',enter:{kind:'cut'},keys:[K(R.bankerLie,['banker','paperboy'],'FS',5,4,51,{zoom:.78}),K(48.4,'arms:banker','MCU',6,4,43,{move:'push',key:'arms:banker'}),K(e(160)+.28,'arms:banker','MCU',7,4,43,{move:'arc',key:'arms:banker'})]},
 {name:'bankerExposed',keys:[K(R.bankerExposed,'arms:banker','MS',-14,7,46,{zoom:.85}),K(55.9,['banker','cop'],'WS',-25,12,50,{move:'pull',zoom:.72}),K(58.4,'paperboy','MS',-10,4,48,{move:'glide',zoom:.85})]}

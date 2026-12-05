@@ -56,7 +56,8 @@ export function stage(f:number):Stage{
   break;
  case 'windowCheck':
   at('banker',[22,0,6.2],[[0,'holdOut','worried']],{prop:'pouchFull'});
-  kid(travel(21,6.8,23.4,7.15,15,s.len-10),[[0,'think','suspicious'],[15,'walk','suspicious'],[s.len-10,'lookSide','surprised']],{pace:1.5,gaze:[23.4,1.25,4.12]});
+  const u=Math.max(0,Math.min(1,(lf-15)/Math.max(1,s.len-25))), sm=u*u*u*(10+u*(-15+6*u));
+  kid([21+2.4*sm,0,6.8+.35*sm],[[0,'think','suspicious'],[15,'walk','suspicious'],[s.len-10,'lookSide','surprised']],{pace:1.5,gaze:[23.4,1.25,4.12]});
   break;
  case 'revealSafe':break;
  case 'bankerLie':
