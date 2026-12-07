@@ -1,0 +1,86 @@
+name: Truth Objects - native pilot and reference
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/truthobjects-pilot.yml
+      - truthobjects/pilot/**
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VIDEO: truthobjects
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q catalog-source.zip
+          cd story-shorts-studio/code
+          cp -r src/videos/01_example src/videos/truthobjects
+          cp ../../truthobjects/pilot/{stage.ts,takes.ts,set.tsx,look.ts,solids.ts} src/videos/truthobjects/
+          mkdir -p pilot-output
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - run: |
+          python3 -m pip install --break-system-packages edge-tts
+          python3 truthobjects/pilot/pilot_audio.py story-shorts-studio/code truthobjects/pilot/pilot.txt
+      - name: Original native gates
+        working-directory: story-shorts-studio/code
+        run: |
+          set +e
+          npx tsx --tsconfig src/videos/truthobjects/tsconfig.json src/engine/check/gates.ts > pilot-output/gates.txt 2>&1
+          code=$?
+          cat pilot-output/gates.txt
+          echo "$code" > pilot-output/gate-exit.txt
+      - name: Render pilot and frame evidence
+        working-directory: story-shorts-studio/code
+        run: |
+          set -euo pipefail
+          cp public/truthobjects/timing.json pilot-output/
+          npx remotion render src/index.ts Preview pilot-output/pilot.mp4 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --timeout=120000
+          ffprobe -v error -show_streams -show_format -of json pilot-output/pilot.mp4 > pilot-output/verification.json
+          ffmpeg -hide_banner -y -i pilot-output/pilot.mp4 -vf 'fps=4,scale=180:320,tile=8x5' -frames:v 1 pilot-output/overview.jpg
+          d=$(python3 -c "import json;print(json.load(open('pilot-output/timing.json'))['vanish'])")
+          for n in -9 -3 0 3 9 18; do
+            f=$((d+n))
+            npx remotion still src/index.ts Preview "pilot-output/event-${f}.png" --frame="$f" --gl=swangle --timeout=120000
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: truthobjects-pilot
+          path: story-shorts-studio/code/pilot-output/
+          if-no-files-found: error
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      VIDEO: lightning
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: |
+          npm ci
+          mkdir -p reference-output
+          npx remotion render src/index.ts Preview reference-output/lightning-plaza.mp4 --frames=1012-1060 --muted --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --timeout=120000
+          ffmpeg -hide_banner -y -i reference-output/lightning-plaza.mp4 -vf 'fps=4,scale=180:320,tile=4x2' -frames:v 1 reference-output/lightning-plaza.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: truthobjects-original-reference
+          path: story-shorts-studio/code/reference-output/
+          if-no-files-found: error
