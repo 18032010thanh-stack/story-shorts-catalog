@@ -1,0 +1,82 @@
+name: Glassdrop P0 color grading A-B
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/glassdrop-p0.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [warm-only, grade-only, combined]
+    env:
+      VIDEO: glassdrop
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract pinned original source
+        run: |
+          test "$(git hash-object catalog-source.zip)" = de83f3a61e6b01cfb693fba9ebdda94f78d785f0
+          unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Apply isolated per-video preset
+        working-directory: story-shorts-studio/code
+        run: |
+          mkdir -p out/p0
+          python - <<'PY'
+          import pathlib,os,json
+          p=pathlib.Path('src/videos/glassdrop/look.ts')
+          original=p.read_text()
+          old='const PAL = {sunEl: 42, shafts: 0};'
+          assert original.count(old)==1
+          variants={
+            'warm-only': {'warmSat':0.78},
+            'grade-only': {'sat':1.0,'contrast':1.05,'exposure':1.12,'vignette':0.2,'bloomI':0.85},
+            'combined': {'warmSat':0.78,'sat':1.0,'contrast':1.05,'exposure':1.12,'vignette':0.2,'bloomI':0.85},
+          }
+          variant=os.environ['VARIANT']
+          values=variants[variant]
+          new='const PAL = {sunEl: 42, shafts: 0, '+', '.join(f'{k}: {v}' for k,v in values.items())+'};'
+          p.write_text(original.replace(old,new))
+          pathlib.Path('out/p0/config.json').write_text(json.dumps({'variant':variant,'overrides':values,'source_blob':'de83f3a61e6b01cfb693fba9ebdda94f78d785f0','commit':os.environ['GITHUB_SHA'],'composition':'Video','fps':30},indent=2))
+          PY
+      - name: Render identical palace frames
+        working-directory: story-shorts-studio/code
+        run: |
+          for frame in 15 60 195; do
+            printf -v name 'frame-%04d' "$frame"
+            /usr/bin/time -f 'wall_seconds=%e max_rss_kb=%M' -o "out/p0/$name.timing.txt" npx remotion still src/index.ts Video "out/p0/$name.png" --frame="$frame" --image-format=png --gl=swangle --timeout=120000
+          done
+      - name: Verify outputs
+        working-directory: story-shorts-studio/code
+        run: |
+          python - <<'PY'
+          import pathlib,struct,hashlib,json
+          p=pathlib.Path('out/p0')
+          files=[]
+          for frame in (15,60,195):
+              f=p/f'frame-{frame:04d}.png'
+              b=f.read_bytes()
+              assert b[:8]==b'\x89PNG\r\n\x1a\n'
+              assert struct.unpack('>II',b[16:24])==(1080,1920)
+              files.append(dict(file=f.name,frame=frame,width=1080,height=1920,sha256=hashlib.sha256(b).hexdigest()))
+          assert len(list(p.glob('*.png')))==3
+          (p/'manifest.json').write_text(json.dumps(files,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glassdrop-p0-${{ matrix.variant }}
+          path: story-shorts-studio/code/out/p0/
+          if-no-files-found: error
+          retention-days: 14
