@@ -1,0 +1,5 @@
+[hook] Trong ngôi làng này, cứ nói dối là thứ đang cầm trên tay sẽ biến mất. Một ông lão giơ chiếc cốc lên, quả quyết: Tôi chưa từng nói dối! Chiếc cốc biến mất ngay trước mắt ông.
+[test] Tôi tưởng mình nhìn nhầm. Tôi chỉ vào người kéo chuông đang xách xô và hỏi: Ông có đang cầm xô không? Ông cười: Làm gì có! Cái xô lập tức biến mất. Cả đám đông phá lên cười.
+[turn] Nhưng rồi cha xứ bước tới, ôm một thùng gỗ mà ông vừa lấy trong kho. Người giữ kho hỏi: Cái thùng đó của ông à? Cha xứ gật đầu: Của tôi chứ! Hai tay ông bỗng trống không.
+[reversal] Mọi người im bặt. Ông cúi đầu: Tôi lấy trộm nó. Chiếc thùng xuất hiện trở lại. Ông vội mang nó trả về kho.
+[ending] Từ hôm ấy, cả làng chẳng ai dám nói dối khi đang cầm thứ quý giá. Riêng ông lão thì trước khi nói, luôn đặt cốc xuống đất.
