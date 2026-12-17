@@ -1,0 +1,143 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.125,00:02.875,3,69,2.75,USA,playful,Behold. The official American souvenir mug.
+L002,00:03.208,00:05.958,77,143,2.75,China,curious,Did you look underneath?
+L003,00:08.333,00:11.083,200,266,2.75,USA,dry,I was getting to that.
+L004,00:11.417,00:14.167,274,340,2.75,China,playful,Your shipment is at the port.
+L005,00:14.500,00:17.208,348,413,2.708,USA,playful,Great. I'll forward you the bill.
+L006,00:19.625,00:22.375,471,537,2.75,China,curious,Why send me your import duty?
+L007,00:22.708,00:25.417,545,610,2.708,USA,playful,You're the exporter.
+L008,00:25.750,00:28.500,618,684,2.75,China,dry,And you're importing them.
+L009,00:30.875,00:33.625,741,807,2.75,USA,curious,Does it actually say that?
+L010,00:33.958,00:36.708,815,881,2.75,China,playful,Check the signature.
+L011,00:37.042,00:39.792,889,955,2.75,USA,dry,I need a lawyer.
+L012,00:40.125,00:42.792,963,1027,2.667,Canada,curious,Who placed the order?
+L013,00:43.125,00:45.792,1035,1099,2.667,USA,playful,My souvenir shop.
+L014,00:46.125,00:48.792,1107,1171,2.667,Canada,curious,Who's listed as the importer?
+L015,00:49.125,00:51.792,1179,1243,2.667,USA,dry,My souvenir shop.
+L016,00:54.125,00:56.792,1299,1363,2.667,Canada,curious,Who normally owes US Customs the duty?
+L017,00:57.125,00:59.792,1371,1435,2.667,USA,dry,Please stop saying my souvenir shop.
+L018,01:00.125,01:02.792,1443,1507,2.667,Canada,playful,You're getting the hang of this.
+L019,01:03.125,01:05.792,1515,1579,2.667,USA,curious,What about the customs broker?
+L020,01:06.125,01:08.792,1587,1651,2.667,Canada,dry,They can handle the paperwork.
+L021,01:09.125,01:11.792,1659,1723,2.667,Canada,dry,Hiring one doesn't erase your obligation.
+L022,01:14.125,01:16.792,1779,1843,2.667,USA,dry,I'd like to cancel my autograph.
+L023,01:17.125,01:19.792,1851,1915,2.667,Canada,dry,That's a signature.
+L024,01:20.125,01:22.875,1923,1989,2.75,China,playful,Let's do a made-up example.
+L025,01:23.208,01:25.958,1997,2063,2.75,China,dry,Ten dollars of customs value per mug.
+L026,01:26.292,01:29.042,2071,2137,2.75,USA,curious,And a pretend twenty percent duty?
+L027,01:31.417,01:34.167,2194,2260,2.75,China,playful,Two dollars per mug.
+L028,01:34.500,01:37.208,2268,2333,2.708,USA,curious,Is that today's actual rate?
+L029,01:37.542,01:40.292,2341,2407,2.75,China,dry,No. This is an example.
+L030,01:40.625,01:43.375,2415,2481,2.75,USA,dry,So twelve before other costs.
+L031,01:45.750,01:48.500,2538,2604,2.75,China,curious,How many mugs did you order?
+L032,01:48.833,01:51.583,2612,2678,2.75,USA,playful,One.
+L033,01:53.958,01:56.708,2735,2801,2.75,China,dry,One container.
+L034,01:57.042,01:59.792,2809,2875,2.75,USA,shocked,That explains the parking problem.
+L035,02:00.125,02:02.792,2883,2947,2.667,USA,curious,What if I pay the broker?
+L036,02:03.125,02:05.792,2955,3019,2.667,Canada,dry,Make sure the duty gets paid.
+L037,02:06.125,02:08.792,3027,3091,2.667,USA,curious,Even if I already sent money?
+L038,02:09.125,02:11.792,3099,3163,2.667,Canada,dry,You're responsible in our example.
+L039,02:14.125,02:16.792,3219,3283,2.667,USA,playful,Fine. Customs got the two.
+L040,02:17.125,02:19.792,3291,3355,2.667,Canada,curious,Now where does the mug go?
+L041,02:20.125,02:22.792,3363,3427,2.667,USA,playful,The gift shop.
+L042,02:23.125,02:25.792,3435,3499,2.667,Canada,curious,At what price?
+L043,02:28.125,02:30.792,3555,3619,2.667,USA,dry,Ten sounds friendly.
+L044,02:31.125,02:33.792,3627,3691,2.667,Canada,dry,It cost you twelve.
+L045,02:34.125,02:36.792,3699,3763,2.667,USA,shocked,This shop hates me.
+L046,02:37.125,02:39.792,3771,3835,2.667,Canada,playful,Time for a pricing experiment.
+L047,02:40.125,02:42.875,3843,3909,2.75,Britain,playful,"One souvenir mug, please."
+L048,02:43.208,02:45.958,3917,3983,2.75,USA,playful,Twelve dollars.
+L049,02:46.292,02:49.042,3991,4057,2.75,Britain,curious,Wasn't it ten yesterday?
+L050,02:49.375,02:52.083,4065,4130,2.708,USA,dry,I added the whole duty.
+L051,02:54.500,02:57.208,4188,4253,2.708,Britain,dry,I brought my own cup.
+L052,02:57.542,03:00.292,4261,4327,2.75,USA,shocked,You were supposed to pay!
+L053,03:00.625,03:03.375,4335,4401,2.75,Britain,dry,I was supposed to choose.
+L054,03:05.750,03:08.500,4458,4524,2.75,USA,curious,What if I keep it at ten?
+L055,03:08.833,03:11.583,4532,4598,2.75,Britain,playful,I'll take two.
+L056,03:11.917,03:14.667,4606,4672,2.75,USA,dry,I'd lose money on both.
+L057,03:15.000,03:17.750,4680,4746,2.75,Britain,playful,Then I'll take four.
+L058,03:20.125,03:22.792,4803,4867,2.667,Canada,playful,Try eleven.
+L059,03:23.125,03:25.792,4875,4939,2.667,USA,curious,Who covers the extra dollar?
+L060,03:26.125,03:28.792,4947,5011,2.667,Canada,dry,You still paid twelve.
+L061,03:29.125,03:31.792,5019,5083,2.667,Canada,dry,Selling at eleven leaves a dollar short.
+L062,03:34.125,03:36.792,5139,5203,2.667,USA,curious,So the customer pays one extra?
+L063,03:37.125,03:39.792,5211,5275,2.667,Canada,playful,And you absorb the other dollar.
+L064,03:40.125,03:42.792,5283,5347,2.667,USA,curious,Does that always happen?
+L065,03:43.125,03:45.792,5355,5419,2.667,Canada,dry,No. It's one possible outcome.
+L066,03:48.125,03:50.792,5475,5539,2.667,USA,playful,What if I negotiate a discount?
+L067,03:51.125,03:53.792,5547,5611,2.667,Canada,curious,Before your next order?
+L068,03:54.125,03:56.792,5619,5683,2.667,USA,dry,I was hoping for last Tuesday.
+L069,03:57.125,03:59.792,5691,5755,2.667,Canada,dry,Good luck.
+L070,04:00.125,04:02.583,5763,5822,2.458,USA,curious,Could you sell the next mug for nine?
+L071,04:02.917,04:05.375,5830,5889,2.458,China,dry,You're asking me to earn less.
+L072,04:05.708,04:08.167,5897,5956,2.458,USA,playful,I'm offering a bigger order.
+L073,04:08.500,04:10.958,5964,6023,2.458,China,curious,Where would you put it?
+L074,04:13.167,04:15.625,6076,6135,2.458,USA,dry,Canada's garage.
+L075,04:15.958,04:18.417,6143,6202,2.458,China,playful,Suppose the new customs value is nine.
+L076,04:18.750,04:21.167,6210,6268,2.417,USA,playful,Plus two dollars duty.
+L077,04:21.500,04:23.958,6276,6335,2.458,China,dry,Do the math again.
+L078,04:26.167,04:28.625,6388,6447,2.458,China,playful,Twenty percent of nine is one eighty.
+L079,04:28.958,04:31.417,6455,6514,2.458,USA,curious,Ten eighty total?
+L080,04:31.750,04:34.208,6522,6581,2.458,China,playful,"Before other costs, yes."
+L081,04:34.542,04:37.000,6589,6648,2.458,USA,playful,I found twenty cents!
+L082,04:37.333,04:39.792,6656,6715,2.458,China,dry,You found a calculator.
+L083,04:40.125,04:42.792,6723,6787,2.667,Canada,shocked,Why is my garage full?
+L084,04:43.125,04:45.792,6795,6859,2.667,USA,playful,Excellent news. I negotiated.
+L085,04:46.125,04:48.792,6867,6931,2.667,Canada,curious,Did you negotiate a warehouse?
+L086,04:51.125,04:53.792,6987,7051,2.667,USA,dry,How much is rent?
+L087,04:54.125,04:56.792,7059,7123,2.667,Canada,playful,Two dollars.
+L088,04:57.125,04:59.792,7131,7195,2.667,USA,playful,For the whole garage?
+L089,05:00.125,05:02.792,7203,7267,2.667,Canada,dry,Per mug.
+L090,05:05.125,05:07.792,7323,7387,2.667,USA,shocked,That's more than the discount!
+L091,05:08.125,05:10.792,7395,7459,2.667,Canada,dry,Maybe order fewer mugs.
+L092,05:11.125,05:13.792,7467,7531,2.667,USA,curious,Could we make them closer?
+L093,05:14.125,05:16.792,7539,7603,2.667,Canada,playful,You could compare suppliers.
+L094,05:17.125,05:19.792,7611,7675,2.667,USA,playful,I know a guy.
+L095,05:20.125,05:22.792,7683,7747,2.667,USA,playful,I'll make them right here.
+L096,05:23.125,05:25.792,7755,7819,2.667,Germany,curious,How much is the kiln?
+L097,05:26.125,05:28.792,7827,7891,2.667,USA,dry,I thought we'd use my toaster.
+L098,05:31.125,05:33.792,7947,8011,2.667,Germany,dry,Where will the clay come from?
+L099,05:34.125,05:36.792,8019,8083,2.667,USA,curious,Do inputs matter too?
+L100,05:37.125,05:39.792,8091,8155,2.667,Germany,dry,Some parts or inputs might be imported.
+L101,05:40.125,05:42.792,8163,8227,2.667,USA,dry,So I'd have to check those too?
+L102,05:43.125,05:45.792,8235,8299,2.667,Germany,playful,Yes. Also wages and equipment.
+L103,05:48.125,05:50.792,8355,8419,2.667,USA,playful,But no ocean freight on finished mugs.
+L104,05:51.125,05:53.792,8427,8491,2.667,Germany,dry,That's a real difference.
+L105,05:54.125,05:56.792,8499,8563,2.667,USA,curious,Which option wins?
+L106,05:57.125,05:59.792,8571,8635,2.667,Germany,playful,Write down all the costs.
+L107,06:00.125,06:02.583,8643,8702,2.458,USA,curious,Has anyone studied actual tariffs?
+L108,06:02.917,06:05.375,8710,8769,2.458,Canada,playful,The US International Trade Commission did.
+L109,06:05.708,06:09.083,8777,8858,3.375,Canada,dry,It studied tariffs from twenty eighteen through twenty twenty-one.
+L110,06:09.417,06:11.875,8866,8925,2.458,USA,curious,Did foreign sellers eat the bill?
+L111,06:12.208,06:15.625,8933,9015,3.417,Canada,dry,"US importers bore nearly all the initial cost, on average."
+L112,06:15.958,06:18.417,9023,9082,2.458,USA,curious,Does that tell us every store price?
+L113,06:18.750,06:21.167,9090,9148,2.417,Canada,dry,No. That's the import stage.
+L114,06:21.500,06:23.958,9156,9215,2.458,Canada,dry,Retailers still make their own decisions.
+L115,06:26.167,06:28.625,9268,9327,2.458,USA,curious,So our example isn't a forecast?
+L116,06:28.958,06:31.417,9335,9394,2.458,Canada,dry,Correct. It illustrates the choices.
+L117,06:31.750,06:34.208,9402,9461,2.458,USA,curious,Could I return the report?
+L118,06:34.542,06:37.000,9469,9528,2.458,Canada,playful,It's free.
+L119,06:37.333,06:39.792,9536,9595,2.458,USA,dry,"Finally, a good deal."
+L120,06:40.125,06:42.875,9603,9669,2.75,USA,playful,I've invented a cheaper mug.
+L121,06:43.208,06:45.958,9677,9743,2.75,China,curious,Where's the handle?
+L122,06:48.333,06:51.083,9800,9866,2.75,USA,playful,Available separately.
+L123,06:51.417,06:54.167,9874,9940,2.75,China,dry,That's just a glass.
+L124,06:54.500,06:57.208,9948,10013,2.708,USA,curious,What do customers actually want?
+L125,06:59.625,07:02.375,10071,10137,2.75,China,playful,Read the reviews.
+L126,07:02.708,07:05.417,10145,10210,2.708,USA,dry,Doesn't leak. Fits cup holder.
+L127,07:05.750,07:08.500,10218,10284,2.75,China,curious,Anything about the price?
+L128,07:08.833,07:11.583,10292,10358,2.75,USA,dry,Yes. Most of the reviews.
+L129,07:13.958,07:16.708,10415,10481,2.75,China,playful,Maybe test a small batch first.
+L130,07:17.042,07:19.792,10489,10555,2.75,USA,dry,I wish we'd met last Tuesday.
+L131,07:20.125,07:22.667,10563,10624,2.542,Canada,curious,What did you order this time?
+L132,07:23.000,07:25.500,10632,10692,2.5,USA,playful,One mug. I checked.
+L133,07:27.750,07:30.250,10746,10806,2.5,Canada,curious,Who's the importer?
+L134,07:30.583,07:33.125,10814,10875,2.542,USA,playful,My souvenir shop.
+L135,07:33.458,07:36.000,10883,10944,2.542,Canada,playful,Who pays Customs?
+L136,07:36.333,07:38.833,10952,11012,2.5,USA,dry,My souvenir shop.
+L137,07:39.167,07:41.708,11020,11081,2.542,Canada,curious,Who ultimately bears the cost?
+L138,07:42.042,07:44.542,11089,11149,2.5,USA,playful,Depends on prices and choices.
+L139,07:46.792,07:49.333,11203,11264,2.542,Canada,playful,That's a nice mug.
+L140,07:49.667,07:52.167,11272,11332,2.5,USA,playful,It's yours. Thanks for the garage.
+L141,07:52.500,07:55.042,11340,11401,2.542,Canada,curious,Is there something inside?
+L142,07:57.250,07:59.792,11454,11515,2.542,USA,dry,A lease renewal. For the garage.

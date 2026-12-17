@@ -1,0 +1,182 @@
+# North | A very patriotic misunderstanding | UX
+3 U+ pair mug Behold. The official American souvenir mug.
+3 X? duo mug Did you look underneath?
+2 .~ item base
+3 U- solo empty I was getting to that.
+3 X+ pair crate Your shipment is at the port.
+3 U+ duo phone Great. I'll forward you the bill.
+2 .~ item duty
+3 X? duo duty Why send me your import duty?
+3 U+ pair empty You're the exporter.
+3 X- solo empty And you're importing them.
+2 .~ item forms
+3 U? duo forms Does it actually say that?
+3 X+ pair forms Check the signature.
+3 U- solo empty I need a lawyer.
+# North | The signature | CU
+3 C? pair forms Who placed the order?
+3 U+ duo mug My souvenir shop.
+3 C? solo empty Who's listed as the importer?
+3 U- pair forms My souvenir shop.
+2 .~ item duty
+3 C? duo duty Who normally owes US Customs the duty?
+3 U- solo empty Please stop saying my souvenir shop.
+3 C+ duo paid You're getting the hang of this.
+3 U? pair fee What about the customs broker?
+3 C- duo forms They can handle the paperwork.
+3 C- pair empty Hiring one doesn't erase your obligation.
+2 .~ item error
+3 U- duo phone I'd like to cancel my autograph.
+3 C- solo empty That's a signature.
+# Beijing | The ten dollar cup | XU
+3 X+ pair save Let's do a made-up example.
+3 X- duo save Ten dollars of customs value per mug.
+3 U? duo duty And a pretend twenty percent duty?
+2 .~ item fee
+3 X+ duo fee Two dollars per mug.
+3 U? pair empty Is that today's actual rate?
+3 X- solo empty No. This is an example.
+3 U- duo cost So twelve before other costs.
+2 .~ item crate
+3 X? pair empty How many mugs did you order?
+3 U+ solo empty One.
+2 .~ item stock
+3 X- duo stock One container.
+3 U! pair empty That explains the parking problem.
+# Miami | A broker walks into a port | UC
+3 U? pair forms What if I pay the broker?
+3 C- duo duty Make sure the duty gets paid.
+3 U? solo empty Even if I already sent money?
+3 C- pair forms You're responsible in our example.
+2 .~ item paid
+3 U+ duo coins Fine. Customs got the two.
+3 C? duo mug Now where does the mug go?
+3 U+ pair empty The gift shop.
+3 C? solo empty At what price?
+2 .~ item save
+3 U- duo save Ten sounds friendly.
+3 C- pair cost It cost you twelve.
+3 U! solo empty This shop hates me.
+3 C+ duo plan Time for a pricing experiment.
+# Miami | The first customer | BU
+3 B+ pair mug One souvenir mug, please.
+3 U+ duo cost Twelve dollars.
+3 B? solo empty Wasn't it ten yesterday?
+3 U- pair fee I added the whole duty.
+2 .~ item cost
+3 B- duo tea I brought my own cup.
+3 U! pair empty You were supposed to pay!
+3 B- solo empty I was supposed to choose.
+2 .~ item stock
+3 U? duo mug What if I keep it at ten?
+3 B+ pair tea I'll take two.
+3 U- duo coins I'd lose money on both.
+3 B+ solo empty Then I'll take four.
+2 .~ item error
+# Miami | The middle price | CU
+3 C+ duo eleven Try eleven.
+3 U? pair split Who covers the extra dollar?
+3 C- duo cost You still paid twelve.
+3 C- pair eleven Selling at eleven leaves a dollar short.
+2 .~ item split
+3 U? solo empty So the customer pays one extra?
+3 C+ duo fee And you absorb the other dollar.
+3 U? pair empty Does that always happen?
+3 C- solo empty No. It's one possible outcome.
+2 .~ item phone
+3 U+ duo phone What if I negotiate a discount?
+3 C? pair empty Before your next order?
+3 U- solo empty I was hoping for last Tuesday.
+3 C- duo clock Good luck.
+# Beijing | The disappearing twenty cents | XU
+3 U? pair save Could you sell the next mug for nine?
+3 X- solo empty You're asking me to earn less.
+3 U+ duo stock I'm offering a bigger order.
+3 X? pair empty Where would you put it?
+2 .~ item stock
+3 U- solo empty Canada's garage.
+3 X+ duo nine Suppose the new customs value is nine.
+3 U+ duo fee Plus two dollars duty.
+3 X- pair empty Do the math again.
+2 .~ item math9
+3 X+ duo math9 Twenty percent of nine is one eighty.
+3 U? duo landed Ten eighty total?
+3 X+ pair landed Before other costs, yes.
+3 U+ solo empty I found twenty cents!
+3 X- solo empty You found a calculator.
+# North | Canada's garage fills up | CU
+3 C! pair stock Why is my garage full?
+3 U+ duo mug Excellent news. I negotiated.
+3 C? solo empty Did you negotiate a warehouse?
+2 .~ item stock
+3 U- duo fee How much is rent?
+3 C+ pair empty Two dollars.
+3 U+ duo coins For the whole garage?
+3 C- duo mug Per mug.
+2 .~ item error
+3 U! pair empty That's more than the discount!
+3 C- duo stock Maybe order fewer mugs.
+3 U? pair phone Could we make them closer?
+3 C+ solo empty You could compare suppliers.
+3 U+ duo plan I know a guy.
+# North | The local alternative | UG
+3 U+ pair factory I'll make them right here.
+3 G? duo oven How much is the kiln?
+3 U- solo empty I thought we'd use my toaster.
+2 .~ item burnt
+3 G- pair empty Where will the clay come from?
+3 U? duo crate Do inputs matter too?
+3 G- duo factory Some parts or inputs might be imported.
+3 U- pair duty So I'd have to check those too?
+3 G+ solo empty Yes. Also wages and equipment.
+2 .~ item gears
+3 U+ duo coins But no ocean freight on finished mugs.
+3 G- pair tanker That's a real difference.
+3 U? solo empty Which option wins?
+3 G+ duo plan Write down all the costs.
+# North | An old report enters the chat | UC
+3 U? pair forms Has anyone studied actual tariffs?
+3 C+ duo report The US International Trade Commission did.
+4 C- duo report It studied tariffs from twenty eighteen through twenty twenty-one.
+3 U? solo empty Did foreign sellers eat the bill?
+4 C- duo report US importers bore nearly all the initial cost, on average.
+3 U? pair shop Does that tell us every store price?
+3 C- solo empty No. That's the import stage.
+3 C- duo stock Retailers still make their own decisions.
+2 .~ item mug
+3 U? pair empty So our example isn't a forecast?
+3 C- duo duty Correct. It illustrates the choices.
+3 U? solo empty Could I return the report?
+3 C+ duo report It's free.
+3 U- pair empty Finally, a good deal.
+# North | Sell the handle separately | UX
+3 U+ pair mug I've invented a cheaper mug.
+3 X? duo mug Where's the handle?
+2 .~ item nohandle
+3 U+ solo empty Available separately.
+3 X- duo tea That's just a glass.
+3 U? pair empty What do customers actually want?
+2 .~ item phone
+3 X+ duo forms Read the reviews.
+3 U- solo empty Doesn't leak. Fits cup holder.
+3 X? duo mug Anything about the price?
+3 U- pair empty Yes. Most of the reviews.
+2 .~ item stock
+3 X+ duo plan Maybe test a small batch first.
+3 U- solo empty I wish we'd met last Tuesday.
+# North | The world's smallest order | CU
+3 C? pair crate What did you order this time?
+3 U+ duo mug One mug. I checked.
+2 .~ item mug
+3 C? solo empty Who's the importer?
+3 U+ pair forms My souvenir shop.
+3 C+ duo duty Who pays Customs?
+3 U- solo empty My souvenir shop.
+3 C? pair coins Who ultimately bears the cost?
+3 U+ duo split Depends on prices and choices.
+2 .~ item paid
+3 C+ duo mug That's a nice mug.
+3 U+ pair empty It's yours. Thanks for the garage.
+3 C? solo empty Is there something inside?
+2 .~ item forms
+3 U- duo forms A lease renewal. For the garage.
