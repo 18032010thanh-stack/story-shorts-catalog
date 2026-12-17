@@ -1,0 +1,62 @@
+name: Render 60s Glassdrop HD segments
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/glass60.yml
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-24.04
+    env:
+      VIDEO: glassdrop
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - working-directory: story-shorts-studio/code
+        run: npx tsx --tsconfig src/videos/glassdrop/tsconfig.json src/engine/check/gates.ts
+  render:
+    needs: gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+    env:
+      VIDEO: glassdrop
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q catalog-source.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: story-shorts-studio/code/package-lock.json
+      - working-directory: story-shorts-studio/code
+        run: npm ci
+      - name: Render segment
+        working-directory: story-shorts-studio/code
+        run: |
+          sed -i "s@rt = fr / 30@rt = Math.min(fr * 1.066, 1908) / 30@" src/engine/render/Video.tsx
+          i=${{ matrix.part }}
+          start=$((i * 120))
+          end=$((start + 119))
+          if [ "$end" -gt 1799 ]; then end=1799; fi
+          mkdir -p parts
+          printf -v name '%02d' "$i"
+          npx remotion render src/index.ts Video "parts/part-$name.mp4" --frames="$start-$end" --crf=16 --muted --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --timeout=120000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-part-${{ matrix.part }}
+          path: story-shorts-studio/code/parts/*.mp4
+          if-no-files-found: error
+          retention-days: 2
