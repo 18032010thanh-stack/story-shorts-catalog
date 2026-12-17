@@ -673,7 +673,12 @@ def winter(n,t,p):
   end()
  elif n in ('envelope','reverse'):
   boxy(-112,-74,112,74,3,'fff5cd')
-  if n=='envelope':
+  if n=='envelope' and config['slug']!='santa-offline':
+   for x in [-109,109]:
+    line((x,70),(0,-12),ink,3)
+   shape2([(-110,-72),(110,-72),(0,16)],W,3)
+   dot(0,16,22,RED,3);star(0,16,14,gold)
+  elif n=='envelope':
    push(-37,-1,.68);winter('kennel',t,p);end()
    push(54,0,.79);winter('fir',t,p);end()
   else:
