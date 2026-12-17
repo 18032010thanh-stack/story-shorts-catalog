@@ -1,0 +1,15 @@
+00:00 America presses the red button
+00:40 The world's worst early delivery
+01:20 The fireworks get impatient
+02:00 Instant noodles take forever
+02:40 Return to sender
+03:20 The missing half hour
+04:00 A very long conference call
+04:40 The shortest possible meeting
+05:20 Twelve grapes and a software bug
+06:00 A bell and a battery
+06:40 New York gets a second chance
+07:20 A resolution with a loophole
+Short-01 = 00:00 America presses the red button
+Short-02 = 02:00 Instant noodles take forever
+Short-03 = 05:20 Twelve grapes and a software bug

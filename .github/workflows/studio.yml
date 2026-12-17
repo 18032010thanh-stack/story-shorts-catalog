@@ -1,0 +1,94 @@
+name: Countryballs Studio
+on:
+  push:
+    branches: ['studio/**']
+permissions:
+  contents: read
+jobs:
+  animate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        scene: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "0v", "3v", "8v"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: episode/studio/requirements.txt
+      - working-directory: episode/studio
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libegl1 libgl1 libfontconfig1
+          python -m pip install -q -r requirements.txt
+          python atlas.py "${{ matrix.scene }}"
+          python film.py "${{ matrix.scene }}"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 build/*.mp4)" = 960
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.scene }}
+          path: episode/studio/build/*.mp4
+          compression-level: 0
+          retention-days: 7
+  master:
+    runs-on: ubuntu-24.04
+    needs: animate
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: episode/studio/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: episode/studio/build
+      - working-directory: episode/studio
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -q -r requirements.txt
+          python timeline.py
+          python soundtrack.py
+          python finish.py
+          python verify.py
+          ffmpeg -v error -ss 1 -i ../video/midnight-glitch.mp4 -frames:v 1 -q:v 2 ../video/Thumbnail.jpg
+          ffmpeg -v error -i ../video/midnight-glitch.mp4 -vf 'fps=1/40,scale=384:216,tile=3x4' -frames:v 1 -q:v 3 ../video/Preview.jpg
+          for f in ../video/Short-*.mp4; do
+            test -e "$f" || continue
+            ffmpeg -v error -i "$f" -vf 'fps=1/8,scale=216:384,tile=5x1' -frames:v 1 -q:v 3 "${f%.mp4}.jpg"
+          done
+          cd ..
+          zip -q -r video/Editor.zip edit
+          cd video
+          sha256sum *.jpg *.mp4 Editor.zip > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Masters
+          path: episode/video/
+          compression-level: 0
+          retention-days: 14
+
+      - name: Release verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "midnight-glitch" --target "$GITHUB_SHA" --latest=false --title "midnight-glitch" --notes "Countryballs • 24 fps • music and effects • dialogue sheets in Editor.zip" episode/video/*

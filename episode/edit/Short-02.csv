@@ -1,0 +1,11 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L033,00:00.125,00:02.875,3,69,2.75,Japan,dry,"America, you broke my instant noodles."
+L034,00:03.208,00:05.958,77,143,2.75,USA,curious,How do you break noodles?
+L035,00:06.292,00:09.042,151,217,2.75,Japan,dry,I set a three-second timer.
+L036,00:11.417,00:14.167,274,340,2.75,Japan,dry,That was twenty minutes ago.
+L037,00:14.500,00:17.208,348,413,2.708,USA,curious,Why only three seconds?
+L038,00:17.542,00:20.292,421,487,2.75,Japan,dry,They had three seconds left.
+L039,00:22.708,00:25.417,545,610,2.708,USA,playful,Good news. I can restart the clock.
+L040,00:30.875,00:33.625,741,807,2.75,Japan,curious,Did you start it over?
+L041,00:33.958,00:36.708,815,881,2.75,USA,dry,Just the last three seconds.
+L042,00:37.042,00:39.792,889,955,2.75,Japan,shocked,That's the entire problem!

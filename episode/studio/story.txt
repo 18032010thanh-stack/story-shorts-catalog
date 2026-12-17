@@ -1,0 +1,181 @@
+# North | America presses the red button | UC
+3 U+ pair globe One ball. One countdown. Everybody gets midnight!
+3 C? solo sun It's five in the morning in New York.
+3 U+ duo remote And I'm already done planning tonight.
+2 .~ item press
+3 C! pair empty Did you just sync the entire planet?
+2 U+ solo empty You're welcome.
+2 .~ item launch
+3 U! pair empty Where'd the Times Square ball go?
+3 C- duo signal Somewhere that's actually having New Year's.
+3 U? solo empty Who got there first?
+3 C+ pair globe Kiritimati. In Kiribati.
+3 U- duo remote Fine. I'll just hit undo.
+2 .~ item undo
+3 C- solo empty That's the volume.
+2 .~ item overload
+# Auckland | The world's worst early delivery | NU
+3 N- pair globe New York? A giant disco ball just landed here.
+3 U+ pair remote Great! You found my midnight.
+3 N? solo watch Your midnight? It's ours in ten seconds.
+2 .~ item timer
+3 N+ solo empty Five, four, three...
+2 .~ item stuck
+2 N? solo empty Three?
+3 U- duo remote It's waiting for everybody to be ready.
+3 N! solo empty There are kids out here in pajamas!
+3 U+ pair empty Tell them it's a practice countdown.
+3 N- solo sleepy They practiced. They went to bed.
+3 .~ item launch
+3 U? pair empty Did it leave a forwarding address?
+3 N- solo empty It left a very round hole.
+# Sydney | The fireworks get impatient | AN
+3 A! duo globe Your disco ball's jammed the harbor bridge!
+3 N- pair empty Whatever you do, don't count to three.
+3 A? solo empty Why? What happens at three?
+2 .~ item stuck
+2 A- solo empty Ah.
+3 A+ duo rocket Good thing fireworks have their own clocks.
+3 .~ item fireworks
+3 N? pair empty Can you see the ball?
+3 A- solo empty Hard to miss. It's glowing.
+3 .~ item battery
+3 A? duo battery Wait. Every cheer charges this thing?
+3 N+ solo empty Try a louder one.
+3 .~ item overload
+3 A! pair empty Whoops. Sorry, Japan!
+# Tokyo | Instant noodles take forever | JU
+3 J- duo noodles America, you broke my instant noodles.
+3 U? pair empty How do you break noodles?
+3 J- solo timer I set a three-second timer.
+2 .~ item stuck
+3 J- pair empty That was twenty minutes ago.
+3 U? duo noodles Why only three seconds?
+3 J- solo empty They had three seconds left.
+2 .~ item noodles
+3 U+ pair empty Good news. I can restart the clock.
+2 .~ item press
+3 .~ item stuck
+3 J? solo empty Did you start it over?
+3 U- solo empty Just the last three seconds.
+3 J! duo noodles That's the entire problem!
+# Beijing | Return to sender | XJ
+3 X? duo globe Is this yours? It came through our roof.
+3 J- pair empty Did it bring my kitchen timer?
+3 X- solo empty No. But it picked up a dumpling.
+3 .~ item dumpling
+3 J? pair empty Why is the dumpling moving?
+3 .~ item dumplings
+2 X! solo empty It's multiplying!
+3 J+ duo stamp Put a return label on the ball.
+3 .~ item stamps
+3 X- solo signal The address keeps changing.
+3 J? pair empty Where does it say now?
+3 X+ solo empty India. In two and a half hours.
+3 J- solo empty I've got time for noodles.
+2 .~ item stuck
+# Mumbai | The missing half hour | IX
+3 I? duo half Why did I get half a countdown?
+3 X- pair watch Our clocks are two and a half hours apart.
+3 I- solo empty So it rounded me down?
+3 .~ item half
+3 I+ duo pizza Let's try this with a pizza.
+3 X? pair pizza Are you explaining time zones?
+2 I+ solo empty I'm ordering lunch.
+3 .~ item slice
+3 X- duo gears I found the setting. Whole hours only.
+3 I- solo empty Now there's your problem.
+3 .~ item gears
+3 I+ pair half Give every city its own dial.
+3 X? solo signal Can you send that to New York?
+2 I- solo empty If they pick up.
+# Moscow | A very long conference call | RU
+3 R- duo phone America, your call is on hold.
+3 U! pair empty You're the one who called me!
+3 R- solo empty I know. I put myself on hold.
+3 .~ item mugs
+3 U? duo watch How many clocks do you need?
+3 R- pair empty Russia has eleven time zones.
+3 .~ item echo
+3 R+ solo empty Eleven chances to make a resolution.
+3 U? pair empty What's yours?
+3 R- solo phone Answer fewer calls.
+2 .~ item signal
+3 U! solo empty Wait! How do I fix the ball?
+3 R- duo plug Start by unplugging it.
+2 .~ item cable
+# Berlin | The shortest possible meeting | GF
+3 G+ duo plan I scheduled a meeting to solve midnight.
+3 F? pair empty How long?
+2 G- solo timer Three seconds.
+2 .~ item stuck
+3 F- solo empty This could take all night.
+3 G+ pair gears India sent a design. Independent clocks.
+3 .~ item plan
+3 F? duo globe And the ball? There's only one.
+3 G- solo empty We could build twenty-four copies.
+3 F- solo half Still forgetting the half hours.
+3 G? pair empty What would you do?
+3 F+ duo globe Look at the little mirrors.
+3 .~ item lights
+3 G+ pair empty One light. A thousand reflections.
+# Madrid | Twelve grapes and a software bug | EU
+3 E! duo grapes America, I need those last three seconds.
+3 U? pair empty Why? What's happening in Spain?
+3 E+ solo grapes Twelve grapes. One for each midnight chime.
+3 .~ item grapes
+3 U+ pair empty Sounds easy enough.
+3 E- duo stuck Your countdown keeps looping at three.
+3 U? solo empty How many grapes have you eaten?
+2 .~ item grapes
+2 E- solo empty Forty-seven.
+3 U! solo empty Stop eating the grapes!
+3 E? pair empty What if the next one's lucky?
+3 .~ item signal
+3 U- duo phone I'm putting you on hold.
+3 E+ solo empty Great. Forty-eight.
+# Britain | A bell and a battery | BG
+3 B- duo gong We have a perfectly good bell.
+3 G+ pair empty We need it to wake up the ball.
+3 B? solo empty Have you tried asking politely?
+3 .~ item sleepy
+3 B- duo tea Would you care for a cup of tea?
+2 .~ item sleepy
+3 G- solo empty Try the bell.
+3 .~ item gong
+3 .~ item battery
+3 B! pair globe Good heavens. It's fully charged!
+3 G+ duo lights Aim those mirrors at each city.
+3 B? solo empty And what do we tell America?
+3 G- pair remote Take your finger off the button.
+2 .~ item launch
+# North | New York gets a second chance | UC
+3 C! pair globe Look up! It's coming home.
+3 .~ item drop
+3 U- solo remote I thought one big party would be better.
+3 C+ pair empty You wanted everyone in the same room.
+3 U- solo empty Yeah. Just for a second.
+3 C+ duo lights What if we leave the lights on?
+3 .~ item relay
+3 U+ pair plug Every city gets its own countdown.
+3 C? solo empty Ready to let go?
+2 .~ item cable
+2 U- solo empty Three.
+2 C+ solo empty Two.
+2 U+ solo empty One!
+4 .~ item party
+# North | A resolution with a loophole | UM
+3 .~ item fireworks
+3 M+ pair globe Happy New Year, New York!
+3 U+ solo empty We did it. Nobody got left out.
+3 .~ item relay
+3 M? duo watch What about Los Angeles?
+3 U+ pair empty Three hours to go. I'll stay up.
+3 M- solo empty And Honolulu?
+3 U- duo sleepy Five more hours. Sure.
+3 .~ item dawn
+3 M? pair empty Still doing that New Year's resolution?
+3 U+ solo empty Absolutely. Less screen time.
+3 .~ item phone
+3 U! duo signal Why do I have forty-eight messages?
+2 E+ solo grapes One more grape?
