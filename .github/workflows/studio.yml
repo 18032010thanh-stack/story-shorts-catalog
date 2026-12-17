@@ -13,17 +13,17 @@ jobs:
       max-parallel: 5
       fail-fast: false
       matrix:
-        scene: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "0v", "3v", "8v"]
+        scene: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v4
-        if: matrix.scene == '2'
+        if: fromJSON(matrix.scene) < 7
         continue-on-error: true
         with:
-          name: part-2
-          run-id: 50180465383
+          name: part-${{ matrix.scene }}
+          run-id: 50181282198
           github-token: ${{ github.token }}
           path: episode/studio/build
       - uses: actions/setup-python@v5
@@ -38,7 +38,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg libegl1 libgl1 libfontconfig1
           python -m pip install -q -r requirements.txt
-          if [ ! -s build/02.mp4 ]; then
+          if ! compgen -G 'build/*.mp4' >/dev/null; then
             python atlas.py "${{ matrix.scene }}"
             python film.py "${{ matrix.scene }}"
           fi
@@ -83,10 +83,6 @@ jobs:
           python verify.py
           cp ../cover.jpg ../video/Thumbnail.jpg
           ffmpeg -v error -i ../video/midnight-glitch.mp4 -vf 'fps=1/40,scale=384:216,tile=3x4' -frames:v 1 -q:v 3 ../video/Preview.jpg
-          for f in ../video/Short-*.mp4; do
-            test -e "$f" || continue
-            ffmpeg -v error -i "$f" -vf 'fps=1/8,scale=216:384,tile=5x1' -frames:v 1 -q:v 3 "${f%.mp4}.jpg"
-          done
           cd ..
           zip -q -r video/Editor.zip edit
           cd video
@@ -103,4 +99,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload midnight-glitch episode/video/* --clobber
-          gh release edit midnight-glitch --target "$GITHUB_SHA" --title 'Midnight Glitch | 8 minutes + 3 Shorts' --notes 'A New Year comedy. Full HD, music and effects only. Editor.zip includes English dialogue sheets and instructions for adding voices.' --draft=false --latest=false
+          gh release edit midnight-glitch --target "$GITHUB_SHA" --title 'Midnight Glitch | Countryballs' --notes 'An eight-minute New Year comedy. Full HD, music and effects only. Editor.zip includes English dialogue and instructions for adding voices.' --draft=false --latest=false

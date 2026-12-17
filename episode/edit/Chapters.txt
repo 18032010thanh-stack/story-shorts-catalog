@@ -10,6 +10,3 @@
 06:00 A bell and a battery
 06:40 New York gets a second chance
 07:20 A resolution with a loophole
-Short-01 = 00:00 America presses the red button
-Short-02 = 02:00 Instant noodles take forever
-Short-03 = 05:20 Twelve grapes and a software bug
