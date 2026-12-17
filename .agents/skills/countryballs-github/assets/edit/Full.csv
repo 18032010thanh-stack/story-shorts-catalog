@@ -1,0 +1,138 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.125,00:02.708,3,65,2.583,USA,shocked,Santa just landed on my garage.
+L002,00:03.042,00:05.625,73,135,2.583,Canada,curious,Did he leave anything?
+L003,00:07.917,00:10.542,190,253,2.625,USA,dry,A very detailed error message.
+L004,00:10.875,00:13.458,261,323,2.583,Canada,curious,Why's his navigator offline?
+L005,00:13.792,00:16.375,331,393,2.583,USA,playful,I installed a little update.
+L006,00:18.667,00:21.250,448,510,2.583,Canada,shocked,You updated Christmas? Tonight?
+L007,00:21.583,00:24.167,518,580,2.583,USA,dry,It said two minutes.
+L008,00:24.500,00:27.125,588,651,2.625,Canada,dry,When did you start?
+L009,00:27.458,00:30.042,659,721,2.583,USA,dry,Thanksgiving.
+L010,00:32.333,00:34.917,776,838,2.583,Canada,shocked,There's still a present inside.
+L011,00:35.250,00:37.833,846,908,2.583,USA,curious,Who's it for?
+L012,00:40.125,00:42.667,963,1024,2.542,Canada,curious,There's a drawing instead of an address.
+L013,00:43.000,00:45.500,1032,1092,2.5,USA,playful,Easy. Red house. Snow.
+L014,00:47.750,00:50.250,1146,1206,2.5,Canada,dry,That narrows it down to Canada.
+L015,00:50.583,00:53.125,1214,1275,2.542,USA,curious,Which part?
+L016,00:53.458,00:56.000,1283,1344,2.542,Canada,dry,Yes.
+L017,00:58.208,01:00.750,1397,1458,2.542,USA,curious,What's that blue star?
+L018,01:01.083,01:03.583,1466,1526,2.5,Canada,playful,It's hanging above the door.
+L019,01:03.917,01:06.458,1534,1595,2.542,USA,playful,I'll search for it.
+L020,01:08.708,01:11.208,1649,1709,2.5,Canada,dry,How's that update going?
+L021,01:11.542,01:14.083,1717,1778,2.542,USA,dry,"Estimated time remaining, Easter."
+L022,01:14.417,01:16.917,1786,1846,2.5,Canada,playful,Let's find it ourselves.
+L023,01:17.250,01:19.792,1854,1915,2.542,USA,shocked,Who's driving?
+L024,01:20.125,01:22.667,1923,1984,2.542,Britain,shocked,You're on the wrong side!
+L025,01:23.000,01:25.500,1992,2052,2.5,USA,curious,Of what? The sky?
+L026,01:25.833,01:28.375,2060,2121,2.542,Britain,dry,"My roof, for a start."
+L027,01:30.583,01:33.125,2174,2235,2.542,USA,curious,Have you seen this house?
+L028,01:33.458,01:36.000,2243,2304,2.542,Britain,playful,Red brick. Looks like mine.
+L029,01:36.333,01:38.833,2312,2372,2.5,USA,curious,And the blue star?
+L030,01:39.167,01:41.708,2380,2441,2.542,Britain,dry,That's a little trickier.
+L031,01:43.917,01:46.458,2494,2555,2.542,Britain,playful,I have a blue teacup.
+L032,01:46.792,01:49.333,2563,2624,2.542,USA,dry,Can't hang tea on a door.
+L033,01:51.542,01:54.083,2677,2738,2.542,Britain,playful,I beg to differ.
+L034,01:54.417,01:56.917,2746,2806,2.5,USA,curious,Which way to France?
+L035,01:57.250,01:59.792,2814,2875,2.542,Britain,dry,Try up first.
+L036,02:00.125,02:02.708,2883,2945,2.583,France,curious,Who wrapped this parcel?
+L037,02:03.042,02:05.625,2953,3015,2.583,USA,playful,I did. Waterproof. Bearproof.
+L038,02:07.917,02:10.542,3070,3133,2.625,France,dry,Also apparently childproof.
+L039,02:10.875,02:13.458,3141,3203,2.583,USA,curious,Do you recognize the drawing?
+L040,02:13.792,02:16.375,3211,3273,2.583,France,playful,Wait. Turn it over.
+L041,02:18.667,02:21.250,3328,3390,2.583,France,shocked,There are tiny tracks.
+L042,02:21.583,02:24.167,3398,3460,2.583,USA,playful,It lives near a railway!
+L043,02:24.500,02:27.125,3468,3531,2.625,France,dry,Those are hoofprints.
+L044,02:27.458,02:30.042,3539,3601,2.583,USA,curious,Are you absolutely sure?
+L045,02:32.333,02:34.917,3656,3718,2.583,France,dry,Ask the witness.
+L046,02:35.250,02:37.833,3726,3788,2.583,USA,shocked,He's eating the evidence.
+L047,02:40.125,02:42.667,3843,3904,2.542,Germany,playful,I have a backup navigator.
+L048,02:43.000,02:45.500,3912,3972,2.5,USA,curious,How long does the battery last?
+L049,02:45.833,02:48.375,3980,4041,2.542,Germany,dry,It doesn't have one.
+L050,02:50.583,02:53.125,4094,4155,2.542,USA,shocked,How does it download maps?
+L051,02:53.458,02:56.000,4163,4224,2.542,Germany,dry,It points north.
+L052,02:56.333,02:58.833,4232,4292,2.5,USA,curious,And then?
+L053,02:59.167,03:01.708,4300,4361,2.542,Germany,dry,You do the rest.
+L054,03:03.917,03:06.458,4414,4475,2.542,USA,playful,Look. North is moving.
+L055,03:06.792,03:09.333,4483,4544,2.542,Germany,shocked,Get that away from the motor.
+L056,03:11.542,03:14.083,4597,4658,2.542,Germany,dry,Let's compare the tracks instead.
+L057,03:14.417,03:16.917,4666,4726,2.5,USA,curious,Why are there only three?
+L058,03:17.250,03:19.792,4734,4795,2.542,Germany,dry,Somebody lost a shoe.
+L059,03:20.125,03:22.667,4803,4864,2.542,Russia,curious,Looking for one of these?
+L060,03:23.000,03:25.500,4872,4932,2.5,USA,shocked,That's our missing shoe!
+L061,03:27.750,03:30.250,4986,5046,2.5,Russia,dry,He dropped it in my soup.
+L062,03:30.583,03:33.125,5054,5115,2.542,USA,curious,Where did he go?
+L063,03:33.458,03:36.000,5123,5184,2.542,Russia,dry,Follow the tracks past the tree.
+L064,03:38.208,03:40.750,5237,5298,2.542,USA,shocked,They stop right here.
+L065,03:41.083,03:43.583,5306,5366,2.5,Russia,dry,You know what reindeer can do?
+L066,03:43.917,03:46.458,5374,5435,2.542,USA,curious,Read?
+L067,03:48.708,03:51.208,5489,5549,2.5,Russia,dry,Fly.
+L068,03:51.542,03:54.083,5557,5618,2.542,USA,curious,Could we follow him?
+L069,03:54.417,03:56.917,5626,5686,2.5,Russia,playful,Do you have snacks?
+L070,03:57.250,03:59.792,5694,5755,2.542,USA,dry,I used to.
+L071,04:00.125,04:02.667,5763,5824,2.542,Japan,curious,Is this your cookie?
+L072,04:03.000,04:05.500,5832,5892,2.5,USA,playful,I'd recognize that bite anywhere.
+L073,04:07.750,04:10.250,5946,6006,2.5,Japan,dry,So would the passenger.
+L074,04:10.583,04:13.125,6014,6075,2.542,USA,curious,Did he come alone?
+L075,04:13.458,04:16.000,6083,6144,2.542,Japan,playful,He brought a tiny bell.
+L076,04:18.208,04:20.750,6197,6258,2.542,USA,shocked,There's that blue star!
+L077,04:21.083,04:23.583,6266,6326,2.5,Japan,curious,What else is in the picture?
+L078,04:23.917,04:26.458,6334,6395,2.542,USA,dry,A red house. No windows.
+L079,04:26.792,04:29.333,6403,6464,2.542,Japan,curious,No windows at all?
+L080,04:29.667,04:32.167,6472,6532,2.5,USA,curious,Doesn't every house have windows?
+L081,04:34.417,04:36.917,6586,6646,2.5,Japan,playful,Depends who's living inside.
+L082,04:37.250,04:39.792,6654,6715,2.542,USA,dry,That sounded important.
+L083,04:40.125,04:42.667,6723,6784,2.542,Australia,playful,Nice landing. Missed the pool.
+L084,04:43.000,04:45.500,6792,6852,2.5,USA,shocked,Where did all your snow go?
+L085,04:45.833,04:48.375,6860,6921,2.542,Australia,dry,It's December. We're having summer.
+L086,04:50.583,04:53.125,6974,7035,2.542,USA,curious,"Red house, snow, blue star?"
+L087,04:53.458,04:56.000,7043,7104,2.542,Australia,dry,Can I see that?
+L088,04:58.208,05:00.750,7157,7218,2.542,Australia,curious,Why is the tree so big?
+L089,05:01.083,05:03.583,7226,7286,2.5,USA,playful,Artistic license.
+L090,05:03.917,05:06.458,7294,7355,2.542,Australia,dry,Or the house is tiny.
+L091,05:08.708,05:11.208,7409,7469,2.5,USA,shocked,It fits under the tree!
+L092,05:11.542,05:14.083,7477,7538,2.542,Australia,curious,What's inside the parcel?
+L093,05:14.417,05:16.917,7546,7606,2.5,USA,dry,Can't open somebody else's present.
+L094,05:17.250,05:19.792,7614,7675,2.542,Australia,playful,Then give it a shake.
+L095,05:20.125,05:22.667,7683,7744,2.542,New Zealand,curious,Do that again.
+L096,05:24.875,05:27.417,7797,7858,2.542,USA,dry,One little jingle.
+L097,05:27.750,05:30.250,7866,7926,2.5,New Zealand,dry,Listen after the jingle.
+L098,05:34.417,05:36.917,8026,8086,2.5,USA,shocked,Something answered!
+L099,05:37.250,05:39.792,8094,8155,2.542,New Zealand,curious,What's under that sack?
+L100,05:42.042,05:44.542,8209,8269,2.5,USA,shocked,You caught up with us again?
+L101,05:44.875,05:47.417,8277,8338,2.542,New Zealand,playful,He's waiting for his shoe.
+L102,05:49.667,05:52.167,8392,8452,2.5,USA,curious,Can you take us here?
+L103,05:52.500,05:55.042,8460,8521,2.542,New Zealand,dry,Try asking him in cookie.
+L104,05:57.250,05:59.792,8574,8635,2.542,USA,playful,He said yes!
+L105,06:00.125,06:02.708,8643,8705,2.583,Canada,curious,You're back already?
+L106,06:03.042,06:05.625,8713,8775,2.583,USA,dry,We went around the world.
+L107,06:05.958,06:08.583,8783,8846,2.625,Canada,dry,I made cocoa.
+L108,06:10.875,06:13.458,8901,8963,2.583,USA,curious,Where do these tracks lead?
+L109,06:13.792,06:16.375,8971,9033,2.583,Canada,dry,Behind your garage.
+L110,06:18.667,06:21.250,9088,9150,2.583,USA,shocked,A little red house!
+L111,06:21.583,06:24.167,9158,9220,2.583,Canada,curious,No blue star though.
+L112,06:24.500,06:27.125,9228,9291,2.625,USA,playful,Hang the bell on the door.
+L113,06:29.375,06:32.000,9345,9408,2.625,Canada,shocked,That sound again.
+L114,06:34.292,06:36.875,9463,9525,2.583,USA,dry,That's my neighbor's puppy.
+L115,06:37.208,06:39.792,9533,9595,2.583,Canada,playful,Found our customer.
+L116,06:40.125,06:42.583,9603,9662,2.458,USA,curious,How's he supposed to unwrap it?
+L117,06:42.917,06:45.375,9670,9729,2.458,Canada,dry,Waterproof. Bearproof.
+L118,06:49.417,06:51.875,9826,9885,2.458,Canada,dry,Apparently not puppyproof.
+L119,06:52.208,06:54.667,9893,9952,2.458,USA,curious,A collar with a little star?
+L120,06:55.000,06:57.458,9960,10019,2.458,Canada,playful,Look at the drawing again.
+L121,06:59.667,07:02.125,10072,10131,2.458,USA,playful,He signed his own Christmas list.
+L122,07:02.458,07:04.917,10139,10198,2.458,Canada,curious,With what?
+L123,07:07.083,07:09.542,10250,10309,2.458,USA,dry,Right. The tiny footprints.
+L124,07:09.875,07:12.333,10317,10376,2.458,Canada,playful,Put it on him.
+L125,07:14.542,07:17.000,10429,10488,2.458,USA,playful,That's Christmas delivered.
+L126,07:17.333,07:19.792,10496,10555,2.458,Canada,curious,Is your phone ringing?
+L127,07:20.125,07:22.583,10563,10622,2.458,Canada,playful,The update finally finished.
+L128,07:22.917,07:25.375,10630,10689,2.458,USA,shocked,We have navigation again!
+L129,07:27.583,07:30.042,10742,10801,2.458,Canada,curious,Where's Santa headed?
+L130,07:30.375,07:32.833,10809,10868,2.458,USA,dry,My garage.
+L131,07:33.167,07:35.625,10876,10935,2.458,Canada,shocked,Tell him we found the address!
+L132,07:37.792,07:40.250,10987,11046,2.458,USA,dry,I think he knows.
+L133,07:40.583,07:43.042,11054,11113,2.458,Canada,curious,Wait. Another package?
+L134,07:45.250,07:47.708,11166,11225,2.458,USA,playful,He got me a compass.
+L135,07:48.042,07:50.500,11233,11292,2.458,Canada,dry,Smart man.
+L136,07:50.833,07:53.292,11300,11359,2.458,USA,curious,Where's the charging port?
+L137,07:55.458,07:57.917,11411,11470,2.458,Canada,shocked,Step away from the compass.
