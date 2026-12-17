@@ -4,6 +4,7 @@ on:
     branches: ['studio/**']
 permissions:
   contents: read
+  actions: read
 jobs:
   animate:
     runs-on: ubuntu-24.04
@@ -17,6 +18,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: matrix.scene == '2'
+        continue-on-error: true
+        with:
+          name: part-2
+          run-id: 50180465383
+          github-token: ${{ github.token }}
+          path: episode/studio/build
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -29,8 +38,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg libegl1 libgl1 libfontconfig1
           python -m pip install -q -r requirements.txt
-          python atlas.py "${{ matrix.scene }}"
-          python film.py "${{ matrix.scene }}"
+          if [ ! -s build/02.mp4 ]; then
+            python atlas.py "${{ matrix.scene }}"
+            python film.py "${{ matrix.scene }}"
+          fi
           test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 build/*.mp4)" = 960
       - uses: actions/upload-artifact@v4
         with:
@@ -70,7 +81,7 @@ jobs:
           python soundtrack.py
           python finish.py
           python verify.py
-          ffmpeg -v error -ss 1 -i ../video/midnight-glitch.mp4 -frames:v 1 -q:v 2 ../video/Thumbnail.jpg
+          cp ../cover.jpg ../video/Thumbnail.jpg
           ffmpeg -v error -i ../video/midnight-glitch.mp4 -vf 'fps=1/40,scale=384:216,tile=3x4' -frames:v 1 -q:v 3 ../video/Preview.jpg
           for f in ../video/Short-*.mp4; do
             test -e "$f" || continue
@@ -91,4 +102,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "midnight-glitch" --target "$GITHUB_SHA" --latest=false --title "midnight-glitch" --notes "Countryballs • 24 fps • music and effects • dialogue sheets in Editor.zip" episode/video/*
+          gh release upload midnight-glitch episode/video/* --clobber
+          gh release edit midnight-glitch --target "$GITHUB_SHA" --title 'Midnight Glitch | 8 minutes + 3 Shorts' --notes 'A New Year comedy. Full HD, music and effects only. Editor.zip includes English dialogue sheets and instructions for adding voices.' --draft=false --latest=false

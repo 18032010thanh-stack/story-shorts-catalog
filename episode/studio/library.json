@@ -1,5 +1,74 @@
 {
- "characters":{"U":"USA","C":"Canada","B":"Britain","F":"France","A":"Australia","M":"Mexico","S":"Switzerland","J":"Japan","N":"New Zealand","R":"Russia","X":"China","G":"Germany","I":"India","T":"Italy","E":"Spain","P":"Poland","V":"Vietnam","H":"Netherlands"},
- "maps":{"Auckland":[174,-38,48,"NZL"],"Beijing":[112,36,25,"CHN"],"Mumbai":[78,20,36,"IND"],"Moscow":[42,55,25,"RUS"],"Berlin":[11,51,72,"DEU"],"Madrid":[-4,40,66,"ESP"],"Rome":[12,42,59,"ITA"],"Hanoi":[106,17,52,"VNM"]},
- "props":"globe drop stuck launch twin remote press undo overload battery plan cable plug half sun fireworks rocket grapes gong pizza slice sleepy noodles dumpling dumplings stamps stamp gears watch mugs echo relay lights party timer signal dawn"
+ "characters": {
+  "U": "USA",
+  "C": "Canada",
+  "B": "Britain",
+  "F": "France",
+  "A": "Australia",
+  "M": "Mexico",
+  "S": "Switzerland",
+  "J": "Japan",
+  "N": "New Zealand",
+  "R": "Russia",
+  "X": "China",
+  "G": "Germany",
+  "I": "India",
+  "T": "Italy",
+  "E": "Spain",
+  "P": "Poland",
+  "V": "Vietnam",
+  "H": "Netherlands"
+ },
+ "maps": {
+  "Auckland": [
+   174,
+   -38,
+   48,
+   "NZL"
+  ],
+  "Beijing": [
+   112,
+   36,
+   25,
+   "CHN"
+  ],
+  "Mumbai": [
+   78,
+   20,
+   36,
+   "IND"
+  ],
+  "Moscow": [
+   42,
+   55,
+   25,
+   "RUS"
+  ],
+  "Berlin": [
+   11,
+   51,
+   72,
+   "DEU"
+  ],
+  "Madrid": [
+   -4,
+   40,
+   66,
+   "ESP"
+  ],
+  "Rome": [
+   12,
+   42,
+   59,
+   "ITA"
+  ],
+  "Hanoi": [
+   106,
+   17,
+   52,
+   "VNM"
+  ]
+ },
+ "props": "globe drop stuck launch twin remote press undo overload battery plan cable plug half sun fireworks rocket grapes gong pizza slice sleepy noodles dumpling dumplings stamps stamp gears watch mugs echo relay lights party timer signal dawn",
+ "base_props": "alarm blank boat bucket calendar case cheers clock clockline curve dots doze draw dust elastic empty eraser escape flip hat hug knot loop net nod open pencil phone picture postcard queue rail restore rope run rush sail shade shift ship snag spin splash spoon spray stretch stretch2 surf tag tape tea ticket tip tired train wake wave whiskers"
 }

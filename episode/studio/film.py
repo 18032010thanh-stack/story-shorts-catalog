@@ -217,16 +217,35 @@ def actor(c,x,y,r,side,mood,t,d,talk=False,acc='',phase=0):
   end()
  push(side*17+3*sin(t*2),-7+3*cos(t*3))
  blink=exp(-(((t+ord(c)*.18)%2.93-1.4)/.059)**2)
+ style=reaction if talk else (reaction+1)%5
+ accent=zoom(d,.02,.24)*(1-zoom(d,length-.40,length-.13))
  for k in [-1,1]:
   push(k*34,0)
-  if mood=='+' and (d>length*.69 or (not talk and sin(t*3)>.15)):
+  if mood=='+' and style==1 and accent>.57:
+   star(0,0,22,K);star(0,0,16,gold)
+  elif mood=='+' and ((style==2 and k==1 and accent>.4) or d>length*.69 or (not talk and sin(t*3)>.15)):
    path(P().moveTo(-15,5).quadTo(-1,-17,15,4),K,5)
+  elif mood=='-' and style==2 and accent>.56:
+   line((-15,-4),(15,-4),K,4)
+  elif mood=='!' and style==2 and d<.42:
+   path(P().moveTo(14*k,-15).lineTo(-9*k,0).lineTo(14*k,15),K,5)
   else:
    hh=({'!':25,'?':20,'-':16,'+':19}[mood]+(4*k if mood=='?' else 0))*(1-.96*blink)
+   if mood=='-' and style==3:hh*=1-.55*accent
+   if mood=='!' and style==1:hh*=1+.17*accent
+   if mood=='?' and style==3:hh*=1+.28*k*accent
    oval(0,0,16,hh,W);oval(0,0,16,hh,K,3.5)
-   if mood=='-':line((-17,-16-3*k),(17,-16+3*k),K,4.5)
+   if mood=='-':line((-17,-hh-3*k),(17,-hh+3*k),K,4.5)
+   if mood=='?' and style==1:line((-12,-28+4*k),(13,-28-5*k),K,4)
+   if mood=='?' and style==4 and k==-1:line((-15,-28-4*accent),(12,-29),K,4)
+   if mood=='!' and style==4:line((-17,-24-10*k),(17,-24+10*k),K,5)
+   if mood=='+' and style==4:oval(2,24,10,4,'85ff5367')
+   if mood=='!' and style==3:oval(0,29+6*sin(6*t),6,10,'79eaff');oval(0,29+6*sin(6*t),6,10,K,2)
   end()
- if c=='U' and mood!='!':glasses()
+ if c=='U' and mood!='!':
+  push(0,-23*accent if mood=='?' and style in (2,3) else 0);glasses();end()
+ if mood=='-' and style==4 or mood=='?' and style==2:
+  push(-56*side,-27+5*accent);path(P().moveTo(0,-14).cubicTo(17,7,0,18,-6,6).close(),'5edfff');end()
  if c=='C':
   for k in [-1,1]:oval(40*k,22,9,4,'66ff4764')
  push(2,36 if c!='M' else 46,.91,side*-3)
@@ -591,7 +610,7 @@ def obj(n,t,p):
     for j in [-1,1]:line((x+10*j,y-10),(x-10*j,y+10),RED,4)
  elif n=='phone':
   boxy(-48,-86,48,86,12,'3b3152',6);boxy(-40,-73,40,71,6,'429bea',2)
-  push(0,-13,.32);body('M');end()
+  push(0,-13,.32);body(caller);end()
   for i in [-1,1]:dot(i*19,47,11,RED if i<0 else '41ec72',2);alarm(i*63,-8,i,.66+.2*sin(28*t))
  elif n in ['pencil','tip']:pencil()
  elif n=='tape':
@@ -617,10 +636,12 @@ def rays(x,y,t):
   push(x,y,1,rng.random()*360)
   poly([(rng.randrange(425,860)+85*sin(30*t+i),0),(1420,11),(1420,-11)],'80ffffff');end()
 def render(f,q,portrait=False):
- global g,length,tall
+ global g,length,tall,reaction,caller
  tall=portrait
  t=f/F;d=(f-q['start'])/F;length=(q['stop']-q['start'])/F;p=d/length
  i=q['scene'];k=q['k'];sc=scenes[i];who=q['actor'];mood=q['mood'];v=q['view'];n=q['prop']
+ reaction=(k+3*i)%5
+ caller=sc['pair'][0] if who==sc['pair'][1] else sc['pair'][1]
  port=portrait
  Wd,Ht=(1080,1920) if port else (1920,1080)
  surface=s.Surface(Wd,Ht);g=surface.getCanvas()

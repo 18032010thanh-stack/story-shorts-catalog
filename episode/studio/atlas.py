@@ -1,8 +1,9 @@
 import film as m
 from film import *
-world=[(i['properties']['ADM0_A3'],shape(i['geometry'])) for i in json.load(open('map.json'))['features']]
 from timeline import lib
 zones={key:val for key,val in lib['maps'].items() if key==scenes[int(sys.argv[1].rstrip('v'))]['loc']}
+if not zones:sys.exit(0)
+world=[(i['properties']['ADM0_A3'],shape(i['geometry'])) for i in json.load(open('map.json'))['features']]
 def atlas():
  for key,(x,y,k,focus) in zones.items():
   print(key,flush=True)
