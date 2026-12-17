@@ -1,0 +1,60 @@
+name: Border Break • verify and publish version 1
+on:
+  push:
+    branches: [render/countryballs-border-break]
+    paths: [.github/workflows/border-break-release.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RENDER_RUN: '50174003455'
+      TAG: border-break-v1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            border-break
+            .github/workflows
+          persist-credentials: false
+      - name: Confirm successful source render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..50}; do
+            status=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN --jq '.conclusion // .status')
+            if [[ "$status" == success ]]; then break; fi
+            if [[ "$status" == failure || "$status" == cancelled ]]; then exit 1; fi
+            sleep 12
+          done
+          test "$status" = success
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '50174003455'
+          github-token: ${{ github.token }}
+          name: Border-Break-Masters
+          path: border-break/video
+      - name: Check all frames, timing sheets and audio
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python3 border-break/studio/verify.py
+          git archive -o Border-Break-Studio.zip HEAD border-break .github/workflows/border-break-render.yml
+          git archive -o Border-Break-Editor.zip HEAD border-break/edit
+          ffmpeg -v error -i border-break/video/Border-Break.mp4 -vf 'fps=1/40,scale=480:270,tile=3x4' -frames:v 1 -q:v 2 Preview.jpg
+          for title in border-break/video/0*.mp4; do
+            ffmpeg -v error -i "$title" -vf 'fps=1/8,scale=216:384,tile=5x1' -frames:v 1 -q:v 2 "$(basename "$title" .mp4).jpg"
+          done
+          (cd border-break/video && sha256sum *.mp4) > SHA256SUMS.txt
+          sha256sum Border-Break-*.zip >> SHA256SUMS.txt
+      - name: Publish checked MP4s and studio packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --target "$GITHUB_SHA" --latest=false \
+            --title 'Border Break • Countryballs | 8 minutes + 3 Shorts' \
+            --notes 'Phim 8 phút và 3 Shorts 40 giây. Nhạc và hiệu ứng stereo, chưa có giọng đọc hay phụ đề. Dùng gói Editor để ghép giọng ElevenLabs. Gói Studio có mã dựng và quy trình GitHub Actions. Hình ảnh hư cấu, dữ liệu bản đồ Natural Earth.' \
+            border-break/video/*.mp4 Border-Break-*.zip *.jpg SHA256SUMS.txt
