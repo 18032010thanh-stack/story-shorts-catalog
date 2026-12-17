@@ -1,0 +1,140 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.125,00:02.708,3,65,2.583,USA,shocked,My toaster just printed a bill.
+L002,00:03.042,00:05.625,73,135,2.583,China,curious,Did you put money in it?
+L003,00:05.958,00:07.583,143,182,1.625,USA,dry,I put bread in.
+L004,00:09.875,00:12.458,237,299,2.583,China,playful,Ten dollars. That's the old price.
+L005,00:12.792,00:15.417,307,370,2.625,USA,curious,What happens with two slices?
+L006,00:17.667,00:20.292,424,487,2.625,USA,shocked,Twelve bucks? Where's my toast?
+L007,00:20.625,00:23.208,495,557,2.583,China,dry,Check the terms and conditions.
+L008,00:25.500,00:28.083,612,674,2.583,USA,dry,I'm opening a diner tomorrow.
+L009,00:28.417,00:31.000,682,744,2.583,USA,shocked,I ordered a hundred of these!
+L010,00:31.333,00:33.958,752,815,2.625,China,curious,Did you keep the box?
+L011,00:36.208,00:39.792,869,955,3.583,USA,dry,I'm serving the boxes at this rate.
+L012,00:40.125,00:42.708,963,1025,2.583,USA,playful,Good news. My economy picked up.
+L013,00:43.042,00:46.625,1033,1119,3.583,USA,playful,"Third quarter, up one point one percent."
+L014,00:46.958,00:49.542,1127,1189,2.583,China,curious,Compared with a year ago?
+L015,00:49.875,00:52.458,1197,1259,2.583,USA,dry,"No, with the previous quarter."
+L016,00:52.792,00:55.417,1267,1330,2.625,USA,playful,People spent more. Businesses invested.
+L017,00:55.750,00:58.333,1338,1400,2.583,China,curious,What about unsold goods?
+L018,00:58.667,01:01.250,1408,1470,2.583,USA,dry,Changes in inventories count too.
+L019,01:03.542,01:07.125,1525,1611,3.583,China,dry,"Imports get subtracted too, remember?"
+L020,01:07.458,01:10.042,1619,1681,2.583,USA,curious,How's my bank account doing?
+L021,01:12.333,01:14.917,1736,1798,2.583,China,dry,It asked for a second opinion.
+L022,01:15.250,01:17.833,1806,1868,2.583,USA,shocked,Get me the factory.
+L023,01:20.125,01:22.708,1923,1985,2.583,China,playful,China's growth picked up too.
+L024,01:23.042,01:26.625,1993,2079,3.583,China,playful,"One point two percent, quarter over quarter."
+L025,01:26.958,01:29.542,2087,2149,2.583,USA,curious,Can I borrow your factory?
+L026,01:29.875,01:32.458,2157,2219,2.583,China,playful,Meet the employee of the month.
+L027,01:34.750,01:38.333,2274,2360,3.583,China,playful,November industrial robot output rose seventeen point two percent.
+L028,01:38.667,01:41.250,2368,2430,2.583,China,dry,That's versus last November.
+L029,01:41.583,01:44.167,2438,2500,2.583,USA,curious,Can your robot fix my toaster?
+L030,01:46.458,01:49.042,2555,2617,2.583,China,playful,It made you another toaster.
+L031,01:49.375,01:52.000,2625,2688,2.625,USA,shocked,I have enough toasters!
+L032,01:52.333,01:54.917,2696,2758,2.583,China,dry,Then why order a hundred?
+L033,01:55.250,01:57.833,2766,2828,2.583,USA,dry,Free shipping over ninety-nine.
+L034,02:00.125,02:02.417,2883,2938,2.292,Russia,curious,Have you priced the bread?
+L035,02:02.750,02:05.000,2946,3000,2.25,USA,dry,I was saving that for dessert.
+L036,02:05.333,02:08.500,3008,3084,3.167,Russia,dry,Russia's November inflation was about seven point three percent.
+L037,02:08.833,02:11.958,3092,3167,3.125,Russia,dry,That's compared with a year earlier.
+L038,02:12.292,02:14.583,3175,3230,2.292,USA,curious,So bread went up that much?
+L039,02:14.917,02:17.167,3238,3292,2.25,Russia,dry,That's a whole basket of prices.
+L040,02:19.250,02:21.542,3342,3397,2.292,Russia,dry,Your bread can behave differently.
+L041,02:21.875,02:24.125,3405,3459,2.25,USA,playful,I'll borrow money for breakfast.
+L042,02:24.458,02:26.750,3467,3522,2.292,Russia,curious,At what interest rate?
+L043,02:27.083,02:30.208,3530,3605,3.125,Russia,dry,Our November key rate was fourteen percent.
+L044,02:30.542,02:32.833,3613,3668,2.292,USA,curious,Is that my loan offer?
+L045,02:33.167,02:35.458,3676,3731,2.292,Russia,dry,No. Ask a bank.
+L046,02:37.500,02:39.792,3780,3835,2.292,USA,dry,The bank wants collateral.
+L047,02:40.125,02:42.667,3843,3904,2.542,Russia,curious,Who ships a toaster for free?
+L048,02:43.000,02:45.500,3912,3972,2.5,China,dry,Someone who included shipping in the price.
+L049,02:47.750,02:50.250,4026,4086,2.5,Russia,dry,A ship still needs fuel.
+L050,02:50.583,02:53.125,4094,4155,2.542,China,curious,What if the voyage takes longer?
+L051,02:53.458,02:56.000,4163,4224,2.542,Russia,dry,More ship time. Possibly more fuel.
+L052,02:56.333,02:58.833,4232,4292,2.5,China,dry,And a warehouse waiting for parts.
+L053,03:01.083,03:03.583,4346,4406,2.5,Russia,playful,Try a little experiment.
+L054,03:03.917,03:06.458,4414,4475,2.542,Russia,playful,Ten dollars for one breakfast.
+L055,03:06.792,03:09.333,4483,4544,2.542,China,curious,Suppose delivery adds two.
+L056,03:09.667,03:12.167,4552,4612,2.5,Russia,dry,Somebody has to cover twelve.
+L057,03:14.417,03:16.917,4666,4726,2.5,China,shocked,Wait. Why is our shipment stuck?
+L058,03:17.250,03:19.792,4734,4795,2.542,Russia,dry,It needs a signature.
+L059,03:20.125,03:22.583,4803,4862,2.458,China,playful,Welcome to Shenzhen. Remember November?
+L060,03:22.917,03:25.375,4870,4929,2.458,USA,dry,My wrist certainly does.
+L061,03:25.708,03:29.083,4937,5018,3.375,China,playful,APEC leaders met here November eighteenth and nineteenth.
+L062,03:31.292,03:34.667,5071,5152,3.375,China,playful,The Shenzhen Outlook backs more paperless trade.
+L063,03:35.000,03:37.458,5160,5219,2.458,USA,playful,Excellent. I scanned the form.
+L064,03:39.667,03:42.125,5272,5331,2.458,China,curious,Where did you send it?
+L065,03:42.458,03:44.917,5339,5398,2.458,USA,playful,Straight to the printer.
+L066,03:47.083,03:49.542,5450,5509,2.458,China,dry,You printed an electronic document?
+L067,03:49.875,03:52.333,5517,5576,2.458,USA,dry,The printer wanted a copy.
+L068,03:52.667,03:55.125,5584,5643,2.458,China,curious,Which printer did you use?
+L069,03:57.333,03:59.792,5696,5755,2.458,USA,dry,I think we found the problem.
+L070,04:00.125,04:02.667,5763,5824,2.542,China,curious,Show me where this cable goes.
+L071,04:04.875,04:07.417,5877,5938,2.542,USA,playful,The kitchen. That's my fastest printer.
+L072,04:07.750,04:10.250,5946,6006,2.5,China,dry,It's supposed to be your toaster.
+L073,04:10.583,04:13.125,6014,6075,2.542,USA,shocked,So I just unplug it?
+L074,04:15.375,04:17.875,6129,6189,2.5,China,dry,First fix the shipping form.
+L075,04:18.208,04:20.750,6197,6258,2.542,China,curious,What's inside the crates?
+L076,04:21.083,04:23.583,6266,6326,2.5,USA,playful,Bread machines.
+L077,04:23.917,04:26.458,6334,6395,2.542,China,dry,The invoice says office equipment.
+L078,04:28.708,04:31.208,6449,6509,2.5,USA,dry,That was a reasonable guess.
+L079,04:31.542,04:34.083,6517,6578,2.542,China,playful,Let's make both records match.
+L080,04:36.333,04:39.792,6632,6715,3.458,USA,shocked,The ship moved! Did the bill shrink?
+L081,04:40.125,04:42.667,6723,6784,2.542,USA,playful,Miami. December fourteenth and fifteenth.
+L082,04:43.000,04:45.500,6792,6852,2.5,China,curious,Did you bring the check?
+L083,04:45.833,04:48.375,6860,6921,2.542,USA,dry,I brought a hundred copies.
+L084,04:50.583,04:53.125,6974,7035,2.542,USA,playful,Three big G20 discussions.
+L085,04:53.458,04:56.000,7043,7104,2.542,China,playful,Growth. Innovation.
+L086,04:56.333,04:57.875,7112,7149,1.542,USA,dry,And energy.
+L087,05:00.125,05:03.583,7203,7286,3.458,China,dry,The OECD put G20 growth at one percent.
+L088,05:03.917,05:06.458,7294,7355,2.542,China,dry,Third quarter versus second. Provisional estimate.
+L089,05:06.792,05:09.333,7363,7424,2.542,USA,curious,Then why is breakfast still twelve?
+L090,05:09.667,05:12.167,7432,7492,2.5,China,dry,Growth measures output.
+L091,05:12.500,05:15.042,7500,7561,2.542,China,dry,It doesn't promise lower prices.
+L092,05:17.250,05:19.792,7614,7675,2.542,USA,playful,Someone brought scissors.
+L093,05:20.125,05:22.708,7683,7745,2.583,USA,playful,The Doral Declaration takes on red tape.
+L094,05:23.042,05:25.625,7753,7815,2.583,Russia,curious,Can we lose that duplicate form?
+L095,05:27.917,05:30.542,7870,7933,2.625,USA,playful,In my diner? Absolutely.
+L096,05:30.875,05:33.458,7941,8003,2.583,Russia,dry,Now look at the ship.
+L097,05:33.792,05:36.375,8011,8073,2.583,USA,curious,Why is it taking the long way?
+L098,05:36.708,05:40.292,8081,8167,3.583,Russia,dry,"The declaration also stresses safe, predictable navigation."
+L099,05:40.625,05:43.208,8175,8237,2.583,Russia,dry,Think about the Strait of Hormuz.
+L100,05:45.500,05:48.083,8292,8354,2.583,USA,curious,Does our shipment even go there?
+L101,05:48.417,05:51.000,8362,8424,2.583,Russia,dry,No. This is a different route.
+L102,05:51.333,05:54.917,8432,8518,3.583,Russia,dry,But energy prices can travel without your ship.
+L103,05:55.250,05:57.833,8526,8588,2.583,USA,dry,So the check stays here.
+L104,06:00.125,06:02.667,8643,8704,2.542,USA,playful,I'll keep the menu at ten.
+L105,06:03.000,06:05.500,8712,8772,2.5,China,curious,Who pays the extra two?
+L106,06:05.833,06:08.375,8780,8841,2.542,USA,dry,You do. Congratulations.
+L107,06:10.583,06:13.125,8894,8955,2.542,China,dry,Then I earn two dollars less.
+L108,06:13.458,06:16.000,8963,9024,2.542,USA,curious,Could the diner absorb it?
+L109,06:16.333,06:18.833,9032,9092,2.5,China,dry,Sure. There goes your margin.
+L110,06:21.083,06:23.583,9146,9206,2.5,USA,playful,Put twelve on the menu.
+L111,06:23.917,06:26.458,9214,9275,2.542,China,curious,What if the customer walks?
+L112,06:28.708,06:31.208,9329,9389,2.5,USA,dry,Another warehouse full of imports?
+L113,06:31.542,06:34.083,9397,9458,2.542,China,dry,Don't start.
+L114,06:34.417,06:36.917,9466,9526,2.5,USA,curious,What if we split it?
+L115,06:37.250,06:39.792,9534,9595,2.542,China,playful,A dollar each? Let's try.
+L116,06:40.125,06:42.667,9603,9664,2.542,Russia,curious,Did either of you ask the customer?
+L117,06:43.000,06:45.500,9672,9732,2.5,USA,curious,We have a customer?
+L118,06:45.833,06:48.375,9740,9801,2.542,Russia,dry,I've been here since November.
+L119,06:50.583,06:53.125,9854,9915,2.542,USA,shocked,That one's on the house.
+L120,06:53.458,06:56.000,9923,9984,2.542,Russia,dry,Here's what I'd actually buy.
+L121,06:56.333,06:58.833,9992,10052,2.5,Russia,playful,"One slice, hot, every morning."
+L122,06:59.167,07:01.708,10060,10121,2.542,USA,curious,What about my other ninety-nine machines?
+L123,07:02.042,07:04.542,10129,10189,2.5,Russia,dry,Return them.
+L124,07:06.792,07:09.333,10243,10304,2.542,USA,curious,Isn't return shipping expensive?
+L125,07:09.667,07:12.167,10312,10372,2.5,Russia,playful,Next truck going back empty?
+L126,07:12.500,07:15.042,10380,10441,2.542,USA,playful,There's one leaving right now.
+L127,07:17.250,07:19.792,10494,10555,2.542,Russia,dry,Great. About that toast.
+L128,07:20.125,07:22.500,10563,10620,2.375,China,playful,I disconnected the printer.
+L129,07:22.833,07:25.250,10628,10686,2.417,USA,curious,Ready for the first real test?
+L130,07:27.417,07:29.792,10738,10795,2.375,USA,shocked,It's beautiful.
+L131,07:30.125,07:32.500,10803,10860,2.375,China,curious,Did you pay the delivery bill?
+L132,07:32.833,07:35.250,10868,10926,2.417,USA,playful,A dollar each. As agreed.
+L133,07:37.417,07:39.792,10978,11035,2.375,China,dry,And the breakfast customer?
+L134,07:40.125,07:42.500,11043,11100,2.375,USA,playful,Finally got his toast.
+L135,07:42.833,07:45.250,11108,11166,2.417,China,curious,What happened to the printer?
+L136,07:45.583,07:47.958,11174,11231,2.375,USA,dry,I sent it to the bank.
+L137,07:50.125,07:52.500,11283,11340,2.375,China,shocked,Why are there two more bills?
+L138,07:52.833,07:55.250,11348,11406,2.417,USA,dry,The bank approved my loan.
+L139,07:57.417,07:59.792,11458,11515,2.375,USA,dry,They want their dough back.
