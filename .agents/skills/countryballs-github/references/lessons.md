@@ -1,0 +1,2 @@
+Midnight Glitch | Keep cuts empty, regenerate the four editor files and preserve the complete skill on each new studio branch. Never reuse previous episodes' chapter artifacts.
+Toast Economy | 139 lines, 721 words, 244 MiB, full decode and hashes passed. Date and label every chart. A sample at 20 s misses the first joke. Sample three frames per chapter in the QA sheet, keep the opening image as the thumbnail.
