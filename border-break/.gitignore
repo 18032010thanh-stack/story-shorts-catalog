@@ -1,0 +1,6 @@
+**/__pycache__/
+studio/build/
+video/
+voice/
+*.wav
+.env
