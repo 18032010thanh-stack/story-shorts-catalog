@@ -1,0 +1,22 @@
+name: Package long-form dialogue only
+on:
+  push:
+    branches: [delivery/midnight-glitch]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - working-directory: episode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -q Editor.zip edit/{Full.csv,Chapters.txt,Prompt-VI.md,YouTube.md}
+          gh release download midnight-glitch --pattern SHA256SUMS.txt
+          sed -i '/  Editor.zip$/d' SHA256SUMS.txt
+          sha256sum Editor.zip >> SHA256SUMS.txt
+          gh release upload midnight-glitch Editor.zip SHA256SUMS.txt --clobber
