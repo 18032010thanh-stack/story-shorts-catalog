@@ -1,0 +1,47 @@
+name: Border Break • animate 12 chapters and 3 vertical cuts
+on:
+  push:
+    branches: [render/countryballs-border-break]
+    paths:
+      - .github/workflows/border-break-render.yml
+      - border-break/studio/film.py
+      - border-break/studio/story.txt
+      - border-break/studio/*.png
+      - border-break/studio/env.npy
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  animate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        scene: ['0','1','2','3','4','5','6','7','8','9','10','11','0v','3v','6v']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: border-break
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: border-break/studio/requirements.txt
+      - working-directory: border-break/studio
+        run: |
+          if ! command -v ffmpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          python -m pip install -q -r requirements.txt
+          python film.py "${{ matrix.scene }}"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 build/*.mp4)" = 960
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Border-chapter-${{ matrix.scene }}
+          path: border-break/studio/build/*.mp4
+          compression-level: 0
+          retention-days: 7

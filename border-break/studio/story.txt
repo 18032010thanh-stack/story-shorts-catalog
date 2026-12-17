@@ -1,0 +1,183 @@
+# North | The border quits | UC
+2 U! pair empty Where'd the yellow go?
+3 C+ pair bucket I had some red left over.
+2 U- solo empty Put the line back.
+2 C? pair eraser With the other end?
+2 U! solo empty That's more eraser!
+2 .~ item dust
+3 C? duo dust Did that little bit just blink?
+2 .~ item wake
+3 U? pair case Why does our border have a suitcase?
+2 C+ solo empty Maybe it's going somewhere.
+2 .~ chase run
+3 U! chase run Hey! Get back on the map!
+2 C+ solo empty Should we tell Mexico?
+2 M! solo alarm Too late!
+# Mexico | A very long moustache | MC
+3 M- pair empty My moustache just started moving.
+3 C? pair empty You look quite distinguished.
+3 M! solo whiskers It just ordered a bus ticket!
+2 .~ item whiskers
+3 U- duo net Mexico, please hold still.
+3 M? solo whiskers Is that a butterfly net?
+2 U+ solo net It's a border patrol.
+2 .~ chase snag
+3 M! solo empty You caught my hat!
+2 C! pair hat Sorry!
+3 M- pair hat Give me that. Which way did it go?
+2 .~ item boat
+3 C? duo boat Can a line swim?
+3 M+ solo empty Better. It folds.
+3 U! chase sail It's sailing across the Atlantic!
+# Ocean | One way ticket | UC
+3 C+ pair boat Good news. I packed a boat.
+3 U- pair boat That's a little paper hat.
+3 C+ solo boat Turn it over.
+2 .~ item flip
+2 U? solo empty Huh. Boat.
+3 .~ chase sail
+4 U! pair spray We're losing it! Paddle faster!
+3 C- duo spoon I only brought a teaspoon.
+2 .~ item splash
+3 U? pair empty Are we actually moving?
+3 C+ solo empty The ocean is.
+3 .~ chase ship
+3 B- solo tea Welcome to Britain.
+3 B? duo case Anything to declare?
+# Britain | The longest queue | BF
+3 B- duo case Passport, please. Purpose of visit?
+2 .~ item curve
+3 F? pair empty Britain, what are you doing?
+3 B+ pair tea I've started a queue.
+3 F- solo empty For what?
+3 B- pair empty We find out when we get there.
+3 .~ item queue
+3 U! duo queue That queue is our missing border!
+3 B? solo tea Well, who's at the front?
+2 .~ item loop
+3 F+ pair empty You are.
+2 B? solo empty And at the back?
+2 F+ solo empty Also you.
+3 .~ item knot
+3 B- solo tea I should've brought two teas.
+# Paris | The world's most expensive doodle | FB
+3 F+ duo curve Hold that pose. It's perfect.
+3 .~ item picture
+3 B? pair picture Is that a picture of a line?
+3 F+ solo picture It's a portrait of freedom.
+3 U- duo picture That's my border inside that frame.
+3 F- solo empty Please stand behind the velvet rope.
+3 .~ item rope
+3 C? duo rope The rope's blinking again.
+2 .~ item escape
+3 F! solo blank My masterpiece!
+3 B+ pair blank How much for the empty frame?
+3 F+ solo blank Twice as much. Now it's rare.
+2 .~ chase run
+3 C! chase run It's headed for the Alps!
+# Alps | A minute to spare | SC
+3 S- duo clock You're thirty seconds early.
+3 C? pair empty Early for what?
+3 S+ solo clock For being exactly on time.
+3 .~ item clockline
+3 U! duo clockline Our border's inside your clock!
+3 S? solo clockline That's my minute hand.
+3 C- pair clockline Your minute hand has luggage.
+2 .~ item spin
+3 S! solo spin Stop! It's nearly next Tuesday!
+3 .~ item alarm
+3 U? pair empty Did we just miss the weekend?
+3 S- solo empty Worse. You missed your train.
+2 .~ chase train
+3 C! solo ticket Quick! The next one goes to Tokyo!
+# Tokyo | The world's shortest railway | JU
+3 J+ duo rail Welcome aboard our newest railway.
+3 U? pair rail Where does it go?
+3 J- solo ticket Approximately six feet.
+2 .~ item rail
+3 U- pair empty That's a very short railway.
+3 J+ solo empty It's a very fast train.
+2 .~ item rush
+3 U? solo empty When does it leave?
+2 J+ solo empty It did.
+3 .~ item rush
+3 U! duo rail Hey! The track is running away!
+3 J? solo ticket That's unusual.
+3 .~ chase train
+2 U! pair empty Call the driver!
+3 J- solo ticket The track IS the driver.
+# Sydney | A break in the line | AC
+3 A+ duo wave Surf's up, little fella!
+3 .~ item surf
+3 C? pair empty Have you seen a runaway border?
+3 A+ pair empty The one on the red board?
+3 .~ item surf
+3 U! solo empty We've chased that thing around the planet!
+3 A- pair shade You two look exhausted.
+3 C- solo empty I haven't slept in three time zones.
+3 .~ item doze
+3 U! duo net Got you!
+2 .~ item snag
+3 A- solo net Mate. That's a beach umbrella.
+2 .~ item open
+3 C? duo case Wait. Look at the suitcase.
+# Sydney | What's inside | UC
+3 C? duo case There's a little tag on the handle.
+3 U- solo empty Please say there's a return address.
+3 .~ item tag
+3 C- duo tag It's a drawing of a beach.
+3 .~ item calendar
+3 U? pair calendar And a calendar with every day crossed out.
+3 C- solo calendar Every day since they drew it.
+3 .~ item tired
+3 U- duo tired You haven't had a single day off?
+3 .~ item nod
+3 C- solo empty You wanted one day away from work.
+3 U- pair empty I didn't think the line did too.
+2 .~ item hug
+2 U+ solo empty Keep the suitcase.
+# North | The substitute | UC
+3 U+ pair empty I'll cover your shift. How hard can it be?
+3 C? solo empty You're round.
+3 U+ solo empty I'm flexible.
+3 .~ item stretch
+3 C? pair tape A little further to the left.
+3 .~ item stretch2
+3 U! solo empty That's as far as I stretch!
+3 M- solo empty Only four thousand miles to go.
+2 .~ item elastic
+3 U! solo empty Plan B!
+3 C+ pair pencil We could draw a temporary border.
+3 U- pair pencil I'm not letting you near another eraser.
+3 C+ solo pencil This one's a pencil.
+2 .~ item tip
+# North | A dotted solution | UC
+3 U- pair pencil Go slowly. Follow the lakes.
+3 .~ item draw
+3 C? duo dots Why is it coming out in dots?
+3 U? solo empty Is the pencil running out?
+3 .~ item tip
+3 C- solo empty I think it's a mechanical pencil.
+3 M+ pair dots I like the gaps.
+3 M+ solo empty Room for everybody to take turns.
+3 .~ item shift
+3 U? duo shift You mean each dot takes a shift?
+3 C+ solo empty One works. One rests.
+2 .~ item restore
+3 U+ pair empty Look! The yellow's back!
+2 .~ item cheers
+# Home | Paid time off | UC
+3 .~ item postcard
+3 C+ pair postcard Mail from Australia!
+3 U? pair postcard Is that our border?
+3 .~ item doze
+3 C+ solo empty It says it's staying one more day.
+3 U+ solo empty Good. It earned it.
+3 .~ item shade
+3 C? pair empty So, about your day off…
+3 U+ solo shade Finally. Twenty-four hours of peace.
+3 .~ item phone
+3 M- solo phone Hey, quick question.
+3 U? solo empty What's wrong?
+3 M! duo whiskers Who gave my moustache a passport?
+2 .~ chase run

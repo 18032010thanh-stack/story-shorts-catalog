@@ -1,0 +1,128 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.042,00:01.417,1,34,1.375,USA,playful,I'm taking one day off!
+L002,00:01.667,00:03.042,40,73,1.375,USA,playful,"Canada, you're in charge!"
+L003,00:03.292,00:04.000,79,96,0.708,Canada,playful,"Oh, cool!"
+L004,00:04.250,00:05.417,102,130,1.167,Canada,playful,I fixed the border.
+L005,00:06.917,00:08.083,166,194,1.167,USA,shocked,You erased it?!
+L006,00:08.542,00:09.500,205,228,0.958,Canada,playful,You're welcome!
+L007,00:10.125,00:11.667,243,280,1.542,USA,shocked,Where'd the yellow go?
+L008,00:12.000,00:14.458,288,347,2.458,Canada,playful,I had some red left over.
+L009,00:14.792,00:16.375,355,393,1.583,USA,dry,Put the line back.
+L010,00:16.708,00:18.208,401,437,1.5,Canada,curious,With the other end?
+L011,00:18.542,00:20.125,445,483,1.583,USA,shocked,That's more eraser!
+L012,00:22.292,00:24.792,535,595,2.5,Canada,curious,Did that little bit just blink?
+L013,00:27.000,00:29.458,648,707,2.458,USA,curious,Why does our border have a suitcase?
+L014,00:29.792,00:31.375,715,753,1.583,Canada,playful,Maybe it's going somewhere.
+L015,00:33.542,00:36.042,805,865,2.5,USA,shocked,Hey! Get back on the map!
+L016,00:36.375,00:37.917,873,910,1.542,Canada,playful,Should we tell Mexico?
+L017,00:38.250,00:39.792,918,955,1.542,Mexico,shocked,Too late!
+L018,00:40.125,00:42.792,963,1027,2.667,Mexico,dry,My moustache just started moving.
+L019,00:43.125,00:45.792,1035,1099,2.667,Canada,curious,You look quite distinguished.
+L020,00:46.125,00:48.792,1107,1171,2.667,Mexico,shocked,It just ordered a bus ticket!
+L021,00:51.125,00:53.792,1227,1291,2.667,USA,dry,"Mexico, please hold still."
+L022,00:54.125,00:56.792,1299,1363,2.667,Mexico,curious,Is that a butterfly net?
+L023,00:57.125,00:58.792,1371,1411,1.667,USA,playful,It's a border patrol.
+L024,01:01.125,01:03.792,1467,1531,2.667,Mexico,shocked,You caught my hat!
+L025,01:04.125,01:05.792,1539,1579,1.667,Canada,shocked,Sorry!
+L026,01:06.125,01:08.792,1587,1651,2.667,Mexico,dry,Give me that. Which way did it go?
+L027,01:11.125,01:13.792,1707,1771,2.667,Canada,curious,Can a line swim?
+L028,01:14.125,01:16.792,1779,1843,2.667,Mexico,playful,Better. It folds.
+L029,01:17.125,01:19.792,1851,1915,2.667,USA,shocked,It's sailing across the Atlantic!
+L030,01:20.125,01:22.792,1923,1987,2.667,Canada,playful,Good news. I packed a boat.
+L031,01:23.125,01:25.792,1995,2059,2.667,USA,dry,That's a little paper hat.
+L032,01:26.125,01:28.792,2067,2131,2.667,Canada,playful,Turn it over.
+L033,01:31.125,01:32.792,2187,2227,1.667,USA,curious,Huh. Boat.
+L034,01:36.125,01:39.792,2307,2395,3.667,USA,shocked,We're losing it! Paddle faster!
+L035,01:40.125,01:42.792,2403,2467,2.667,Canada,dry,I only brought a teaspoon.
+L036,01:45.125,01:47.792,2523,2587,2.667,USA,curious,Are we actually moving?
+L037,01:48.125,01:50.792,2595,2659,2.667,Canada,playful,The ocean is.
+L038,01:54.125,01:56.792,2739,2803,2.667,Britain,dry,Welcome to Britain.
+L039,01:57.125,01:59.792,2811,2875,2.667,Britain,curious,Anything to declare?
+L040,02:00.125,02:02.708,2883,2945,2.583,Britain,dry,"Passport, please. Purpose of visit?"
+L041,02:05.000,02:07.583,3000,3062,2.583,France,curious,"Britain, what are you doing?"
+L042,02:07.917,02:10.542,3070,3133,2.625,Britain,playful,I've started a queue.
+L043,02:10.875,02:13.458,3141,3203,2.583,France,dry,For what?
+L044,02:13.792,02:16.375,3211,3273,2.583,Britain,dry,We find out when we get there.
+L045,02:19.625,02:22.250,3351,3414,2.625,USA,shocked,That queue is our missing border!
+L046,02:22.583,02:25.167,3422,3484,2.583,Britain,curious,"Well, who's at the front?"
+L047,02:27.458,02:30.042,3539,3601,2.583,France,playful,You are.
+L048,02:30.375,02:32.000,3609,3648,1.625,Britain,curious,And at the back?
+L049,02:32.333,02:33.958,3656,3695,1.625,France,playful,Also you.
+L050,02:37.208,02:39.792,3773,3835,2.583,Britain,dry,I should've brought two teas.
+L051,02:40.125,02:42.792,3843,3907,2.667,France,playful,Hold that pose. It's perfect.
+L052,02:46.125,02:48.792,3987,4051,2.667,Britain,curious,Is that a picture of a line?
+L053,02:49.125,02:51.792,4059,4123,2.667,France,playful,It's a portrait of freedom.
+L054,02:52.125,02:54.792,4131,4195,2.667,USA,dry,That's my border inside that frame.
+L055,02:55.125,02:57.792,4203,4267,2.667,France,dry,Please stand behind the velvet rope.
+L056,03:01.125,03:03.792,4347,4411,2.667,Canada,curious,The rope's blinking again.
+L057,03:06.125,03:08.792,4467,4531,2.667,France,shocked,My masterpiece!
+L058,03:09.125,03:11.792,4539,4603,2.667,Britain,playful,How much for the empty frame?
+L059,03:12.125,03:14.792,4611,4675,2.667,France,playful,Twice as much. Now it's rare.
+L060,03:17.125,03:19.792,4731,4795,2.667,Canada,shocked,It's headed for the Alps!
+L061,03:20.125,03:22.792,4803,4867,2.667,Switzerland,dry,You're thirty seconds early.
+L062,03:23.125,03:25.792,4875,4939,2.667,Canada,curious,Early for what?
+L063,03:26.125,03:28.792,4947,5011,2.667,Switzerland,playful,For being exactly on time.
+L064,03:32.125,03:34.792,5091,5155,2.667,USA,shocked,Our border's inside your clock!
+L065,03:35.125,03:37.792,5163,5227,2.667,Switzerland,curious,That's my minute hand.
+L066,03:38.125,03:40.792,5235,5299,2.667,Canada,dry,Your minute hand has luggage.
+L067,03:43.125,03:45.792,5355,5419,2.667,Switzerland,shocked,Stop! It's nearly next Tuesday!
+L068,03:49.125,03:51.792,5499,5563,2.667,USA,curious,Did we just miss the weekend?
+L069,03:52.125,03:54.792,5571,5635,2.667,Switzerland,dry,Worse. You missed your train.
+L070,03:57.125,03:59.792,5691,5755,2.667,Canada,shocked,Quick! The next one goes to Tokyo!
+L071,04:00.125,04:02.708,5763,5825,2.583,Japan,playful,Welcome aboard our newest railway.
+L072,04:03.042,04:05.625,5833,5895,2.583,USA,curious,Where does it go?
+L073,04:05.958,04:08.583,5903,5966,2.625,Japan,dry,Approximately six feet.
+L074,04:10.875,04:13.458,6021,6083,2.583,USA,dry,That's a very short railway.
+L075,04:13.792,04:16.375,6091,6153,2.583,Japan,playful,It's a very fast train.
+L076,04:18.667,04:21.250,6208,6270,2.583,USA,curious,When does it leave?
+L077,04:21.583,04:23.208,6278,6317,1.625,Japan,playful,It did.
+L078,04:26.458,04:29.042,6395,6457,2.583,USA,shocked,Hey! The track is running away!
+L079,04:29.375,04:32.000,6465,6528,2.625,Japan,curious,That's unusual.
+L080,04:35.250,04:36.875,6606,6645,1.625,USA,shocked,Call the driver!
+L081,04:37.208,04:39.792,6653,6715,2.583,Japan,dry,The track IS the driver.
+L082,04:40.125,04:42.792,6723,6787,2.667,Australia,playful,"Surf's up, little fella!"
+L083,04:46.125,04:48.792,6867,6931,2.667,Canada,curious,Have you seen a runaway border?
+L084,04:49.125,04:51.792,6939,7003,2.667,Australia,playful,The one on the red board?
+L085,04:55.125,04:57.792,7083,7147,2.667,USA,shocked,We've chased that thing around the planet!
+L086,04:58.125,05:00.792,7155,7219,2.667,Australia,dry,You two look exhausted.
+L087,05:01.125,05:03.792,7227,7291,2.667,Canada,dry,I haven't slept in three time zones.
+L088,05:07.125,05:09.792,7371,7435,2.667,USA,shocked,Got you!
+L089,05:12.125,05:14.792,7491,7555,2.667,Australia,dry,Mate. That's a beach umbrella.
+L090,05:17.125,05:19.792,7611,7675,2.667,Canada,curious,Wait. Look at the suitcase.
+L091,05:20.125,05:22.792,7683,7747,2.667,Canada,curious,There's a little tag on the handle.
+L092,05:23.125,05:25.792,7755,7819,2.667,USA,dry,Please say there's a return address.
+L093,05:29.125,05:31.792,7899,7963,2.667,Canada,dry,It's a drawing of a beach.
+L094,05:35.125,05:37.792,8043,8107,2.667,USA,curious,And a calendar with every day crossed out.
+L095,05:38.125,05:40.792,8115,8179,2.667,Canada,dry,Every day since they drew it.
+L096,05:44.125,05:46.792,8259,8323,2.667,USA,dry,You haven't had a single day off?
+L097,05:50.125,05:52.792,8403,8467,2.667,Canada,dry,You wanted one day away from work.
+L098,05:53.125,05:55.792,8475,8539,2.667,USA,dry,I didn't think the line did too.
+L099,05:58.125,05:59.792,8595,8635,1.667,USA,playful,Keep the suitcase.
+L100,06:00.125,06:02.792,8643,8707,2.667,USA,playful,I'll cover your shift. How hard can it be?
+L101,06:03.125,06:05.792,8715,8779,2.667,Canada,curious,You're round.
+L102,06:06.125,06:08.792,8787,8851,2.667,USA,playful,I'm flexible.
+L103,06:12.125,06:14.792,8931,8995,2.667,Canada,curious,A little further to the left.
+L104,06:18.125,06:20.792,9075,9139,2.667,USA,shocked,That's as far as I stretch!
+L105,06:21.125,06:23.792,9147,9211,2.667,Mexico,dry,Only four thousand miles to go.
+L106,06:26.125,06:28.792,9267,9331,2.667,USA,shocked,Plan B!
+L107,06:29.125,06:31.792,9339,9403,2.667,Canada,playful,We could draw a temporary border.
+L108,06:32.125,06:34.792,9411,9475,2.667,USA,dry,I'm not letting you near another eraser.
+L109,06:35.125,06:37.792,9483,9547,2.667,Canada,playful,This one's a pencil.
+L110,06:40.125,06:42.792,9603,9667,2.667,USA,dry,Go slowly. Follow the lakes.
+L111,06:46.125,06:48.792,9747,9811,2.667,Canada,curious,Why is it coming out in dots?
+L112,06:49.125,06:51.792,9819,9883,2.667,USA,curious,Is the pencil running out?
+L113,06:55.125,06:57.792,9963,10027,2.667,Canada,dry,I think it's a mechanical pencil.
+L114,06:58.125,07:00.792,10035,10099,2.667,Mexico,playful,I like the gaps.
+L115,07:01.125,07:03.792,10107,10171,2.667,Mexico,playful,Room for everybody to take turns.
+L116,07:07.125,07:09.792,10251,10315,2.667,USA,curious,You mean each dot takes a shift?
+L117,07:10.125,07:12.792,10323,10387,2.667,Canada,playful,One works. One rests.
+L118,07:15.125,07:17.792,10443,10507,2.667,USA,playful,Look! The yellow's back!
+L119,07:23.042,07:25.625,10633,10695,2.583,Canada,playful,Mail from Australia!
+L120,07:25.958,07:28.583,10703,10766,2.625,USA,curious,Is that our border?
+L121,07:31.833,07:34.417,10844,10906,2.583,Canada,playful,It says it's staying one more day.
+L122,07:34.750,07:37.333,10914,10976,2.583,USA,playful,Good. It earned it.
+L123,07:40.625,07:43.208,11055,11117,2.583,Canada,curious,"So, about your day off…"
+L124,07:43.542,07:46.125,11125,11187,2.583,USA,playful,Finally. Twenty-four hours of peace.
+L125,07:49.375,07:52.000,11265,11328,2.625,Mexico,dry,"Hey, quick question."
+L126,07:52.333,07:54.917,11336,11398,2.583,USA,curious,What's wrong?
+L127,07:55.250,07:57.833,11406,11468,2.583,Mexico,shocked,Who gave my moustache a passport?
