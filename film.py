@@ -186,6 +186,23 @@ def alarm(x,y,side,z=1):
  for i in range(3):
   push(x,y,z,side*(i*30-47)+(180 if side<0 else 0))
   shape2([(0,0),(30,-7),(32,6)],'fff8c5',2);end()
+def rifle():
+ # Chunky cartoon silhouette. Local origin is the glove socket.
+ shape2([(-83,-14),(-47,-12),(-31,-7),(-30,7),(-56,13),(-79,24)],'bc5d2b',5)
+ boxy(-88,-17,-78,26,4,'41415a')
+ line((-70,-6),(-53,-5),'ffb962',4)
+ shape2([(-30,5),(-11,6),(-22,38),(-41,34)],'8b452d')
+ shape2([(7,7),(30,7),(41,39),(18,43)],'3e4763')
+ boxy(31,-12,102,1,4,'535e75')
+ boxy(89,-17,105,6,4,'33374c')
+ boxy(-43,-20,35,12,5,'39415b')
+ boxy(25,-17,64,7,4,'c0682a')
+ line((31,-10),(56,-10),'ffc175',4)
+ line((-36,-12),(14,-12),'9aafd0',4)
+ for x in [-26,10]:boxy(x,-30,x+7,-19,2,'525d71',3)
+ boxy(-34,-40,23,-27,5,'414a62')
+ boxy(14,-44,30,-23,4,'303449')
+ line((26,-39),(26,-29),'5cdaee',3)
 def actor(c,x,y,r,side,mood,t,d,talk=False,acc='',phase=0):
  # A single ballistic arc, then a smaller recoil. The map never follows the airborne body.
  beat=clip((d-.045)/.52)
@@ -282,7 +299,11 @@ def actor(c,x,y,r,side,mood,t,d,talk=False,acc='',phase=0):
   lead=hand==side
   wave=(6+9*e)*sin(6*t+hand)
   up=(32*e+27*lift if lead else 15*lift+7*e) if talk else 0
-  push(hand*(96+4*lift+3*e),27+wave-up,1,hand*(10-25*e))
+  if lead and acc in ('rifle','lowergun'):
+   down=zoom(d/length,.31,.78) if acc=='lowergun' else 0
+   push(hand*92,42+3*sin(6*t)-8*lift+12*down)
+   push();g.scale(hand,1);g.rotate(-39-9*lift+72*down);g.scale(.89,.89);rifle();end()
+  else:push(hand*(96+4*lift+3*e),27+wave-up,1,hand*(10-25*e))
   oval(0,4,24,22,'431d1528')
   oval(0,0,23,22,rad(-7,-9,32,W,'f2f7ff','abc2e5'))
   oval(0,0,23,22,K,4.2);oval(-7,-9,8,5,W)
@@ -772,7 +793,7 @@ def winter(n,t,p):
   else:
    push(0,0,1,22*sin(10*t));dot(0,-65,15,gold);dot(0,55,20,'db7021')
    h=P().moveTo(-64,46).cubicTo(-40,6,-57,-57,0,-57).cubicTo(57,-57,40,6,64,46).close()
-   path(h,gold);path(h,K,4);boxy(-73,39,73,54,7,'ff9922');badge(0,-4,31);end()
+   path(h,gold);path(h,K,4);boxy(-73,39,73,54,7,'ff9922');label('7',0,22,48,ink);end()
 
 def ocean(n,t,p):
  a=zoom(p,.12,.78);b=sin(t*6);cyan='52f9ff';sea='1966ba';steel='7cabc8'
@@ -1038,7 +1059,11 @@ def ferry(t,light=False):
    path(P().moveTo(x-15,y).quadTo(x,y+12,x+15,y),'6deeff',5)
 def war(n,t,p):
  mint='55ffbc';hot='ff5035'
- if n in ('war','attack','darkcity','sunrise'):
+ if n=='standdown':
+  shadow(0,64,99)
+  push(-5,36*sm(p),1,-31+31*sm(p));rifle();end()
+  push(29,-8-72*sm(p),.16+.48*sm(p),-14);war('dove',t,p);end()
+ elif n in ('war','attack','darkcity','sunrise'):
   push();g.clipRRect(s.RRect.MakeRectXY(R(-120,-85,120,85),12,12),doAntiAlias=True)
   dawn=n=='sunrise'
   rec(-121,-86,121,86,0,lin((0,-85),(0,85),'0857aa' if dawn else '191536','ffb45b' if dawn else 'a6314c','ff8038'))
@@ -1115,6 +1140,83 @@ def war(n,t,p):
   boxy(-54,-66,54,50,43,'8c1c3c' if n=='siren' else '00866a')
   disk(28*sin(t*10),-12,24,c);oval(27*sin(t*10),-19,12,14,W)
   boxy(-71,32,71,62,8,ink);line((-50,46),(50,46),c,5)
+ elif n=='flagzoom':
+  line((-64,79),(-64,-29),K,10);line((-64,-29),(-79,-75),K,10)
+  dot(-79,-76,9,gold)
+  u=sm(abs(cos(pi*p)))
+  push(-73,-64,.28+.72*u)
+  shape2([(0,0),(76,11),(156,-7+9*sin(2*pi*p)),(139,44),(157,93),(78,106),(0,90)],gold)
+  shape2([(0,0),(75,11),(79,106),(14,93)],'ff9a16',2)
+  label('7',111,68,60,ink);end()
+ elif n=='lamps':
+  for j in (-1,0,1):
+   push(j*73,6*abs(j),.83 if j else 1)
+   disk(0,0,100,rad(0,0,100,'dffff758','00fff45b'))
+   oval(0,-32,26,42,K,5)
+   boxy(-27,-34,27,44,15,'fff4a6' if sin(6*t+j)>-.5 else 'ed8127')
+   for h in (-1,1):
+    boxy(-35,40*h-9,35,40*h+9,5,bl);line((h*20,-34),(h*20,34),K,3)
+   disk(0,7,11,W);end()
+ elif n=='world':
+  dot(0,0,91,bl)
+  for j in [-2,-1,0,1,2]:line((-69,27*j),(69,27*j),'589edd',2)
+  for j in [-1,1]:oval(0,0,44 if j==1 else 75,90,'589edd',3)
+  shape2([(-71,-38),(-28,-61),(-9,-12),(-31,7),(-27,66),(-54,36),(-47,3)],'61d887',2)
+  shape2([(7,-27),(40,-51),(72,-35),(50,-6),(23,49),(2,15),(22,-7)],'66de88',2)
+  for j in range(3):star(45*cos(j*2),46*sin(j*2),12+7*sin(t*6+j),hot)
+ elif n in ('signed','papers'):
+  for j in (range(5) if n=='papers' else [0]):
+   push(2*j,-3*j,1,6*j-9)
+   boxy(-65,-75,65,84,4,'fff6d7')
+   label('TRUCE',0,-42,24,ink)
+   for y in range(-24,54 if n=='papers' else -10,14):line((-47,y),(47,y),bl,4)
+   if n=='signed':
+    label('11 MIN',0,17,23,ink)
+    path(P().moveTo(-46,54).quadTo(-8,0,-30,56).quadTo(15,22,46,51),bl,3)
+    if p>.44:
+     dot(35,53,21,RED);star(35,53,14,gold)
+   end()
+ elif n=='pauseclock':
+  boxy(-109,-52,109,52,13,'3c425b')
+  boxy(-96,-38,96,38,6,ink)
+  label('11:00',0,19,53,mint)
+  boxy(-24,-65,24,-51,5,RED)
+ elif n=='cello':
+  push(0,0,1,23+6*sin(4*t))
+  line((0,65),(0,104),K,4)
+  dot(0,33,43,'bf5720');dot(0,-12,33,'d16224')
+  rec(-17,-8,17,30,2,'cf6425');boxy(-6,-94,6,40,4,'5b271c')
+  for j in (-1,1):
+   line((j*3,46),(j*3,-86),'ffe899',1)
+   dot(j*11,-77+j*7,6,'693828',2)
+   path(P().moveTo(j*16,38).cubicTo(j*34,30,j*10,19,j*21,12),ink,4)
+  line((-52+16*sin(6*t),2),(65+16*sin(6*t),34),K,5)
+  end()
+ elif n=='chime':
+  for j in (-1,1):
+   push(j*54,4,.55);winter('bell',t+j*.33,p);end()
+ elif n in ('homeward','nighttrain','rescue'):
+  push();g.clipRRect(s.RRect.MakeRectXY(R(-154,-96,154,96),12,12),doAntiAlias=True)
+  day=n=='homeward'
+  rec(-155,-96,155,96,0,lin((0,-96),(0,64),'71cffa' if day else '0e153b','ffae50' if day else '8e4671'))
+  disk(73,-18-35*p,29,'fff6b7')
+  for j in range(16):
+   x=(j*31-p*83)%435-189;y=5-15*cos(j)
+   rec(x,y,x+25,80,0,'504266')
+   for k in range(3):rec(x+4,y+6+k*9,x+9,y+10+k*9,0,gold)
+  rec(-154,35,155,97,0,'135896')
+  for j in range(16):
+   x=(j*33-t*31)%321-164;line((x,42+3*j),(x+22,42+3*j),'699fe8',2)
+  if n=='rescue':
+   push(-129+210*sm(p),36,.76);ferry(t,True);end()
+   for j in range(3):boxy(110+14*j,30,119+14*j,86,1,'643316',2)
+  else:
+   for x in [-125,-28,69]:rec(x,52,x+8,100,0,ink)
+   rec(-155,45,155,55,0,ink)
+   push(-176+335*sm(p),14,.61);train();push(-278,0);train();end();end()
+   if day:
+    push(-94+128*p,-39-9*sin(pi*p),.35);war('dove',t,p);end()
+  end();rec(-154,-96,154,96,12,K,5)
 def obj(n,t,p):
  from timeline import lib
  if n in lib["war"].split():return war(n,t,p)
@@ -1239,6 +1341,7 @@ def render(f,q,portrait=False):
  caller=a if who==b else b
  surface=s.Surface(1920,1080);g=surface.getCanvas()
  layout=geo_layout()
+ if v!='item':a,b=layout['order']
  z=1+.054*sm(p if k%3!=1 else 1-p)
  wob=sin(d*72)*exp(-8*d)*10 if mood=='!' else 0
  def stage(key,x,y,z):
@@ -1247,18 +1350,19 @@ def render(f,q,portrait=False):
  def play(c,x,y,r,side):
   talk=c==who
   quiet=['?','-','+','?','-'][reaction] if mood=='+' else ['?','-','?','!','-'][reaction]
-  actor(c,x,y,r,side,mood if talk else quiet,t,d,talk)
+  actor(c,x,y,r,side,mood if talk else quiet,t,d,talk,q.get("hand","") if talk else "")
  def show(x,y,mag):
   push(x,y+10*sin(3*t),mag*(.915+.085*sm(p)+.13*sin(pi*clip(d/.31))),3*sin(t*2))
   obj(n,t,p);end()
  if v=='pair':
   if 'both' in layout:
-   stage('both',960+(p-.5)*48,549,z)
+   north=set(sc['pair'])==set('UC')
+   stage('both',(731 if north else 960)+(p-.5)*48,581 if north else 549,z)
    for c in (a,b):
     x,y,r=layout['both'][c]
     play(c,x,y,r,1 if x<0 else -1)
    end()
-   show(960,904,1.48)
+   show(1440,505,2.05) if north else show(960,904,1.43)
   else:
    split=960+(1 if who==a else -1)*(50+37*sm(p))
    for c,l,r,sign in [(a,0,split,1),(b,split,1920,-1)]:
@@ -1276,12 +1380,13 @@ def render(f,q,portrait=False):
   show(960,538,3.8)
  else:
   sign=1 if who==a else -1
-  close=v=='solo'
-  mag=(1.09 if layout[who]<185 else 1.0) if close else .96
+  close=v=='solo' and not q.get('hand')
+  mag=1.21 if layout[who]<140 else ((1.09 if layout[who]<185 else 1.0) if close else .968)
   x=960-sign*((232 if close else 383)+45*sm(p))
   stage('land'+who,x,628 if layout[who]>180 else 562,z*mag)
   play(who,0,0,layout[who],sign);end()
-  show(960+sign*(399 if close else 388),514+71*sin(k*3.2),1.53 if close else 2.93)
+  if q.get('hand'):show(960+sign*501,467+60*sin(k*3.2),1.88)
+  else:show(960+sign*(399 if close else 388),514+71*sin(k*3.2),1.53 if close else (3.38 if n=="war" else 2.84))
  return surface
 def frames(i,port):
  for q in scenes[i]['shots']:

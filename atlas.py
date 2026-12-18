@@ -39,8 +39,13 @@ for c in pair:
  safe=scale(lands[iso[c]],xfact=1,yfact=dy,origin=(0,0)).boundary.distance(Point(u,v*dy))*k
  r=min(caps[c],safe*.92)
  actors[c]=[(u-x)*k,(y-v)*dy*k,r]
-if all(actors[c][2]>=.56*caps[c] for c in pair) and dx*k>2.03*max(caps[c] for c in pair)+1.32*min(caps[c] for c in pair):
+if set(pair)==set('UC'):
+ for c in pair:actors[c][2]=min(actors[c][2],133 if c=='C' else 157)
+ assert min(actors[c][2] for c in pair)>90
  zones['both']=(x,y,k,'');layout['both']=actors
+elif all(actors[c][2]>=.56*caps[c] for c in pair) and dx*k>2.03*max(caps[c] for c in pair)+1.32*min(caps[c] for c in pair):
+ zones['both']=(x,y,k,'');layout['both']=actors
+layout['order']=''.join(sorted(pair,key=lambda c:homes[c][0]))
 Path('layout.json').write_text(json.dumps(layout))
 def atlas():
  for key,(x,y,k,focus) in zones.items():
