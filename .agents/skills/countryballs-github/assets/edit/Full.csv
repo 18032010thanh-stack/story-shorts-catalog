@@ -1,0 +1,138 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.125,00:02.875,3,69,2.75,USA,shocked,World War Three started twice this morning.
+L002,00:05.250,00:08.000,126,192,2.75,Canada,curious,When was the first one?
+L003,00:08.333,00:11.083,200,266,2.75,USA,dry,Four twelve. The harbor went dark.
+L004,00:13.458,00:16.208,323,389,2.75,Canada,curious,And the second?
+L005,00:16.542,00:19.292,397,463,2.75,USA,shocked,Four twenty-three. Same harbor.
+L006,00:19.625,00:22.375,471,537,2.75,Canada,dry,Eleven minutes. That's oddly punctual.
+L007,00:22.708,00:25.417,545,610,2.708,USA,shocked,Half the world just joined in.
+L008,00:25.750,00:28.500,618,684,2.75,Canada,curious,Have you watched both tapes?
+L009,00:28.833,00:31.583,692,758,2.75,USA,dry,I saw the second one live.
+L010,00:31.917,00:34.667,766,832,2.75,Canada,curious,Then who's driving that yellow ferry?
+L011,00:37.042,00:39.792,889,955,2.75,USA,dry,Nobody. They abandoned it at dawn.
+L012,00:40.125,00:42.875,963,1029,2.75,Germany,shocked,Close the station. Another raid!
+L013,00:45.250,00:48.000,1086,1152,2.75,Poland,shocked,The last train's still boarding.
+L014,00:48.333,00:51.083,1160,1226,2.75,Germany,curious,How many people?
+L015,00:51.417,00:54.167,1234,1300,2.75,Poland,dry,Six hundred. Plus a cello.
+L016,00:54.500,00:57.208,1308,1373,2.708,Germany,dry,Give me the emergency line.
+L017,00:59.625,01:02.375,1431,1497,2.75,Poland,curious,Is that hold music?
+L018,01:02.708,01:05.417,1505,1570,2.708,Germany,dry,My national anthem. On recorder.
+L019,01:05.750,01:08.500,1578,1644,2.75,Poland,shocked,There goes the station power.
+L020,01:08.833,01:11.583,1652,1718,2.75,Germany,shocked,Bring the platform lamps outside.
+L021,01:11.917,01:14.667,1726,1792,2.75,Poland,curious,Will the driver see them?
+L022,01:15.000,01:17.750,1800,1866,2.75,Germany,playful,He just blinked back.
+L023,01:20.125,01:22.792,1923,1987,2.667,Russia,shocked,Three more flashes over the bay.
+L024,01:23.125,01:25.792,1995,2059,2.667,China,curious,How fast are they moving?
+L025,01:28.125,01:30.792,2115,2179,2.667,Russia,curious,They're standing still.
+L026,01:31.125,01:33.792,2187,2251,2.667,China,dry,Excellent. Stationary panic.
+L027,01:34.125,01:36.792,2259,2323,2.667,Russia,shocked,Our port's already burning.
+L028,01:37.125,01:39.792,2331,2395,2.667,China,dry,Mine too. I want answers.
+L029,01:40.125,01:42.792,2403,2467,2.667,Russia,curious,Can your satellite see the water?
+L030,01:45.125,01:47.792,2523,2587,2.667,China,shocked,There's a ferry in the smoke.
+L031,01:48.125,01:50.792,2595,2659,2.667,Russia,dry,Yellow hull. Bent flagpole.
+L032,01:51.125,01:53.792,2667,2731,2.667,China,curious,What time did you see it?
+L033,01:54.125,01:56.792,2739,2803,2.667,Russia,dry,Four twelve. Why?
+L034,01:57.125,01:59.792,2811,2875,2.667,China,shocked,Mine says four twenty-three.
+L035,02:00.125,02:02.875,2883,2949,2.75,Britain,curious,Can we enlarge the flag?
+L036,02:03.208,02:05.958,2957,3023,2.75,France,dry,I can enlarge everything except patience.
+L037,02:08.333,02:11.083,3080,3146,2.75,Britain,shocked,There. It sticks to the pole.
+L038,02:11.417,02:14.167,3154,3220,2.75,France,curious,Run the older recording.
+L039,02:16.542,02:19.292,3277,3343,2.75,France,dry,Same fold. Same little twitch.
+L040,02:19.625,02:22.375,3351,3417,2.75,Britain,curious,Could the wind do that twice?
+L041,02:22.708,02:25.417,3425,3490,2.708,France,dry,With eleven minutes of rehearsal?
+L042,02:25.750,02:28.500,3498,3564,2.75,Britain,shocked,I need the original transmission.
+L043,02:28.833,02:31.583,3572,3638,2.75,France,curious,From which station?
+L044,02:31.917,02:34.667,3646,3712,2.75,Britain,dry,All of them.
+L045,02:35.000,02:37.750,3720,3786,2.75,France,dry,I'll make a larger pot.
+L046,02:40.125,02:42.875,3843,3909,2.75,Japan,shocked,I'm getting a call from Seven.
+L047,02:43.208,02:45.958,3917,3983,2.75,China,curious,The abandoned boat?
+L048,02:46.292,02:49.042,3991,4057,2.75,Japan,dry,Someone's breathing into the radio.
+L049,02:51.417,02:54.167,4114,4180,2.75,China,shocked,Put them through.
+L050,02:54.500,02:57.208,4188,4253,2.708,Japan,dry,They're asking about the night train.
+L051,02:57.542,03:00.292,4261,4327,2.75,China,curious,Why would a sailor ask that?
+L052,03:00.625,03:03.375,4335,4401,2.75,Japan,dry,He's holding a train ticket.
+L053,03:03.708,03:06.458,4409,4475,2.75,China,shocked,There are passengers aboard?
+L054,03:08.833,03:11.583,4532,4598,2.75,Japan,dry,Forty-two. They missed the evacuation.
+L055,03:11.917,03:14.667,4606,4672,2.75,China,curious,Can anyone reach them?
+L056,03:15.000,03:17.750,4680,4746,2.75,Japan,shocked,Wait. I've lost the signal.
+L057,03:20.125,03:22.875,4803,4869,2.75,France,shocked,We need a neutral switchboard.
+L058,03:23.208,03:25.958,4877,4943,2.75,Switzerland,curious,Do I look like furniture?
+L059,03:26.292,03:29.042,4951,5017,2.75,France,dry,You're the last working number.
+L060,03:31.417,03:34.167,5074,5140,2.75,Switzerland,dry,Fine. Nobody shout.
+L061,03:34.500,03:37.208,5148,5213,2.708,France,shocked,They're fighting across three oceans!
+L062,03:37.542,03:40.292,5221,5287,2.75,Switzerland,dry,You lasted four seconds.
+L063,03:40.625,03:43.375,5295,5361,2.75,France,curious,Can you get the ferry back?
+L064,03:43.708,03:46.458,5369,5435,2.75,Switzerland,dry,Let's try the harbor office.
+L065,03:48.833,03:51.583,5492,5558,2.75,France,curious,Any luck?
+L066,03:51.917,03:54.667,5566,5632,2.75,Switzerland,shocked,Yes. Everyone stop talking.
+L067,03:55.000,03:57.750,5640,5706,2.75,Switzerland,dry,I hear a ship's bell.
+L068,04:00.125,04:02.875,5763,5829,2.75,Canada,shocked,Listen to the old tape.
+L069,04:05.250,04:08.000,5886,5952,2.75,USA,curious,Two bells. Then a squeak.
+L070,04:08.333,04:11.083,5960,6026,2.75,Canada,dry,Now play the new one.
+L071,04:13.458,04:16.208,6083,6149,2.75,USA,shocked,Two bells. Same stupid squeak!
+L072,04:16.542,04:19.292,6157,6223,2.75,Canada,curious,What does the live boat sound like?
+L073,04:19.625,04:22.375,6231,6297,2.75,USA,dry,Hold on. They're calling.
+L074,04:24.750,04:27.500,6354,6420,2.75,Canada,curious,Well?
+L075,04:27.833,04:30.542,6428,6493,2.708,USA,dry,One bell. A man coughing.
+L076,04:30.875,04:33.625,6501,6567,2.75,Canada,shocked,The second attack was a replay.
+L077,04:33.958,04:36.708,6575,6641,2.75,USA,shocked,We sent planes over a rerun?
+L078,04:37.042,04:39.792,6649,6715,2.75,Canada,dry,Somebody did. Those fires are real.
+L079,04:40.125,04:42.792,6723,6787,2.667,China,shocked,Withdraw that second alert.
+L080,04:43.125,04:45.792,6795,6859,2.667,Russia,dry,The alert's gone. The war isn't.
+L081,04:46.125,04:48.792,6867,6931,2.667,China,curious,Who fired at four twelve?
+L082,04:49.125,04:51.792,6939,7003,2.667,Russia,dry,I thought you knew.
+L083,04:54.125,04:56.792,7059,7123,2.667,China,dry,I told everyone I knew.
+L084,04:57.125,04:59.792,7131,7195,2.667,Russia,curious,Before you checked?
+L085,05:00.125,05:02.792,7203,7267,2.667,China,dry,I needed something to tell people.
+L086,05:03.125,05:05.792,7275,7339,2.667,Russia,dry,So did I.
+L087,05:08.125,05:10.792,7395,7459,2.667,China,curious,Can we agree on one thing?
+L088,05:11.125,05:13.792,7467,7531,2.667,Russia,dry,Get the passengers out.
+L089,05:14.125,05:16.792,7539,7603,2.667,China,shocked,I'll ask for a pause.
+L090,05:17.125,05:19.792,7611,7675,2.667,Russia,dry,Ask quickly.
+L091,05:20.125,05:22.792,7683,7747,2.667,Poland,shocked,The train's leaving. Where's the ferry?
+L092,05:23.125,05:25.792,7755,7819,2.667,Germany,dry,Still out there.
+L093,05:26.125,05:28.792,7827,7891,2.667,Poland,curious,How many seats do we need?
+L094,05:29.125,05:31.792,7899,7963,2.667,Germany,shocked,Forty-two. They found more blankets.
+L095,05:34.125,05:36.792,8019,8083,2.667,Poland,dry,We have forty-one seats.
+L096,05:37.125,05:39.792,8091,8155,2.667,Germany,curious,And the cello?
+L097,05:40.125,05:42.792,8163,8227,2.667,Poland,shocked,It's got its own ticket!
+L098,05:43.125,05:45.792,8235,8299,2.667,Germany,dry,Can it sit on somebody's lap?
+L099,05:48.125,05:50.792,8355,8419,2.667,Poland,playful,Done. Forty-two.
+L100,05:51.125,05:53.792,8427,8491,2.667,Germany,curious,How long can you wait?
+L101,05:54.125,05:56.792,8499,8563,2.667,Poland,dry,Eleven minutes. Then the bridge closes.
+L102,05:57.125,05:59.792,8571,8635,2.667,Germany,shocked,Tell Switzerland.
+L103,06:00.125,06:02.792,8643,8707,2.667,USA,dry,I had the wrong tape.
+L104,06:03.125,06:05.792,8715,8779,2.667,Russia,curious,Which one?
+L105,06:06.125,06:08.792,8787,8851,2.667,USA,dry,The second. I was wrong.
+L106,06:11.125,06:13.792,8907,8971,2.667,Russia,dry,My screen showed it too.
+L107,06:14.125,06:16.792,8979,9043,2.667,USA,curious,Eleven minutes without shooting?
+L108,06:17.125,06:19.792,9051,9115,2.667,Russia,dry,Just around the ferry?
+L109,06:20.125,06:22.792,9123,9187,2.667,USA,shocked,Everywhere. Nobody understands your map.
+L110,06:25.125,06:27.792,9243,9307,2.667,Russia,curious,Who calls China?
+L111,06:28.125,06:30.792,9315,9379,2.667,USA,dry,I tried. Line's busy.
+L112,06:31.125,06:33.792,9387,9451,2.667,Russia,playful,That's me. You're on speaker.
+L113,06:34.125,06:36.792,9459,9523,2.667,USA,curious,How much did they hear?
+L114,06:37.125,06:39.792,9531,9595,2.667,Russia,dry,Even the map thing.
+L115,06:40.125,06:42.792,9603,9667,2.667,India,shocked,The draft has ninety pages!
+L116,06:43.125,06:45.792,9675,9739,2.667,Switzerland,dry,Ninety-one. You missed the appendix.
+L117,06:46.125,06:48.792,9747,9811,2.667,India,curious,How long until the train goes?
+L118,06:49.125,06:51.792,9819,9883,2.667,Switzerland,shocked,Under twelve minutes.
+L119,06:54.125,06:56.792,9939,10003,2.667,India,dry,Give me a pen.
+L120,06:57.125,06:59.792,10011,10075,2.667,Switzerland,curious,What are you crossing out?
+L121,07:00.125,07:02.792,10083,10147,2.667,India,dry,Everything after the first sentence.
+L122,07:03.125,07:05.792,10155,10219,2.667,Switzerland,curious,Everybody stops for eleven minutes?
+L123,07:06.125,07:08.792,10227,10291,2.667,India,dry,Starting when Seven rings that bell.
+L124,07:11.125,07:13.792,10347,10411,2.667,Switzerland,shocked,They're all saying yes.
+L125,07:14.125,07:16.792,10419,10483,2.667,India,curious,Can the ferry hear us?
+L126,07:17.125,07:19.792,10491,10555,2.667,Switzerland,dry,That's a different question.
+L127,07:20.125,07:22.417,10563,10618,2.292,Japan,shocked,"Seven, do you copy?"
+L128,07:24.458,07:26.750,10667,10722,2.292,China,dry,The harbor's completely dark.
+L129,07:27.083,07:29.375,10730,10785,2.292,Japan,curious,What about those platform lamps?
+L130,07:29.708,07:31.958,10793,10847,2.25,China,shocked,The crew left them outside!
+L131,07:34.042,07:36.333,10897,10952,2.292,Japan,dry,Look. She's turning toward them.
+L132,07:38.375,07:40.667,11001,11056,2.292,China,shocked,The sky just went quiet.
+L133,07:44.458,07:46.750,11147,11202,2.292,Japan,playful,Forty-two people off. Count again.
+L134,07:47.083,07:49.375,11210,11265,2.292,China,playful,Forty-two. Plus a cello.
+L135,07:49.708,07:51.958,11273,11327,2.25,Japan,curious,When do we start shooting again?
+L136,07:52.292,07:54.583,11335,11390,2.292,China,dry,I forgot to set the timer.
+L137,07:54.917,07:57.167,11398,11452,2.25,Japan,playful,Good. They're still talking.
