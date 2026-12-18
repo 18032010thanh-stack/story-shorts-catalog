@@ -1,0 +1,137 @@
+﻿filename,speaker,delivery,text,max_seconds,clip_id
+L002.wav,Canada,curious,With whom?,2.75,L002
+L004.wav,Canada,curious,Did you try unplugging it?,2.75,L004
+L006.wav,Canada,playful,I'll call the store.,2.75,L006
+L008.wav,Canada,dry,Wrong chip.,2.75,L008
+L010.wav,Canada,dry,I was afraid you'd ask.,2.75,L010
+L103.wav,Canada,curious,What's in this box?,2.667,L103
+L105.wav,Canada,dry,Wonderful. Get it serviced.,2.667,L105
+L107.wav,Canada,curious,Did you build a factory?,2.667,L107
+L109.wav,Canada,curious,Finish the circuit design?,2.667,L109
+L111.wav,Canada,curious,Did you learn anything?,2.667,L111
+L113.wav,Canada,dry,Try again.,2.667,L113
+L126.wav,Canada,curious,Did the repair work?,2.583,L126
+L128.wav,Canada,playful,Finally.,2.625,L128
+L130.wav,Canada,dry,The technician sent a photo.,2.583,L130
+L132.wav,Canada,curious,What are you doing now?,2.583,L132
+L134.wav,Canada,curious,How does it know when to stop?,2.625,L134
+L012.wav,China,curious,Which part failed?,2.667,L012
+L014.wav,China,curious,Do you have a design?,2.667,L014
+L016.wav,China,dry,That's a picture of toast.,2.667,L016
+L018.wav,China,dry,A chip needs carefully designed circuits.,2.667,L018
+L019.wav,China,dry,It takes specialized factories to make them.,2.667,L019
+L021.wav,China,playful,A silicon wafer.,2.667,L021
+L023.wav,China,dry,Please stop bringing food.,2.667,L023
+L092.wav,China,playful,I found your design.,2.75,L092
+L093.wav,China,dry,Still toast.,2.75,L093
+L095.wav,China,dry,What's the model number?,2.75,L095
+L097.wav,China,playful,Check the manufacturer's parts list.,2.75,L097
+L099.wav,China,dry,How far away?,2.75,L099
+L101.wav,China,curious,Which garage?,2.75,L101
+L069.wav,France,playful,Your outfit is ready.,2.75,L069
+L071.wav,France,dry,It's protective clothing.,2.75,L071
+L072.wav,France,dry,People shed particles too.,2.708,L072
+L074.wav,France,playful,An exceptionally clean marshmallow.,2.75,L074
+L076.wav,France,dry,Where has that phone been?,2.75,L076
+L078.wav,France,dry,Back outside.,2.75,L078
+L046.wav,Germany,curious,How tall is your circuit?,2.667,L046
+L048.wav,Germany,playful,Think of a tiny city.,2.667,L048
+L049.wav,Germany,dry,Streets on different levels.,2.667,L049
+L051.wav,Germany,playful,Many patterns have to line up.,2.667,L051
+L053.wav,Germany,dry,Now your elevator opens into traffic.,2.667,L053
+L055.wav,Germany,dry,This is why alignment matters.,2.667,L055
+L057.wav,Germany,dry,Have a seat.,2.667,L057
+L024.wav,Japan,playful,Look at this polished disk.,2.75,L024
+L026.wav,Japan,dry,Many copies can fit on one wafer.,2.75,L026
+L028.wav,Japan,dry,Several normal ones would be fine.,2.708,L028
+L030.wav,Japan,dry,We haven't built the circuits yet.,2.75,L030
+L032.wav,Japan,shocked,Put that down.,2.75,L032
+L033.wav,Japan,playful,We need a projection expert.,2.75,L033
+L080.wav,Japan,playful,Time for a visual puzzle.,2.667,L080
+L083.wav,Japan,dry,Good. Now imagine thousands of features.,2.667,L083
+L084.wav,Japan,dry,Real inspection requires specialized equipment.,2.667,L084
+L086.wav,Japan,dry,Defects can happen.,2.667,L086
+L088.wav,Japan,dry,A defect can affect just part.,2.667,L088
+L090.wav,Japan,curious,Did we ever get your design?,2.667,L090
+L035.wav,Netherlands,playful,We use light to transfer patterns.,2.75,L035
+L037.wav,Netherlands,dry,I was hoping you wouldn't.,2.75,L037
+L038.wav,Netherlands,playful,A mask carries the pattern.,2.75,L038
+L039.wav,Netherlands,dry,Special optics shrink and focus it.,2.708,L039
+L041.wav,Netherlands,dry,There's a light-sensitive coating.,2.708,L041
+L043.wav,Netherlands,dry,That's one exposure.,2.75,L043
+L044.wav,Netherlands,playful,We move across the wafer and repeat.,2.75,L044
+L058.wav,Netherlands,shocked,Is that a biscuit?,2.75,L058
+L060.wav,Netherlands,shocked,And there goes a crumb.,2.75,L060
+L062.wav,Netherlands,dry,Contamination can ruin a chip.,2.708,L062
+L063.wav,Netherlands,dry,Cleanrooms carefully control particles in the air.,2.75,L063
+L065.wav,Netherlands,dry,You'll leave it outside.,2.75,L065
+L067.wav,Netherlands,dry,For now.,2.75,L067
+L068.wav,Netherlands,shocked,You too.,2.75,L068
+L115.wav,Netherlands,playful,Here's your visitor report.,2.75,L115
+L117.wav,Netherlands,dry,Your cookie is under investigation.,2.75,L117
+L119.wav,Netherlands,dry,That process has hundreds of steps.,2.708,L119
+L120.wav,Netherlands,playful,You just saw a few ideas.,2.75,L120
+L122.wav,Netherlands,curious,What's this?,2.75,L122
+L124.wav,Netherlands,shocked,Please say it's sealed.,2.75,L124
+L001.wav,USA,shocked,Canada. My toaster has a meeting.,2.75,L001
+L003.wav,USA,dry,Customer support. In six weeks.,2.75,L003
+L005.wav,USA,dry,It needs a replacement chip.,2.708,L005
+L007.wav,USA,playful,Or we could make one.,2.75,L007
+L009.wav,USA,curious,How hard can it be?,2.75,L009
+L011.wav,USA,playful,We have until breakfast.,2.75,L011
+L013.wav,USA,dry,The part that knows when to stop.,2.667,L013
+L015.wav,USA,playful,Better. I have a picture.,2.667,L015
+L017.wav,USA,playful,I drew arrows.,2.667,L017
+L020.wav,USA,curious,What's the first shopping item?,2.667,L020
+L022.wav,USA,shocked,I brought chocolate.,2.667,L022
+L025.wav,USA,curious,Where does the chip go?,2.75,L025
+L027.wav,USA,playful,So one giant toaster?,2.75,L027
+L029.wav,USA,curious,Can we just cut these out?,2.75,L029
+L031.wav,USA,curious,How do we draw that small?,2.75,L031
+L034.wav,USA,curious,Movie night?,2.75,L034
+L036.wav,USA,playful,I have a flashlight.,2.75,L036
+L040.wav,USA,curious,Straight onto plain silicon?,2.75,L040
+L042.wav,USA,playful,"Perfect. One chip, please.",2.75,L042
+L045.wav,USA,dry,I'm canceling breakfast.,2.75,L045
+L047.wav,USA,curious,Tall?,2.667,L047
+L050.wav,USA,playful,Connections between floors.,2.667,L050
+L052.wav,USA,curious,What if one slides sideways?,2.667,L052
+L054.wav,USA,dry,That's not ideal.,2.667,L054
+L056.wav,USA,curious,How many steps are left?,2.667,L056
+L059.wav,USA,dry,It's emotional support.,2.75,L059
+L061.wav,USA,curious,What's one little speck?,2.75,L061
+L064.wav,USA,playful,I'll put it in my pocket.,2.708,L064
+L066.wav,USA,curious,Just the cookie?,2.75,L066
+L070.wav,USA,curious,Do you have it in sunglasses?,2.75,L070
+L073.wav,USA,dry,I look like a marshmallow.,2.708,L073
+L075.wav,USA,curious,Can I take a selfie?,2.75,L075
+L077.wav,USA,dry,In the same pocket.,2.75,L077
+L079.wav,USA,shocked,I'm sensing a pattern.,2.75,L079
+L081.wav,USA,curious,Where's the bad square?,2.667,L081
+L082.wav,USA,playful,Middle row. Right side.,2.667,L082
+L085.wav,USA,curious,Can everything be perfect?,2.667,L085
+L087.wav,USA,shocked,Do we throw everything away?,2.667,L087
+L089.wav,USA,playful,I'll take a working one.,2.667,L089
+L091.wav,USA,dry,I was hoping you'd forgotten.,2.667,L091
+L094.wav,USA,curious,Can we use a standard part?,2.75,L094
+L096.wav,USA,dry,It's on the underside.,2.75,L096
+L098.wav,USA,shocked,There's a whole shelf of spares!,2.708,L098
+L100.wav,USA,dry,Behind the garage.,2.75,L100
+L102.wav,USA,dry,Fair question.,2.75,L102
+L104.wav,USA,playful,The correct replacement board.,2.667,L104
+L106.wav,USA,curious,What about our custom chip?,2.667,L106
+L108.wav,USA,dry,No.,2.667,L108
+L110.wav,USA,dry,"Technically, I drew breakfast.",2.667,L110
+L112.wav,USA,dry,Never eat near the Dutch.,2.667,L112
+L114.wav,USA,playful,Small things take enormous teamwork.,2.667,L114
+L116.wav,USA,curious,Did I pass?,2.75,L116
+L118.wav,USA,curious,And my chip?,2.75,L118
+L121.wav,USA,playful,I appreciate the tour.,2.75,L121
+L123.wav,USA,playful,A thank-you gift from my kitchen.,2.75,L123
+L125.wav,USA,dry,Very.,2.75,L125
+L127.wav,USA,playful,Golden. Both sides.,2.583,L127
+L129.wav,USA,curious,Can I see the new board?,2.583,L129
+L131.wav,USA,playful,All that engineering for breakfast.,2.583,L131
+L133.wav,USA,playful,Designing a simpler toaster.,2.625,L133
+L135.wav,USA,dry,That's the clever part.,2.583,L135
+L136.wav,USA,playful,I call you.,2.583,L136

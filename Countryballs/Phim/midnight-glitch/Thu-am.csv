@@ -1,0 +1,125 @@
+﻿filename,speaker,delivery,text,max_seconds,clip_id
+L023.wav,Australia,shocked,Your disco ball's jammed the harbor bridge!,2.667,L023
+L025.wav,Australia,curious,Why? What happens at three?,2.667,L025
+L026.wav,Australia,dry,Ah.,1.667,L026
+L027.wav,Australia,playful,Good thing fireworks have their own clocks.,2.667,L027
+L029.wav,Australia,dry,Hard to miss. It's glowing.,2.667,L029
+L030.wav,Australia,curious,Wait. Every cheer charges this thing?,2.667,L030
+L032.wav,Australia,shocked,"Whoops. Sorry, Japan!",2.667,L032
+L096.wav,Britain,dry,We have a perfectly good bell.,2.667,L096
+L098.wav,Britain,curious,Have you tried asking politely?,2.667,L098
+L099.wav,Britain,dry,Would you care for a cup of tea?,2.667,L099
+L101.wav,Britain,shocked,Good heavens. It's fully charged!,2.667,L101
+L103.wav,Britain,curious,And what do we tell America?,2.667,L103
+L002.wav,Canada,curious,It's five in the morning in New York.,2.667,L002
+L004.wav,Canada,shocked,Did you just sync the entire planet?,2.667,L004
+L007.wav,Canada,dry,Somewhere that's actually having New Year's.,2.667,L007
+L009.wav,Canada,playful,Kiritimati. In Kiribati.,2.667,L009
+L011.wav,Canada,dry,That's the volume.,2.667,L011
+L105.wav,Canada,shocked,Look up! It's coming home.,2.75,L105
+L107.wav,Canada,playful,You wanted everyone in the same room.,2.708,L107
+L109.wav,Canada,playful,What if we leave the lights on?,2.75,L109
+L111.wav,Canada,curious,Ready to let go?,2.75,L111
+L113.wav,Canada,playful,Two.,1.708,L113
+L043.wav,China,curious,Is this yours? It came through our roof.,2.667,L043
+L045.wav,China,dry,No. But it picked up a dumpling.,2.667,L045
+L047.wav,China,shocked,It's multiplying!,1.667,L047
+L049.wav,China,dry,The address keeps changing.,2.667,L049
+L051.wav,China,playful,India. In two and a half hours.,2.667,L051
+L054.wav,China,dry,Our clocks are two and a half hours apart.,2.667,L054
+L057.wav,China,curious,Are you explaining time zones?,2.667,L057
+L059.wav,China,dry,I found the setting. Whole hours only.,2.667,L059
+L062.wav,China,curious,Can you send that to New York?,2.667,L062
+L075.wav,France,curious,How long?,2.667,L075
+L077.wav,France,dry,This could take all night.,2.667,L077
+L079.wav,France,curious,And the ball? There's only one.,2.667,L079
+L081.wav,France,dry,Still forgetting the half hours.,2.667,L081
+L083.wav,France,playful,Look at the little mirrors.,2.667,L083
+L074.wav,Germany,playful,I scheduled a meeting to solve midnight.,2.667,L074
+L076.wav,Germany,dry,Three seconds.,1.667,L076
+L078.wav,Germany,playful,India sent a design. Independent clocks.,2.667,L078
+L080.wav,Germany,dry,We could build twenty-four copies.,2.667,L080
+L082.wav,Germany,curious,What would you do?,2.667,L082
+L084.wav,Germany,playful,One light. A thousand reflections.,2.667,L084
+L097.wav,Germany,playful,We need it to wake up the ball.,2.667,L097
+L100.wav,Germany,dry,Try the bell.,2.667,L100
+L102.wav,Germany,playful,Aim those mirrors at each city.,2.667,L102
+L104.wav,Germany,dry,Take your finger off the button.,2.667,L104
+L053.wav,India,curious,Why did I get half a countdown?,2.667,L053
+L055.wav,India,dry,So it rounded me down?,2.667,L055
+L056.wav,India,playful,Let's try this with a pizza.,2.667,L056
+L058.wav,India,playful,I'm ordering lunch.,1.667,L058
+L060.wav,India,dry,Now there's your problem.,2.667,L060
+L061.wav,India,playful,Give every city its own dial.,2.667,L061
+L063.wav,India,dry,If they pick up.,1.667,L063
+L033.wav,Japan,dry,"America, you broke my instant noodles.",2.75,L033
+L035.wav,Japan,dry,I set a three-second timer.,2.75,L035
+L036.wav,Japan,dry,That was twenty minutes ago.,2.75,L036
+L038.wav,Japan,dry,They had three seconds left.,2.75,L038
+L040.wav,Japan,curious,Did you start it over?,2.75,L040
+L042.wav,Japan,shocked,That's the entire problem!,2.75,L042
+L044.wav,Japan,dry,Did it bring my kitchen timer?,2.667,L044
+L046.wav,Japan,curious,Why is the dumpling moving?,2.667,L046
+L048.wav,Japan,playful,Put a return label on the ball.,2.667,L048
+L050.wav,Japan,curious,Where does it say now?,2.667,L050
+L052.wav,Japan,dry,I've got time for noodles.,2.667,L052
+L115.wav,Mexico,playful,"Happy New Year, New York!",2.583,L115
+L117.wav,Mexico,curious,What about Los Angeles?,2.583,L117
+L119.wav,Mexico,dry,And Honolulu?,2.625,L119
+L121.wav,Mexico,curious,Still doing that New Year's resolution?,2.583,L121
+L012.wav,New Zealand,dry,New York? A giant disco ball just landed here.,2.75,L012
+L014.wav,New Zealand,curious,Your midnight? It's ours in ten seconds.,2.75,L014
+L015.wav,New Zealand,playful,"Five, four, three...",2.75,L015
+L016.wav,New Zealand,curious,Three?,1.708,L016
+L018.wav,New Zealand,shocked,There are kids out here in pajamas!,2.75,L018
+L020.wav,New Zealand,dry,They practiced. They went to bed.,2.708,L020
+L022.wav,New Zealand,dry,It left a very round hole.,2.75,L022
+L024.wav,New Zealand,dry,"Whatever you do, don't count to three.",2.667,L024
+L028.wav,New Zealand,curious,Can you see the ball?,2.667,L028
+L031.wav,New Zealand,playful,Try a louder one.,2.667,L031
+L064.wav,Russia,dry,"America, your call is on hold.",2.667,L064
+L066.wav,Russia,dry,I know. I put myself on hold.,2.667,L066
+L068.wav,Russia,dry,Russia has eleven time zones.,2.667,L068
+L069.wav,Russia,playful,Eleven chances to make a resolution.,2.667,L069
+L071.wav,Russia,dry,Answer fewer calls.,2.667,L071
+L073.wav,Russia,dry,Start by unplugging it.,2.667,L073
+L085.wav,Spain,shocked,"America, I need those last three seconds.",2.667,L085
+L087.wav,Spain,playful,Twelve grapes. One for each midnight chime.,2.667,L087
+L089.wav,Spain,dry,Your countdown keeps looping at three.,2.667,L089
+L091.wav,Spain,dry,Forty-seven.,1.667,L091
+L093.wav,Spain,curious,What if the next one's lucky?,2.667,L093
+L095.wav,Spain,playful,Great. Forty-eight.,2.667,L095
+L124.wav,Spain,playful,One more grape?,1.625,L124
+L001.wav,USA,playful,One ball. One countdown. Everybody gets midnight!,2.667,L001
+L003.wav,USA,playful,And I'm already done planning tonight.,2.667,L003
+L005.wav,USA,playful,You're welcome.,1.667,L005
+L006.wav,USA,shocked,Where'd the Times Square ball go?,2.667,L006
+L008.wav,USA,curious,Who got there first?,2.667,L008
+L010.wav,USA,dry,Fine. I'll just hit undo.,2.667,L010
+L013.wav,USA,playful,Great! You found my midnight.,2.75,L013
+L017.wav,USA,dry,It's waiting for everybody to be ready.,2.75,L017
+L019.wav,USA,playful,Tell them it's a practice countdown.,2.75,L019
+L021.wav,USA,curious,Did it leave a forwarding address?,2.75,L021
+L034.wav,USA,curious,How do you break noodles?,2.75,L034
+L037.wav,USA,curious,Why only three seconds?,2.708,L037
+L039.wav,USA,playful,Good news. I can restart the clock.,2.708,L039
+L041.wav,USA,dry,Just the last three seconds.,2.75,L041
+L065.wav,USA,shocked,You're the one who called me!,2.667,L065
+L067.wav,USA,curious,How many clocks do you need?,2.667,L067
+L070.wav,USA,curious,What's yours?,2.667,L070
+L072.wav,USA,shocked,Wait! How do I fix the ball?,2.667,L072
+L086.wav,USA,curious,Why? What's happening in Spain?,2.667,L086
+L088.wav,USA,playful,Sounds easy enough.,2.667,L088
+L090.wav,USA,curious,How many grapes have you eaten?,2.667,L090
+L092.wav,USA,shocked,Stop eating the grapes!,2.667,L092
+L094.wav,USA,dry,I'm putting you on hold.,2.667,L094
+L106.wav,USA,dry,I thought one big party would be better.,2.75,L106
+L108.wav,USA,dry,Yeah. Just for a second.,2.75,L108
+L110.wav,USA,playful,Every city gets its own countdown.,2.75,L110
+L112.wav,USA,dry,Three.,1.708,L112
+L114.wav,USA,playful,One!,1.75,L114
+L116.wav,USA,playful,We did it. Nobody got left out.,2.625,L116
+L118.wav,USA,playful,Three hours to go. I'll stay up.,2.583,L118
+L120.wav,USA,dry,Five more hours. Sure.,2.583,L120
+L122.wav,USA,playful,Absolutely. Less screen time.,2.625,L122
+L123.wav,USA,shocked,Why do I have forty-eight messages?,2.583,L123

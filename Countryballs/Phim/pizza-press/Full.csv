@@ -1,0 +1,141 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.125,00:02.875,3,69,2.75,Italy,shocked,You paid a million for one slice?
+L002,00:03.208,00:05.958,77,143,2.75,USA,playful,Keep the change.
+L003,00:08.333,00:11.083,200,266,2.75,Italy,dry,These are pizza points.
+L004,00:11.417,00:14.167,274,340,2.75,USA,playful,I just invented them.
+L005,00:14.500,00:17.208,348,413,2.708,Italy,curious,Why does everyone have a million?
+L006,00:19.625,00:22.375,471,537,2.75,USA,playful,Poverty solved. Next question.
+L007,00:22.708,00:25.417,545,610,2.708,Italy,curious,How many pizzas did you make?
+L008,00:25.750,00:28.500,618,684,2.75,USA,dry,I was doing the money.
+L009,00:30.875,00:33.625,741,807,2.75,Italy,dry,One oven. Ten hungry customers.
+L010,00:33.958,00:36.708,815,881,2.75,USA,playful,Good thing they're all rich.
+L011,00:37.042,00:39.792,889,955,2.75,Italy,dry,Watch what happens at lunch.
+L012,00:40.125,00:42.875,963,1029,2.75,India,playful,I'll take the last slice.
+L013,00:43.208,00:45.958,1037,1103,2.75,Italy,curious,One point. Anybody else?
+L014,00:48.333,00:51.083,1160,1226,2.75,India,shocked,Who offered five?
+L015,00:51.417,00:54.167,1234,1300,2.75,Italy,dry,"Canada, on the phone."
+L016,00:54.500,00:57.208,1308,1373,2.708,India,playful,Fine. I offer ten.
+L017,00:59.625,01:02.375,1431,1497,2.75,Italy,shocked,America just offered a million.
+L018,01:02.708,01:05.417,1505,1570,2.708,India,dry,He owns the printer!
+L019,01:05.750,01:08.500,1578,1644,2.75,Italy,dry,He also owns lunch.
+L020,01:08.833,01:11.583,1652,1718,2.75,India,curious,Did the pizza get bigger?
+L021,01:13.958,01:16.708,1775,1841,2.75,Italy,dry,Same slice.
+L022,01:17.042,01:19.792,1849,1915,2.75,India,dry,Then we're going to need a referee.
+L023,01:20.125,01:22.792,1923,1987,2.667,Britain,curious,Let's count what actually changed.
+L024,01:23.125,01:25.792,1995,2059,2.667,USA,playful,More points. Way more.
+L025,01:26.125,01:28.792,2067,2131,2.667,Britain,curious,More pizza?
+L026,01:29.125,01:31.792,2139,2203,2.667,USA,dry,Technically less. I had lunch.
+L027,01:34.125,01:36.792,2259,2323,2.667,Britain,dry,You increased what people could spend.
+L028,01:37.125,01:39.792,2331,2395,2.667,Britain,dry,Your kitchen couldn't keep up.
+L029,01:40.125,01:42.792,2403,2467,2.667,USA,curious,So prices always jump?
+L030,01:43.125,01:45.792,2475,2539,2.667,Britain,dry,Depends what people do next.
+L031,01:46.125,01:48.792,2547,2611,2.667,USA,curious,What if they save the points?
+L032,01:51.125,01:53.792,2667,2731,2.667,Britain,playful,Then today's counter sees less demand.
+L033,01:54.125,01:56.792,2739,2803,2.667,USA,playful,Let's try that.
+L034,01:57.125,01:59.792,2811,2875,2.667,Britain,dry,After tea.
+L035,02:00.125,02:02.875,2883,2949,2.75,Japan,playful,I saved all my points.
+L036,02:03.208,02:05.958,2957,3023,2.75,USA,curious,You don't want lunch?
+L037,02:06.292,02:09.042,3031,3097,2.75,Japan,dry,I brought noodles.
+L038,02:11.417,02:14.167,3154,3220,2.75,USA,playful,Here's another million.
+L039,02:14.500,02:17.208,3228,3293,2.708,Japan,dry,Into the jar.
+L040,02:19.625,02:22.375,3351,3417,2.75,USA,shocked,Why aren't you buying anything?
+L041,02:22.708,02:25.417,3425,3490,2.708,Japan,curious,Are these valid tomorrow?
+L042,02:25.750,02:28.500,3498,3564,2.75,USA,dry,They expire in thirty seconds.
+L043,02:30.875,02:33.625,3621,3687,2.75,Japan,shocked,Give me the entire menu!
+L044,02:33.958,02:36.708,3695,3761,2.75,USA,playful,Now we're talking.
+L045,02:37.042,02:39.792,3769,3835,2.75,Japan,dry,You've created a stampede.
+L046,02:40.125,02:42.792,3843,3907,2.667,Germany,curious,How many pizzas can you bake?
+L047,02:43.125,02:45.792,3915,3979,2.667,Italy,dry,Four an hour. On a good day.
+L048,02:46.125,02:48.792,3987,4051,2.667,Germany,playful,What about a second oven?
+L049,02:51.125,02:53.792,4107,4171,2.667,Italy,playful,Eight an hour!
+L050,02:54.125,02:56.792,4179,4243,2.667,Germany,curious,Enough flour?
+L051,02:57.125,02:59.792,4251,4315,2.667,Italy,dry,Four pizzas' worth.
+L052,03:02.125,03:04.792,4371,4435,2.667,Germany,curious,Another cook?
+L053,03:05.125,03:07.792,4443,4507,2.667,Italy,dry,You're looking at both of them.
+L054,03:08.125,03:10.792,4515,4579,2.667,Germany,dry,An oven needs ingredients and labor.
+L055,03:11.125,03:13.792,4587,4651,2.667,Italy,curious,Do you know a flour supplier?
+L056,03:14.125,03:16.792,4659,4723,2.667,Germany,playful,Canada's on line two.
+L057,03:17.125,03:19.792,4731,4795,2.667,Italy,dry,Tell him the slice sold.
+L058,03:20.125,03:22.792,4803,4867,2.667,Canada,playful,Flour? Absolutely. How much?
+L059,03:23.125,03:25.792,4875,4939,2.667,Germany,dry,Double the last order.
+L060,03:26.125,03:28.792,4947,5011,2.667,Canada,curious,Today?
+L061,03:31.125,03:33.792,5067,5131,2.667,Canada,dry,That means an extra delivery.
+L062,03:34.125,03:36.792,5139,5203,2.667,Germany,curious,What if fuel gets more expensive?
+L063,03:37.125,03:39.792,5211,5275,2.667,Canada,dry,Then the trip can cost more.
+L064,03:42.125,03:44.792,5331,5395,2.667,Germany,curious,Even with the printer off?
+L065,03:45.125,03:47.792,5403,5467,2.667,Canada,dry,Fuel doesn't care about your printer.
+L066,03:48.125,03:50.792,5475,5539,2.667,Germany,playful,So prices can rise from costs too.
+L067,03:51.125,03:53.792,5547,5611,2.667,Canada,dry,Or a shortage.
+L068,03:54.125,03:56.792,5619,5683,2.667,Germany,curious,Are we short of anything?
+L069,03:57.125,03:59.792,5691,5755,2.667,Canada,dry,Time.
+L070,04:00.125,04:02.792,5763,5827,2.667,USA,shocked,Cheese prices just exploded!
+L071,04:03.125,04:05.792,5835,5899,2.667,France,curious,What about everything else?
+L072,04:06.125,04:08.792,5907,5971,2.667,USA,curious,There are other things?
+L073,04:09.125,04:11.792,5979,6043,2.667,France,dry,Rent. Transport. Clothes. Bread.
+L074,04:14.125,04:16.792,6099,6163,2.667,France,dry,Inflation is a broader rise in prices.
+L075,04:17.125,04:19.792,6171,6235,2.667,USA,curious,What if bread gets cheaper?
+L076,04:20.125,04:22.792,6243,6307,2.667,France,dry,Then that pulls the average down.
+L077,04:25.125,04:27.792,6363,6427,2.667,USA,playful,I'll buy ten hats instead.
+L078,04:28.125,04:30.792,6435,6499,2.667,France,curious,Do you usually buy ten hats?
+L079,04:31.125,04:33.792,6507,6571,2.667,USA,dry,Depends on who's asking.
+L080,04:34.125,04:36.792,6579,6643,2.667,France,dry,Budgets put different weights on different things.
+L081,04:37.125,04:39.792,6651,6715,2.667,USA,curious,How heavy is a pizza?
+L082,04:40.125,04:42.792,6723,6787,2.667,France,playful,Let's price the same shopping basket.
+L083,04:43.125,04:45.792,6795,6859,2.667,Canada,playful,"Last year, ten dollars."
+L084,04:46.125,04:48.792,6867,6931,2.667,France,playful,"This year, twelve."
+L085,04:51.125,04:53.792,6987,7051,2.667,Canada,curious,Two more on a base of ten?
+L086,04:54.125,04:56.792,7059,7123,2.667,France,playful,Twenty percent. In this example.
+L087,04:57.125,04:59.792,7131,7195,2.667,Canada,curious,What if the price stays at twelve?
+L088,05:02.125,05:04.792,7251,7315,2.667,France,dry,Next year's increase is zero.
+L089,05:05.125,05:07.792,7323,7387,2.667,Canada,shocked,But I'm still paying twelve!
+L090,05:08.125,05:10.792,7395,7459,2.667,France,dry,Exactly.
+L091,05:11.125,05:13.792,7467,7531,2.667,Canada,curious,How do I get back to ten?
+L092,05:14.125,05:16.792,7539,7603,2.667,France,dry,You'd need the price itself to fall.
+L093,05:17.125,05:19.792,7611,7675,2.667,Canada,dry,Can we put that in writing?
+L094,05:20.125,05:22.708,7683,7745,2.583,USA,curious,Who prints actual American bills?
+L095,05:23.042,05:25.625,7753,7815,2.583,Canada,dry,Not you. Thankfully.
+L096,05:25.958,05:28.583,7823,7886,2.625,USA,playful,The Federal Reserve places an order.
+L097,05:28.917,05:32.458,7894,7979,3.542,Canada,playful,Treasury's Bureau of Engraving and Printing makes the notes.
+L098,05:32.792,05:35.417,7987,8050,2.625,USA,curious,What about worn bills?
+L099,05:37.667,05:40.292,8104,8167,2.625,Canada,dry,New notes can replace worn ones.
+L100,05:40.625,05:43.208,8175,8237,2.583,USA,curious,So printing isn't always extra spending?
+L101,05:43.542,05:46.125,8245,8307,2.583,Canada,playful,You got it.
+L102,05:48.417,05:51.000,8362,8424,2.583,USA,dry,My points were easier.
+L103,05:51.333,05:53.958,8432,8495,2.625,Canada,curious,How long did they last?
+L104,05:54.292,05:56.875,8503,8565,2.583,USA,dry,About half a minute.
+L105,05:57.208,05:59.792,8573,8635,2.583,Canada,dry,A proud monetary tradition.
+L106,06:00.125,06:02.875,8643,8709,2.75,Italy,shocked,I have a million expired points.
+L107,06:03.208,06:05.958,8717,8783,2.75,USA,curious,Have you tried refreshing?
+L108,06:08.333,06:11.083,8840,8906,2.75,Italy,dry,The flour supplier wants real money.
+L109,06:11.417,06:14.167,8914,8980,2.75,USA,dry,I may have overlooked that.
+L110,06:14.500,06:17.208,8988,9053,2.708,Italy,playful,What exactly can you guarantee?
+L111,06:19.625,06:22.375,9111,9177,2.75,USA,curious,A reservation for a particular hour?
+L112,06:22.708,06:25.417,9185,9250,2.708,Italy,playful,One ticket for one actual slice.
+L113,06:25.750,06:28.500,9258,9324,2.75,USA,curious,How many tickets?
+L114,06:28.833,06:31.583,9332,9398,2.75,Italy,dry,Count the slices.
+L115,06:33.958,06:36.708,9455,9521,2.75,USA,dry,This is getting suspiciously practical.
+L116,06:37.042,06:39.792,9529,9595,2.75,Italy,playful,Wait until you meet the schedule.
+L117,06:40.125,06:42.667,9603,9664,2.542,India,curious,Did the second oven arrive?
+L118,06:43.000,06:45.500,9672,9732,2.5,Italy,playful,Yep. And more flour.
+L119,06:47.750,06:50.250,9786,9846,2.5,India,curious,Who's the second cook?
+L120,06:52.500,06:55.042,9900,9961,2.542,Italy,dry,America's still learning.
+L121,06:55.375,06:57.875,9969,10029,2.5,India,playful,At least there's more pizza now.
+L122,06:58.208,07:00.750,10037,10098,2.542,Italy,playful,And we can serve more people.
+L123,07:01.083,07:03.583,10106,10166,2.5,India,curious,Are the prices lower?
+L124,07:03.917,07:06.458,10174,10235,2.542,Italy,dry,Depends on costs and orders.
+L125,07:08.708,07:11.208,10289,10349,2.5,India,playful,Can I finally have my slice?
+L126,07:11.542,07:14.083,10357,10418,2.542,Italy,curious,Ticket number?
+L127,07:14.417,07:16.917,10426,10486,2.5,India,dry,One.
+L128,07:17.250,07:19.792,10494,10555,2.542,Italy,playful,About time.
+L129,07:20.125,07:22.667,10563,10624,2.542,USA,playful,Ten customers. Everybody ate.
+L130,07:23.000,07:25.500,10632,10692,2.5,Italy,dry,Eight hours late.
+L131,07:25.833,07:28.375,10700,10761,2.542,USA,playful,I learned something today.
+L132,07:28.708,07:31.208,10769,10829,2.5,Italy,curious,Did you unplug the printer?
+L133,07:33.458,07:36.000,10883,10944,2.542,USA,playful,Better. I gave it a new job.
+L134,07:38.208,07:40.750,10997,11058,2.542,Italy,curious,Receipts?
+L135,07:41.083,07:43.583,11066,11126,2.5,USA,dry,Restaurant reviews.
+L136,07:45.833,07:48.375,11180,11241,2.542,Italy,shocked,A million five-star reviews?
+L137,07:48.708,07:51.208,11249,11309,2.5,USA,playful,Excellent for business.
+L138,07:51.542,07:54.083,11317,11378,2.542,Italy,dry,You have one real review.
+L139,07:54.417,07:56.917,11386,11446,2.5,USA,curious,What does it say?
+L140,07:57.250,07:59.792,11454,11515,2.542,Italy,dry,Great pizza. Too much paper.

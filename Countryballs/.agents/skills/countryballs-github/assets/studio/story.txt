@@ -1,0 +1,181 @@
+# North | One missing chip | UC
+3 U! pair toast Canada. My toaster has a meeting.
+3 C? solo empty With whom?
+3 U- duo calendar Customer support. In six weeks.
+2 .~ item burnt
+3 C? pair cable Did you try unplugging it?
+3 U- duo chip It needs a replacement chip.
+3 C+ pair phone I'll call the store.
+3 U+ solo empty Or we could make one.
+2 .~ item cookie
+3 C- duo cookie Wrong chip.
+3 U? pair empty How hard can it be?
+2 .~ item factory
+3 C- solo empty I was afraid you'd ask.
+3 U+ duo plan We have until breakfast.
+# Beijing | A factory calls another factory | XU
+3 X? pair chip Which part failed?
+3 U- duo burnt The part that knows when to stop.
+3 X? duo plan Do you have a design?
+3 U+ solo empty Better. I have a picture.
+2 .~ item toast
+3 X- pair empty That's a picture of toast.
+3 U+ duo pencil I drew arrows.
+3 X- duo chip A chip needs carefully designed circuits.
+3 X- pair factory It takes specialized factories to make them.
+3 U? solo empty What's the first shopping item?
+2 .~ item wafer
+3 X+ duo wafer A silicon wafer.
+3 U! pair cookie I brought chocolate.
+3 X- solo empty Please stop bringing food.
+# Tokyo | A mirror with a thousand squares | JU
+3 J+ pair wafer Look at this polished disk.
+3 U? duo wafer Where does the chip go?
+3 J- duo diegrid Many copies can fit on one wafer.
+2 .~ item diegrid
+3 U+ pair empty So one giant toaster?
+3 J- solo empty Several normal ones would be fine.
+3 U? duo diegrid Can we just cut these out?
+3 J- pair wafer We haven't built the circuits yet.
+3 U? solo empty How do we draw that small?
+2 .~ item pencil
+3 J! duo pencil Put that down.
+3 J+ pair phone We need a projection expert.
+3 U? solo empty Movie night?
+2 .~ item beam
+# Veldhoven | The world's fussiest projector | HU
+3 H+ pair lens We use light to transfer patterns.
+3 U+ duo phone I have a flashlight.
+3 H- solo empty I was hoping you wouldn't.
+2 .~ item maskplate
+3 H+ duo maskplate A mask carries the pattern.
+3 H- pair lens Special optics shrink and focus it.
+2 .~ item lens
+3 U? duo wafer Straight onto plain silicon?
+3 H- duo wafer There's a light-sensitive coating.
+3 U+ pair diegrid Perfect. One chip, please.
+3 H- solo empty That's one exposure.
+2 .~ item diegrid
+3 H+ duo diegrid We move across the wafer and repeat.
+3 U- pair watch I'm canceling breakfast.
+# Berlin | The skyscraper problem | GU
+3 G? pair layers How tall is your circuit?
+3 U? solo empty Tall?
+3 G+ duo layers Think of a tiny city.
+2 .~ item layers
+3 G- pair routes Streets on different levels.
+3 U+ duo cable Connections between floors.
+3 G+ pair layers Many patterns have to line up.
+3 U? solo empty What if one slides sideways?
+2 .~ item shifted
+3 G- duo error Now your elevator opens into traffic.
+3 U- solo empty That's not ideal.
+3 G- pair plan This is why alignment matters.
+3 U? duo clock How many steps are left?
+3 G- solo empty Have a seat.
+# Veldhoven | A crumb walks into a cleanroom | HU
+3 H! pair cookie Is that a biscuit?
+3 U- solo empty It's emotional support.
+2 .~ item crumb
+3 H! duo crumb And there goes a crumb.
+3 U? pair empty What's one little speck?
+3 H- duo wafer Contamination can ruin a chip.
+3 H- pair factory Cleanrooms carefully control particles in the air.
+2 .~ item gears
+3 U+ duo case I'll put it in my pocket.
+3 H- solo empty You'll leave it outside.
+3 U? duo cookie Just the cookie?
+3 H- pair empty For now.
+2 .~ item crumb
+3 H! solo empty You too.
+# Paris | Fashion week at the factory | FU
+3 F+ pair cleanhood Your outfit is ready.
+3 U? duo cleanhood Do you have it in sunglasses?
+3 F- solo empty It's protective clothing.
+3 F- pair crumb People shed particles too.
+2 .~ item cleanhood
+3 U- duo empty I look like a marshmallow.
+3 F+ pair empty An exceptionally clean marshmallow.
+3 U? duo phone Can I take a selfie?
+3 F- solo empty Where has that phone been?
+2 .~ item cookie
+3 U- duo case In the same pocket.
+3 F- pair empty Back outside.
+3 U! solo empty I'm sensing a pattern.
+2 .~ item maskplate
+# Tokyo | Find the one square | JU
+3 J+ duo diegrid Time for a visual puzzle.
+3 U? pair diegrid Where's the bad square?
+2 .~ item badsquare
+3 U+ duo badsquare Middle row. Right side.
+3 J- solo empty Good. Now imagine thousands of features.
+3 J- duo lens Real inspection requires specialized equipment.
+3 U? pair empty Can everything be perfect?
+3 J- duo wafer Defects can happen.
+2 .~ item badsquare
+3 U! duo chip Do we throw everything away?
+3 J- pair diegrid A defect can affect just part.
+3 U+ solo empty I'll take a working one.
+3 J? duo plan Did we ever get your design?
+3 U- solo empty I was hoping you'd forgotten.
+# Beijing | The drawing on the napkin | XU
+3 X+ pair plan I found your design.
+2 .~ item toast
+3 X- solo empty Still toast.
+3 U? duo chip Can we use a standard part?
+3 X- pair empty What's the model number?
+2 .~ item forms
+3 U- duo forms It's on the underside.
+3 X+ duo phone Check the manufacturer's parts list.
+3 U! pair stock There's a whole shelf of spares!
+3 X- solo empty How far away?
+3 U- duo house Behind the garage.
+2 .~ item misplaced
+3 X? pair shark Which garage?
+3 U- solo empty Fair question.
+# North | Inventory saves breakfast | CU
+3 C? pair crate What's in this box?
+3 U+ duo chip The correct replacement board.
+2 .~ item paid
+3 C- solo empty Wonderful. Get it serviced.
+3 U? pair empty What about our custom chip?
+3 C? duo factory Did you build a factory?
+3 U- solo empty No.
+3 C? duo plan Finish the circuit design?
+3 U- duo toast Technically, I drew breakfast.
+3 C? pair cookie Did you learn anything?
+2 .~ item crumb
+3 U- solo empty Never eat near the Dutch.
+3 C- pair empty Try again.
+3 U+ duo layers Small things take enormous teamwork.
+# Veldhoven | A very unusual invoice | HU
+3 H+ pair forms Here's your visitor report.
+3 U? duo forms Did I pass?
+2 .~ item error
+3 H- solo empty Your cookie is under investigation.
+3 U? pair chip And my chip?
+3 H- duo plan That process has hundreds of steps.
+3 H+ pair lens You just saw a few ideas.
+3 U+ solo empty I appreciate the tour.
+2 .~ item gift
+3 H? duo gift What's this?
+3 U+ pair toast A thank-you gift from my kitchen.
+3 H! solo empty Please say it's sealed.
+2 .~ item crate
+3 U- duo empty Very.
+# North | The world's most complicated breakfast | UC
+3 C? pair clock Did the repair work?
+2 .~ item toast
+3 U+ duo toast Golden. Both sides.
+3 C+ solo empty Finally.
+3 U? pair chip Can I see the new board?
+3 C- duo phone The technician sent a photo.
+2 .~ item chip
+3 U+ pair empty All that engineering for breakfast.
+3 C? duo cookie What are you doing now?
+3 U+ duo plan Designing a simpler toaster.
+2 .~ item pencil
+3 C? pair empty How does it know when to stop?
+3 U- solo empty That's the clever part.
+2 .~ item phone
+3 U+ pair empty I call you.

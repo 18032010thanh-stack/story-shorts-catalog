@@ -1,0 +1,137 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.125,00:02.875,3,69,2.75,USA,shocked,Canada. My toaster has a meeting.
+L002,00:03.208,00:05.958,77,143,2.75,Canada,curious,With whom?
+L003,00:06.292,00:09.042,151,217,2.75,USA,dry,Customer support. In six weeks.
+L004,00:11.417,00:14.167,274,340,2.75,Canada,curious,Did you try unplugging it?
+L005,00:14.500,00:17.208,348,413,2.708,USA,dry,It needs a replacement chip.
+L006,00:17.542,00:20.292,421,487,2.75,Canada,playful,I'll call the store.
+L007,00:20.625,00:23.375,495,561,2.75,USA,playful,Or we could make one.
+L008,00:25.750,00:28.500,618,684,2.75,Canada,dry,Wrong chip.
+L009,00:28.833,00:31.583,692,758,2.75,USA,curious,How hard can it be?
+L010,00:33.958,00:36.708,815,881,2.75,Canada,dry,I was afraid you'd ask.
+L011,00:37.042,00:39.792,889,955,2.75,USA,playful,We have until breakfast.
+L012,00:40.125,00:42.792,963,1027,2.667,China,curious,Which part failed?
+L013,00:43.125,00:45.792,1035,1099,2.667,USA,dry,The part that knows when to stop.
+L014,00:46.125,00:48.792,1107,1171,2.667,China,curious,Do you have a design?
+L015,00:49.125,00:51.792,1179,1243,2.667,USA,playful,Better. I have a picture.
+L016,00:54.125,00:56.792,1299,1363,2.667,China,dry,That's a picture of toast.
+L017,00:57.125,00:59.792,1371,1435,2.667,USA,playful,I drew arrows.
+L018,01:00.125,01:02.792,1443,1507,2.667,China,dry,A chip needs carefully designed circuits.
+L019,01:03.125,01:05.792,1515,1579,2.667,China,dry,It takes specialized factories to make them.
+L020,01:06.125,01:08.792,1587,1651,2.667,USA,curious,What's the first shopping item?
+L021,01:11.125,01:13.792,1707,1771,2.667,China,playful,A silicon wafer.
+L022,01:14.125,01:16.792,1779,1843,2.667,USA,shocked,I brought chocolate.
+L023,01:17.125,01:19.792,1851,1915,2.667,China,dry,Please stop bringing food.
+L024,01:20.125,01:22.875,1923,1989,2.75,Japan,playful,Look at this polished disk.
+L025,01:23.208,01:25.958,1997,2063,2.75,USA,curious,Where does the chip go?
+L026,01:26.292,01:29.042,2071,2137,2.75,Japan,dry,Many copies can fit on one wafer.
+L027,01:31.417,01:34.167,2194,2260,2.75,USA,playful,So one giant toaster?
+L028,01:34.500,01:37.208,2268,2333,2.708,Japan,dry,Several normal ones would be fine.
+L029,01:37.542,01:40.292,2341,2407,2.75,USA,curious,Can we just cut these out?
+L030,01:40.625,01:43.375,2415,2481,2.75,Japan,dry,We haven't built the circuits yet.
+L031,01:43.708,01:46.458,2489,2555,2.75,USA,curious,How do we draw that small?
+L032,01:48.833,01:51.583,2612,2678,2.75,Japan,shocked,Put that down.
+L033,01:51.917,01:54.667,2686,2752,2.75,Japan,playful,We need a projection expert.
+L034,01:55.000,01:57.750,2760,2826,2.75,USA,curious,Movie night?
+L035,02:00.125,02:02.875,2883,2949,2.75,Netherlands,playful,We use light to transfer patterns.
+L036,02:03.208,02:05.958,2957,3023,2.75,USA,playful,I have a flashlight.
+L037,02:06.292,02:09.042,3031,3097,2.75,Netherlands,dry,I was hoping you wouldn't.
+L038,02:11.417,02:14.167,3154,3220,2.75,Netherlands,playful,A mask carries the pattern.
+L039,02:14.500,02:17.208,3228,3293,2.708,Netherlands,dry,Special optics shrink and focus it.
+L040,02:19.625,02:22.375,3351,3417,2.75,USA,curious,Straight onto plain silicon?
+L041,02:22.708,02:25.417,3425,3490,2.708,Netherlands,dry,There's a light-sensitive coating.
+L042,02:25.750,02:28.500,3498,3564,2.75,USA,playful,"Perfect. One chip, please."
+L043,02:28.833,02:31.583,3572,3638,2.75,Netherlands,dry,That's one exposure.
+L044,02:33.958,02:36.708,3695,3761,2.75,Netherlands,playful,We move across the wafer and repeat.
+L045,02:37.042,02:39.792,3769,3835,2.75,USA,dry,I'm canceling breakfast.
+L046,02:40.125,02:42.792,3843,3907,2.667,Germany,curious,How tall is your circuit?
+L047,02:43.125,02:45.792,3915,3979,2.667,USA,curious,Tall?
+L048,02:46.125,02:48.792,3987,4051,2.667,Germany,playful,Think of a tiny city.
+L049,02:51.125,02:53.792,4107,4171,2.667,Germany,dry,Streets on different levels.
+L050,02:54.125,02:56.792,4179,4243,2.667,USA,playful,Connections between floors.
+L051,02:57.125,02:59.792,4251,4315,2.667,Germany,playful,Many patterns have to line up.
+L052,03:00.125,03:02.792,4323,4387,2.667,USA,curious,What if one slides sideways?
+L053,03:05.125,03:07.792,4443,4507,2.667,Germany,dry,Now your elevator opens into traffic.
+L054,03:08.125,03:10.792,4515,4579,2.667,USA,dry,That's not ideal.
+L055,03:11.125,03:13.792,4587,4651,2.667,Germany,dry,This is why alignment matters.
+L056,03:14.125,03:16.792,4659,4723,2.667,USA,curious,How many steps are left?
+L057,03:17.125,03:19.792,4731,4795,2.667,Germany,dry,Have a seat.
+L058,03:20.125,03:22.875,4803,4869,2.75,Netherlands,shocked,Is that a biscuit?
+L059,03:23.208,03:25.958,4877,4943,2.75,USA,dry,It's emotional support.
+L060,03:28.333,03:31.083,5000,5066,2.75,Netherlands,shocked,And there goes a crumb.
+L061,03:31.417,03:34.167,5074,5140,2.75,USA,curious,What's one little speck?
+L062,03:34.500,03:37.208,5148,5213,2.708,Netherlands,dry,Contamination can ruin a chip.
+L063,03:37.542,03:40.292,5221,5287,2.75,Netherlands,dry,Cleanrooms carefully control particles in the air.
+L064,03:42.708,03:45.417,5345,5410,2.708,USA,playful,I'll put it in my pocket.
+L065,03:45.750,03:48.500,5418,5484,2.75,Netherlands,dry,You'll leave it outside.
+L066,03:48.833,03:51.583,5492,5558,2.75,USA,curious,Just the cookie?
+L067,03:51.917,03:54.667,5566,5632,2.75,Netherlands,dry,For now.
+L068,03:57.042,03:59.792,5689,5755,2.75,Netherlands,shocked,You too.
+L069,04:00.125,04:02.875,5763,5829,2.75,France,playful,Your outfit is ready.
+L070,04:03.208,04:05.958,5837,5903,2.75,USA,curious,Do you have it in sunglasses?
+L071,04:06.292,04:09.042,5911,5977,2.75,France,dry,It's protective clothing.
+L072,04:09.375,04:12.083,5985,6050,2.708,France,dry,People shed particles too.
+L073,04:14.500,04:17.208,6108,6173,2.708,USA,dry,I look like a marshmallow.
+L074,04:17.542,04:20.292,6181,6247,2.75,France,playful,An exceptionally clean marshmallow.
+L075,04:20.625,04:23.375,6255,6321,2.75,USA,curious,Can I take a selfie?
+L076,04:23.708,04:26.458,6329,6395,2.75,France,dry,Where has that phone been?
+L077,04:28.833,04:31.583,6452,6518,2.75,USA,dry,In the same pocket.
+L078,04:31.917,04:34.667,6526,6592,2.75,France,dry,Back outside.
+L079,04:35.000,04:37.750,6600,6666,2.75,USA,shocked,I'm sensing a pattern.
+L080,04:40.125,04:42.792,6723,6787,2.667,Japan,playful,Time for a visual puzzle.
+L081,04:43.125,04:45.792,6795,6859,2.667,USA,curious,Where's the bad square?
+L082,04:48.125,04:50.792,6915,6979,2.667,USA,playful,Middle row. Right side.
+L083,04:51.125,04:53.792,6987,7051,2.667,Japan,dry,Good. Now imagine thousands of features.
+L084,04:54.125,04:56.792,7059,7123,2.667,Japan,dry,Real inspection requires specialized equipment.
+L085,04:57.125,04:59.792,7131,7195,2.667,USA,curious,Can everything be perfect?
+L086,05:00.125,05:02.792,7203,7267,2.667,Japan,dry,Defects can happen.
+L087,05:05.125,05:07.792,7323,7387,2.667,USA,shocked,Do we throw everything away?
+L088,05:08.125,05:10.792,7395,7459,2.667,Japan,dry,A defect can affect just part.
+L089,05:11.125,05:13.792,7467,7531,2.667,USA,playful,I'll take a working one.
+L090,05:14.125,05:16.792,7539,7603,2.667,Japan,curious,Did we ever get your design?
+L091,05:17.125,05:19.792,7611,7675,2.667,USA,dry,I was hoping you'd forgotten.
+L092,05:20.125,05:22.875,7683,7749,2.75,China,playful,I found your design.
+L093,05:25.250,05:28.000,7806,7872,2.75,China,dry,Still toast.
+L094,05:28.333,05:31.083,7880,7946,2.75,USA,curious,Can we use a standard part?
+L095,05:31.417,05:34.167,7954,8020,2.75,China,dry,What's the model number?
+L096,05:36.542,05:39.292,8077,8143,2.75,USA,dry,It's on the underside.
+L097,05:39.625,05:42.375,8151,8217,2.75,China,playful,Check the manufacturer's parts list.
+L098,05:42.708,05:45.417,8225,8290,2.708,USA,shocked,There's a whole shelf of spares!
+L099,05:45.750,05:48.500,8298,8364,2.75,China,dry,How far away?
+L100,05:48.833,05:51.583,8372,8438,2.75,USA,dry,Behind the garage.
+L101,05:53.958,05:56.708,8495,8561,2.75,China,curious,Which garage?
+L102,05:57.042,05:59.792,8569,8635,2.75,USA,dry,Fair question.
+L103,06:00.125,06:02.792,8643,8707,2.667,Canada,curious,What's in this box?
+L104,06:03.125,06:05.792,8715,8779,2.667,USA,playful,The correct replacement board.
+L105,06:08.125,06:10.792,8835,8899,2.667,Canada,dry,Wonderful. Get it serviced.
+L106,06:11.125,06:13.792,8907,8971,2.667,USA,curious,What about our custom chip?
+L107,06:14.125,06:16.792,8979,9043,2.667,Canada,curious,Did you build a factory?
+L108,06:17.125,06:19.792,9051,9115,2.667,USA,dry,No.
+L109,06:20.125,06:22.792,9123,9187,2.667,Canada,curious,Finish the circuit design?
+L110,06:23.125,06:25.792,9195,9259,2.667,USA,dry,"Technically, I drew breakfast."
+L111,06:26.125,06:28.792,9267,9331,2.667,Canada,curious,Did you learn anything?
+L112,06:31.125,06:33.792,9387,9451,2.667,USA,dry,Never eat near the Dutch.
+L113,06:34.125,06:36.792,9459,9523,2.667,Canada,dry,Try again.
+L114,06:37.125,06:39.792,9531,9595,2.667,USA,playful,Small things take enormous teamwork.
+L115,06:40.125,06:42.875,9603,9669,2.75,Netherlands,playful,Here's your visitor report.
+L116,06:43.208,06:45.958,9677,9743,2.75,USA,curious,Did I pass?
+L117,06:48.333,06:51.083,9800,9866,2.75,Netherlands,dry,Your cookie is under investigation.
+L118,06:51.417,06:54.167,9874,9940,2.75,USA,curious,And my chip?
+L119,06:54.500,06:57.208,9948,10013,2.708,Netherlands,dry,That process has hundreds of steps.
+L120,06:57.542,07:00.292,10021,10087,2.75,Netherlands,playful,You just saw a few ideas.
+L121,07:00.625,07:03.375,10095,10161,2.75,USA,playful,I appreciate the tour.
+L122,07:05.750,07:08.500,10218,10284,2.75,Netherlands,curious,What's this?
+L123,07:08.833,07:11.583,10292,10358,2.75,USA,playful,A thank-you gift from my kitchen.
+L124,07:11.917,07:14.667,10366,10432,2.75,Netherlands,shocked,Please say it's sealed.
+L125,07:17.042,07:19.792,10489,10555,2.75,USA,dry,Very.
+L126,07:20.125,07:22.708,10563,10625,2.583,Canada,curious,Did the repair work?
+L127,07:25.000,07:27.583,10680,10742,2.583,USA,playful,Golden. Both sides.
+L128,07:27.917,07:30.542,10750,10813,2.625,Canada,playful,Finally.
+L129,07:30.875,07:33.458,10821,10883,2.583,USA,curious,Can I see the new board?
+L130,07:33.792,07:36.375,10891,10953,2.583,Canada,dry,The technician sent a photo.
+L131,07:38.667,07:41.250,11008,11070,2.583,USA,playful,All that engineering for breakfast.
+L132,07:41.583,07:44.167,11078,11140,2.583,Canada,curious,What are you doing now?
+L133,07:44.500,07:47.125,11148,11211,2.625,USA,playful,Designing a simpler toaster.
+L134,07:49.375,07:52.000,11265,11328,2.625,Canada,curious,How does it know when to stop?
+L135,07:52.333,07:54.917,11336,11398,2.583,USA,dry,That's the clever part.
+L136,07:57.208,07:59.792,11453,11515,2.583,USA,playful,I call you.

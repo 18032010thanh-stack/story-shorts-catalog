@@ -1,0 +1,182 @@
+# Rome | Everybody gets a million | TU
+3 T! pair million You paid a million for one slice?
+3 U+ duo million Keep the change.
+2 .~ item slice
+3 T- duo coupon These are pizza points.
+3 U+ pair print I just invented them.
+3 T? solo empty Why does everyone have a million?
+2 .~ item print
+3 U+ duo stock Poverty solved. Next question.
+3 T? duo pizza How many pizzas did you make?
+3 U- solo empty I was doing the money.
+2 .~ item pizza
+3 T- pair clock One oven. Ten hungry customers.
+3 U+ duo million Good thing they're all rich.
+3 T- solo empty Watch what happens at lunch.
+# Rome | An auction breaks out | TI
+3 I+ pair coupon I'll take the last slice.
+3 T? duo coupon One point. Anybody else?
+2 .~ item bid
+3 I! duo bid Who offered five?
+3 T- solo phone Canada, on the phone.
+3 I+ pair bid Fine. I offer ten.
+2 .~ item bid
+3 T! duo million America just offered a million.
+3 I- solo empty He owns the printer!
+3 T- pair slice He also owns lunch.
+3 I? duo pizza Did the pizza get bigger?
+2 .~ item slice
+3 T- solo empty Same slice.
+3 I- pair empty Then we're going to need a referee.
+# Britain | The referee eats the evidence | BU
+3 B? pair coupon Let's count what actually changed.
+3 U+ duo print More points. Way more.
+3 B? duo pizza More pizza?
+3 U- solo empty Technically less. I had lunch.
+2 .~ item slice
+3 B- pair stock You increased what people could spend.
+3 B- duo clock Your kitchen couldn't keep up.
+3 U? solo empty So prices always jump?
+3 B- pair empty Depends what people do next.
+3 U? duo coins What if they save the points?
+2 .~ item bank
+3 B+ duo bank Then today's counter sees less demand.
+3 U+ pair empty Let's try that.
+3 B- duo tea After tea.
+# Tokyo | The sleeping millions | JU
+3 J+ pair bank I saved all my points.
+3 U? duo pizza You don't want lunch?
+3 J- solo empty I brought noodles.
+2 .~ item noodles
+3 U+ duo print Here's another million.
+3 J- pair bank Into the jar.
+2 .~ item bank
+3 U! solo empty Why aren't you buying anything?
+3 J? duo calendar Are these valid tomorrow?
+3 U- duo clock They expire in thirty seconds.
+2 .~ item timer
+3 J! pair coupon Give me the entire menu!
+3 U+ solo empty Now we're talking.
+3 J- duo empty You've created a stampede.
+# Berlin | One oven has an idea | GT
+3 G? pair oven How many pizzas can you bake?
+3 T- duo oven Four an hour. On a good day.
+3 G+ duo oven2 What about a second oven?
+2 .~ item oven2
+3 T+ pair pizza Eight an hour!
+3 G? duo crate Enough flour?
+3 T- solo empty Four pizzas' worth.
+2 .~ item flour
+3 G? duo clock Another cook?
+3 T- solo empty You're looking at both of them.
+3 G- pair empty An oven needs ingredients and labor.
+3 T? duo phone Do you know a flour supplier?
+3 G+ pair phone Canada's on line two.
+3 T- solo empty Tell him the slice sold.
+# North | A very expensive delivery | CG
+3 C+ pair flour Flour? Absolutely. How much?
+3 G- duo crate Double the last order.
+3 C? solo empty Today?
+2 .~ item tanker
+3 C- duo fuel That means an extra delivery.
+3 G? pair fee What if fuel gets more expensive?
+3 C- duo cost Then the trip can cost more.
+2 .~ item coins
+3 G? duo print Even with the printer off?
+3 C- pair empty Fuel doesn't care about your printer.
+3 G+ duo plan So prices can rise from costs too.
+3 C- solo empty Or a shortage.
+3 G? pair crate Are we short of anything?
+3 C- duo clock Time.
+# Paris | One cheese emergency | FU
+3 U! pair pizza Cheese prices just exploded!
+3 F? duo basket What about everything else?
+3 U? solo empty There are other things?
+3 F- duo basket Rent. Transport. Clothes. Bread.
+2 .~ item basket
+3 F- pair empty Inflation is a broader rise in prices.
+3 U? duo loaf What if bread gets cheaper?
+3 F- pair basket Then that pulls the average down.
+2 .~ item scales
+3 U+ solo empty I'll buy ten hats instead.
+3 F? duo hat Do you usually buy ten hats?
+3 U- solo empty Depends on who's asking.
+3 F- pair basket Budgets put different weights on different things.
+3 U? duo pizza How heavy is a pizza?
+# Paris | The basket test | FC
+3 F+ pair basket Let's price the same shopping basket.
+3 C+ duo save Last year, ten dollars.
+3 F+ duo cost This year, twelve.
+2 .~ item fee
+3 C? pair empty Two more on a base of ten?
+3 F+ duo twenty Twenty percent. In this example.
+3 C? solo empty What if the price stays at twelve?
+2 .~ item flat
+3 F- pair flat Next year's increase is zero.
+3 C! duo cost But I'm still paying twelve!
+3 F- solo empty Exactly.
+3 C? pair save How do I get back to ten?
+3 F- duo basket You'd need the price itself to fall.
+3 C- solo empty Can we put that in writing?
+# North | The printer is real | UC
+3 U? pair print Who prints actual American bills?
+3 C- solo empty Not you. Thankfully.
+3 U+ duo forms The Federal Reserve places an order.
+4 C+ duo print Treasury's Bureau of Engraving and Printing makes the notes.
+3 U? pair coupon What about worn bills?
+2 .~ item oldbill
+3 C- duo oldbill New notes can replace worn ones.
+3 U? duo coins So printing isn't always extra spending?
+3 C+ pair empty You got it.
+2 .~ item bank
+3 U- solo empty My points were easier.
+3 C? pair clock How long did they last?
+3 U- duo timer About half a minute.
+3 C- solo empty A proud monetary tradition.
+# Rome | The point of a promise | TU
+3 T! pair coupon I have a million expired points.
+3 U? solo empty Have you tried refreshing?
+2 .~ item error
+3 T- duo flour The flour supplier wants real money.
+3 U- pair empty I may have overlooked that.
+3 T+ duo plan What exactly can you guarantee?
+2 .~ item oven
+3 U? duo clock A reservation for a particular hour?
+3 T+ pair coupon One ticket for one actual slice.
+3 U? duo pizza How many tickets?
+3 T- solo empty Count the slices.
+2 .~ item pizza
+3 U- pair empty This is getting suspiciously practical.
+3 T+ duo clock Wait until you meet the schedule.
+# Rome | An investment in dough | IT
+3 I? pair oven2 Did the second oven arrive?
+3 T+ duo oven2 Yep. And more flour.
+2 .~ item flour
+3 I? solo empty Who's the second cook?
+2 .~ item toast
+3 T- pair toast America's still learning.
+3 I+ duo pizza At least there's more pizza now.
+3 T+ pair clock And we can serve more people.
+3 I? duo coupon Are the prices lower?
+3 T- solo empty Depends on costs and orders.
+2 .~ item coins
+3 I+ pair slice Can I finally have my slice?
+3 T? duo coupon Ticket number?
+3 I- solo empty One.
+3 T+ pair slice About time.
+# Rome | America's second invention | UT
+3 U+ pair pizza Ten customers. Everybody ate.
+3 T- duo clock Eight hours late.
+3 U+ solo empty I learned something today.
+3 T? duo print Did you unplug the printer?
+2 .~ item cable
+3 U+ pair empty Better. I gave it a new job.
+2 .~ item printer
+3 T? duo bill Receipts?
+3 U- solo empty Restaurant reviews.
+2 .~ item print
+3 T! pair million A million five-star reviews?
+3 U+ duo starblue Excellent for business.
+3 T- pair phone You have one real review.
+3 U? solo empty What does it say?
+3 T- duo slice Great pizza. Too much paper.

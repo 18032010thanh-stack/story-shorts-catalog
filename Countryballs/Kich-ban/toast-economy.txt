@@ -1,0 +1,190 @@
+# Miami | The toaster that prints money | UX
+3 U! pair bill My toaster just printed a bill.
+3 X? duo bill Did you put money in it?
+2 U- solo loaf I put bread in.
+2 .~ item bill
+3 X+ pair save Ten dollars. That's the old price.
+3 U? duo loaf What happens with two slices?
+2 .~ item printer
+3 U! duo cost Twelve bucks? Where's my toast?
+3 X- pair forms Check the terms and conditions.
+2 .~ item forms
+3 U- solo empty I'm opening a diner tomorrow.
+3 U! pair stock I ordered a hundred of these!
+3 X? duo crate Did you keep the box?
+2 .~ item stock
+4 U- pair bill I'm serving the boxes at this rate.
+# North | A warehouse counts as growth | UX
+3 U+ pair usgdp Good news. My economy picked up.
+4 U+ duo usgdp Third quarter, up one point one percent.
+3 X? solo empty Compared with a year ago?
+3 U- duo usgdp No, with the previous quarter.
+3 U+ pair coins People spent more. Businesses invested.
+3 X? duo stock What about unsold goods?
+3 U- pair crate Changes in inventories count too.
+2 .~ item stock
+4 X- solo empty Imports get subtracted too, remember?
+3 U? duo bill How's my bank account doing?
+2 .~ item error
+3 X- pair empty It asked for a second opinion.
+3 U! solo phone Get me the factory.
+2 .~ item factory
+# Beijing | The robot's biggest customer | XU
+3 X+ duo cngdp China's growth picked up too.
+4 X+ pair cngdp One point two percent, quarter over quarter.
+3 U? solo empty Can I borrow your factory?
+3 X+ duo factory Meet the employee of the month.
+2 .~ item factory
+4 X+ duo bots November industrial robot output rose seventeen point two percent.
+3 X- solo empty That's versus last November.
+3 U? pair crate Can your robot fix my toaster?
+2 .~ item factory
+3 X+ duo double It made you another toaster.
+3 U! pair stock I have enough toasters!
+3 X- solo empty Then why order a hundred?
+3 U- pair fee Free shipping over ninety-nine.
+2 .~ item bill
+# Moscow | Bread has its own problems | RU
+3 R? pair loaf Have you priced the bread?
+3 U- solo empty I was saving that for dessert.
+4 R- duo rub Russia's November inflation was about seven point three percent.
+4 R- duo rub That's compared with a year earlier.
+3 U? pair loaf So bread went up that much?
+3 R- solo empty That's a whole basket of prices.
+2 .~ item loaf
+3 R- pair empty Your bread can behave differently.
+3 U+ duo coins I'll borrow money for breakfast.
+3 R? duo rate At what interest rate?
+4 R- duo rate Our November key rate was fourteen percent.
+3 U? pair coins Is that my loan offer?
+3 R- solo empty No. Ask a bank.
+2 .~ item error
+3 U- pair loaf The bank wants collateral.
+# Moscow | The price of getting there | RX
+3 R? pair tanker Who ships a toaster for free?
+3 X- solo empty Someone who included shipping in the price.
+2 .~ item tanker
+3 R- duo fuel A ship still needs fuel.
+3 X? pair crate What if the voyage takes longer?
+3 R- duo tanker More ship time. Possibly more fuel.
+3 X- pair clock And a warehouse waiting for parts.
+2 .~ item stock
+3 R+ solo empty Try a little experiment.
+3 R+ duo save Ten dollars for one breakfast.
+3 X? duo fee Suppose delivery adds two.
+3 R- pair cost Somebody has to cover twelve.
+2 .~ item coins
+3 X! pair forms Wait. Why is our shipment stuck?
+3 R- duo forms It needs a signature.
+# Shenzhen | APEC meets the paper mountain | XU
+3 X+ pair apec Welcome to Shenzhen. Remember November?
+3 U- duo forms My wrist certainly does.
+4 X+ duo apec APEC leaders met here November eighteenth and nineteenth.
+2 .~ item shenzhen
+4 X+ pair shenzhen The Shenzhen Outlook backs more paperless trade.
+3 U+ duo scan Excellent. I scanned the form.
+2 .~ item scan
+3 X? solo empty Where did you send it?
+3 U+ pair printer Straight to the printer.
+2 .~ item forms
+3 X- duo forms You printed an electronic document?
+3 U- solo empty The printer wanted a copy.
+3 X? pair bill Which printer did you use?
+2 .~ item printer
+3 U- duo empty I think we found the problem.
+# Shenzhen | The wrong device | XU
+3 X? duo cable Show me where this cable goes.
+2 .~ item plug
+3 U+ pair bill The kitchen. That's my fastest printer.
+3 X- solo empty It's supposed to be your toaster.
+3 U! duo cable So I just unplug it?
+2 .~ item scan
+3 X- pair error First fix the shipping form.
+3 X? duo forms What's inside the crates?
+3 U+ pair loaf Bread machines.
+3 X- duo crate The invoice says office equipment.
+2 .~ item error
+3 U- solo empty That was a reasonable guess.
+3 X+ duo scan Let's make both records match.
+2 .~ item paid
+4 U! pair tanker The ship moved! Did the bill shrink?
+# Miami | The G20 gets the check | UX
+3 U+ pair g20 Miami. December fourteenth and fifteenth.
+3 X? duo bill Did you bring the check?
+3 U- solo empty I brought a hundred copies.
+2 .~ item forms
+3 U+ duo g20 Three big G20 discussions.
+3 X+ duo factory Growth. Innovation.
+2 U- duo fuel And energy.
+2 .~ item g20
+4 X- pair g20gdp The OECD put G20 growth at one percent.
+3 X- duo g20gdp Third quarter versus second. Provisional estimate.
+3 U? pair cost Then why is breakfast still twelve?
+3 X- solo empty Growth measures output.
+3 X- duo cost It doesn't promise lower prices.
+2 .~ item doral
+3 U+ pair forms Someone brought scissors.
+# Miami | A declaration and a detour | UR
+3 U+ duo doral The Doral Declaration takes on red tape.
+3 R? pair forms Can we lose that duplicate form?
+2 .~ item scan
+3 U+ pair paid In my diner? Absolutely.
+3 R- duo tanker Now look at the ship.
+3 U? solo empty Why is it taking the long way?
+4 R- duo doral The declaration also stresses safe, predictable navigation.
+3 R- pair tanker Think about the Strait of Hormuz.
+2 .~ item fuel
+3 U? duo empty Does our shipment even go there?
+3 R- pair empty No. This is a different route.
+4 R- duo fuel But energy prices can travel without your ship.
+3 U- duo cost So the check stays here.
+2 .~ item bill
+# Miami | The twelve dollar argument | UX
+3 U+ pair save I'll keep the menu at ten.
+3 X? duo fee Who pays the extra two?
+3 U- pair empty You do. Congratulations.
+2 .~ item error
+3 X- duo coins Then I earn two dollars less.
+3 U? solo empty Could the diner absorb it?
+3 X- pair cost Sure. There goes your margin.
+2 .~ item coins
+3 U+ duo cost Put twelve on the menu.
+3 X? pair empty What if the customer walks?
+2 .~ item stock
+3 U- duo stock Another warehouse full of imports?
+3 X- solo empty Don't start.
+3 U? pair split What if we split it?
+3 X+ duo split A dollar each? Let's try.
+# Miami | One more seat at the table | RU
+3 R? pair bill Did either of you ask the customer?
+3 U? solo empty We have a customer?
+3 R- duo clock I've been here since November.
+2 .~ item burnt
+3 U! pair burnt That one's on the house.
+3 R- duo loaf Here's what I'd actually buy.
+3 R+ pair toast One slice, hot, every morning.
+3 U? duo stock What about my other ninety-nine machines?
+3 R- solo empty Return them.
+2 .~ item crate
+3 U? pair fee Isn't return shipping expensive?
+3 R+ duo tanker Next truck going back empty?
+3 U+ solo phone There's one leaving right now.
+2 .~ item paid
+3 R- pair clock Great. About that toast.
+# Miami | A very small economic miracle | UX
+3 X+ pair plug I disconnected the printer.
+3 U? duo loaf Ready for the first real test?
+2 .~ item toast
+3 U! pair toast It's beautiful.
+3 X? duo coins Did you pay the delivery bill?
+3 U+ pair split A dollar each. As agreed.
+2 .~ item paid
+3 X- solo empty And the breakfast customer?
+3 U+ duo toast Finally got his toast.
+3 X? pair empty What happened to the printer?
+3 U- solo empty I sent it to the bank.
+2 .~ item bill
+3 X! duo double Why are there two more bills?
+3 U- pair bill The bank approved my loan.
+2 .~ item printer
+3 U- solo empty They want their dough back.

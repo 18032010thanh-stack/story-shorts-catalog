@@ -1,0 +1,12 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L040,00:00.125,00:02.708,3,65,2.583,Britain,dry,"Passport, please. Purpose of visit?"
+L041,00:05.000,00:07.583,120,182,2.583,France,curious,"Britain, what are you doing?"
+L042,00:07.917,00:10.542,190,253,2.625,Britain,playful,I've started a queue.
+L043,00:10.875,00:13.458,261,323,2.583,France,dry,For what?
+L044,00:13.792,00:16.375,331,393,2.583,Britain,dry,We find out when we get there.
+L045,00:19.625,00:22.250,471,534,2.625,USA,shocked,That queue is our missing border!
+L046,00:22.583,00:25.167,542,604,2.583,Britain,curious,"Well, who's at the front?"
+L047,00:27.458,00:30.042,659,721,2.583,France,playful,You are.
+L048,00:30.375,00:32.000,729,768,1.625,Britain,curious,And at the back?
+L049,00:32.333,00:33.958,776,815,1.625,France,playful,Also you.
+L050,00:37.208,00:39.792,893,955,2.583,Britain,dry,I should've brought two teas.

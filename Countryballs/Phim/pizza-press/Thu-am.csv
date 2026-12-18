@@ -1,0 +1,141 @@
+﻿filename,speaker,delivery,text,max_seconds,clip_id
+L023.wav,Britain,curious,Let's count what actually changed.,2.667,L023
+L025.wav,Britain,curious,More pizza?,2.667,L025
+L027.wav,Britain,dry,You increased what people could spend.,2.667,L027
+L028.wav,Britain,dry,Your kitchen couldn't keep up.,2.667,L028
+L030.wav,Britain,dry,Depends what people do next.,2.667,L030
+L032.wav,Britain,playful,Then today's counter sees less demand.,2.667,L032
+L034.wav,Britain,dry,After tea.,2.667,L034
+L058.wav,Canada,playful,Flour? Absolutely. How much?,2.667,L058
+L060.wav,Canada,curious,Today?,2.667,L060
+L061.wav,Canada,dry,That means an extra delivery.,2.667,L061
+L063.wav,Canada,dry,Then the trip can cost more.,2.667,L063
+L065.wav,Canada,dry,Fuel doesn't care about your printer.,2.667,L065
+L067.wav,Canada,dry,Or a shortage.,2.667,L067
+L069.wav,Canada,dry,Time.,2.667,L069
+L083.wav,Canada,playful,"Last year, ten dollars.",2.667,L083
+L085.wav,Canada,curious,Two more on a base of ten?,2.667,L085
+L087.wav,Canada,curious,What if the price stays at twelve?,2.667,L087
+L089.wav,Canada,shocked,But I'm still paying twelve!,2.667,L089
+L091.wav,Canada,curious,How do I get back to ten?,2.667,L091
+L093.wav,Canada,dry,Can we put that in writing?,2.667,L093
+L095.wav,Canada,dry,Not you. Thankfully.,2.583,L095
+L097.wav,Canada,playful,Treasury's Bureau of Engraving and Printing makes the notes.,3.542,L097
+L099.wav,Canada,dry,New notes can replace worn ones.,2.625,L099
+L101.wav,Canada,playful,You got it.,2.583,L101
+L103.wav,Canada,curious,How long did they last?,2.625,L103
+L105.wav,Canada,dry,A proud monetary tradition.,2.583,L105
+L071.wav,France,curious,What about everything else?,2.667,L071
+L073.wav,France,dry,Rent. Transport. Clothes. Bread.,2.667,L073
+L074.wav,France,dry,Inflation is a broader rise in prices.,2.667,L074
+L076.wav,France,dry,Then that pulls the average down.,2.667,L076
+L078.wav,France,curious,Do you usually buy ten hats?,2.667,L078
+L080.wav,France,dry,Budgets put different weights on different things.,2.667,L080
+L082.wav,France,playful,Let's price the same shopping basket.,2.667,L082
+L084.wav,France,playful,"This year, twelve.",2.667,L084
+L086.wav,France,playful,Twenty percent. In this example.,2.667,L086
+L088.wav,France,dry,Next year's increase is zero.,2.667,L088
+L090.wav,France,dry,Exactly.,2.667,L090
+L092.wav,France,dry,You'd need the price itself to fall.,2.667,L092
+L046.wav,Germany,curious,How many pizzas can you bake?,2.667,L046
+L048.wav,Germany,playful,What about a second oven?,2.667,L048
+L050.wav,Germany,curious,Enough flour?,2.667,L050
+L052.wav,Germany,curious,Another cook?,2.667,L052
+L054.wav,Germany,dry,An oven needs ingredients and labor.,2.667,L054
+L056.wav,Germany,playful,Canada's on line two.,2.667,L056
+L059.wav,Germany,dry,Double the last order.,2.667,L059
+L062.wav,Germany,curious,What if fuel gets more expensive?,2.667,L062
+L064.wav,Germany,curious,Even with the printer off?,2.667,L064
+L066.wav,Germany,playful,So prices can rise from costs too.,2.667,L066
+L068.wav,Germany,curious,Are we short of anything?,2.667,L068
+L012.wav,India,playful,I'll take the last slice.,2.75,L012
+L014.wav,India,shocked,Who offered five?,2.75,L014
+L016.wav,India,playful,Fine. I offer ten.,2.708,L016
+L018.wav,India,dry,He owns the printer!,2.708,L018
+L020.wav,India,curious,Did the pizza get bigger?,2.75,L020
+L022.wav,India,dry,Then we're going to need a referee.,2.75,L022
+L117.wav,India,curious,Did the second oven arrive?,2.542,L117
+L119.wav,India,curious,Who's the second cook?,2.5,L119
+L121.wav,India,playful,At least there's more pizza now.,2.5,L121
+L123.wav,India,curious,Are the prices lower?,2.5,L123
+L125.wav,India,playful,Can I finally have my slice?,2.5,L125
+L127.wav,India,dry,One.,2.5,L127
+L001.wav,Italy,shocked,You paid a million for one slice?,2.75,L001
+L003.wav,Italy,dry,These are pizza points.,2.75,L003
+L005.wav,Italy,curious,Why does everyone have a million?,2.708,L005
+L007.wav,Italy,curious,How many pizzas did you make?,2.708,L007
+L009.wav,Italy,dry,One oven. Ten hungry customers.,2.75,L009
+L011.wav,Italy,dry,Watch what happens at lunch.,2.75,L011
+L013.wav,Italy,curious,One point. Anybody else?,2.75,L013
+L015.wav,Italy,dry,"Canada, on the phone.",2.75,L015
+L017.wav,Italy,shocked,America just offered a million.,2.75,L017
+L019.wav,Italy,dry,He also owns lunch.,2.75,L019
+L021.wav,Italy,dry,Same slice.,2.75,L021
+L047.wav,Italy,dry,Four an hour. On a good day.,2.667,L047
+L049.wav,Italy,playful,Eight an hour!,2.667,L049
+L051.wav,Italy,dry,Four pizzas' worth.,2.667,L051
+L053.wav,Italy,dry,You're looking at both of them.,2.667,L053
+L055.wav,Italy,curious,Do you know a flour supplier?,2.667,L055
+L057.wav,Italy,dry,Tell him the slice sold.,2.667,L057
+L106.wav,Italy,shocked,I have a million expired points.,2.75,L106
+L108.wav,Italy,dry,The flour supplier wants real money.,2.75,L108
+L110.wav,Italy,playful,What exactly can you guarantee?,2.708,L110
+L112.wav,Italy,playful,One ticket for one actual slice.,2.708,L112
+L114.wav,Italy,dry,Count the slices.,2.75,L114
+L116.wav,Italy,playful,Wait until you meet the schedule.,2.75,L116
+L118.wav,Italy,playful,Yep. And more flour.,2.5,L118
+L120.wav,Italy,dry,America's still learning.,2.542,L120
+L122.wav,Italy,playful,And we can serve more people.,2.542,L122
+L124.wav,Italy,dry,Depends on costs and orders.,2.542,L124
+L126.wav,Italy,curious,Ticket number?,2.542,L126
+L128.wav,Italy,playful,About time.,2.542,L128
+L130.wav,Italy,dry,Eight hours late.,2.5,L130
+L132.wav,Italy,curious,Did you unplug the printer?,2.5,L132
+L134.wav,Italy,curious,Receipts?,2.542,L134
+L136.wav,Italy,shocked,A million five-star reviews?,2.542,L136
+L138.wav,Italy,dry,You have one real review.,2.542,L138
+L140.wav,Italy,dry,Great pizza. Too much paper.,2.542,L140
+L035.wav,Japan,playful,I saved all my points.,2.75,L035
+L037.wav,Japan,dry,I brought noodles.,2.75,L037
+L039.wav,Japan,dry,Into the jar.,2.708,L039
+L041.wav,Japan,curious,Are these valid tomorrow?,2.708,L041
+L043.wav,Japan,shocked,Give me the entire menu!,2.75,L043
+L045.wav,Japan,dry,You've created a stampede.,2.75,L045
+L002.wav,USA,playful,Keep the change.,2.75,L002
+L004.wav,USA,playful,I just invented them.,2.75,L004
+L006.wav,USA,playful,Poverty solved. Next question.,2.75,L006
+L008.wav,USA,dry,I was doing the money.,2.75,L008
+L010.wav,USA,playful,Good thing they're all rich.,2.75,L010
+L024.wav,USA,playful,More points. Way more.,2.667,L024
+L026.wav,USA,dry,Technically less. I had lunch.,2.667,L026
+L029.wav,USA,curious,So prices always jump?,2.667,L029
+L031.wav,USA,curious,What if they save the points?,2.667,L031
+L033.wav,USA,playful,Let's try that.,2.667,L033
+L036.wav,USA,curious,You don't want lunch?,2.75,L036
+L038.wav,USA,playful,Here's another million.,2.75,L038
+L040.wav,USA,shocked,Why aren't you buying anything?,2.75,L040
+L042.wav,USA,dry,They expire in thirty seconds.,2.75,L042
+L044.wav,USA,playful,Now we're talking.,2.75,L044
+L070.wav,USA,shocked,Cheese prices just exploded!,2.667,L070
+L072.wav,USA,curious,There are other things?,2.667,L072
+L075.wav,USA,curious,What if bread gets cheaper?,2.667,L075
+L077.wav,USA,playful,I'll buy ten hats instead.,2.667,L077
+L079.wav,USA,dry,Depends on who's asking.,2.667,L079
+L081.wav,USA,curious,How heavy is a pizza?,2.667,L081
+L094.wav,USA,curious,Who prints actual American bills?,2.583,L094
+L096.wav,USA,playful,The Federal Reserve places an order.,2.625,L096
+L098.wav,USA,curious,What about worn bills?,2.625,L098
+L100.wav,USA,curious,So printing isn't always extra spending?,2.583,L100
+L102.wav,USA,dry,My points were easier.,2.583,L102
+L104.wav,USA,dry,About half a minute.,2.583,L104
+L107.wav,USA,curious,Have you tried refreshing?,2.75,L107
+L109.wav,USA,dry,I may have overlooked that.,2.75,L109
+L111.wav,USA,curious,A reservation for a particular hour?,2.75,L111
+L113.wav,USA,curious,How many tickets?,2.75,L113
+L115.wav,USA,dry,This is getting suspiciously practical.,2.75,L115
+L129.wav,USA,playful,Ten customers. Everybody ate.,2.542,L129
+L131.wav,USA,playful,I learned something today.,2.542,L131
+L133.wav,USA,playful,Better. I gave it a new job.,2.542,L133
+L135.wav,USA,dry,Restaurant reviews.,2.5,L135
+L137.wav,USA,playful,Excellent for business.,2.5,L137
+L139.wav,USA,curious,What does it say?,2.5,L139

@@ -1,0 +1,136 @@
+﻿filename,speaker,delivery,text,max_seconds,clip_id
+L057.wav,Australia,playful,You wanted sky?,2.75,L057
+L059.wav,Australia,curious,Does the position move outside?,2.75,L059
+L061.wav,Australia,curious,Where is the garage icon?,2.708,L061
+L063.wav,Australia,curious,And where are you?,2.708,L063
+L065.wav,Australia,dry,That's two different markers.,2.75,L065
+L067.wav,Australia,playful,Tell the shark I said hi.,2.75,L067
+L023.wav,Britain,playful,Imagine a signal leaves at noon.,2.75,L023
+L025.wav,Britain,dry,It travels at the speed of light.,2.75,L025
+L026.wav,Britain,playful,The travel time tells us about distance.,2.75,L026
+L028.wav,Britain,dry,It gives you a distance estimate.,2.75,L028
+L030.wav,Britain,dry,I'm ten miles from you.,2.75,L030
+L032.wav,Britain,playful,Exactly.,2.75,L032
+L002.wav,Canada,curious,Are you standing in it?,2.75,L002
+L004.wav,Canada,dry,Is your car wet?,2.75,L004
+L006.wav,Canada,curious,Which part of the map moved?,2.75,L006
+L008.wav,Canada,playful,Your actual garage seems fine.,2.75,L008
+L010.wav,Canada,dry,Still in my garage.,2.75,L010
+L013.wav,Canada,dry,They're broadcasting signals.,2.75,L013
+L015.wav,Canada,playful,Your GPS receiver listens to them.,2.75,L015
+L016.wav,Canada,dry,It's not a two-way call.,2.708,L016
+L018.wav,Canada,playful,Your receiver does the calculating.,2.708,L018
+L020.wav,Canada,playful,It starts with time.,2.75,L020
+L022.wav,Canada,dry,Less than this conversation.,2.75,L022
+L102.wav,Canada,playful,I found the change history.,2.667,L102
+L104.wav,Canada,dry,Last Tuesday.,2.667,L104
+L106.wav,Canada,curious,Recognize that signature?,2.667,L106
+L108.wav,Canada,playful,You saved a pin during a call.,2.667,L108
+L110.wav,Canada,dry,Somebody wanted a pizza delivered.,2.667,L110
+L112.wav,Canada,dry,You named it garage.,2.667,L112
+L115.wav,Canada,dry,Stand beside the actual garage.,2.833,L115
+L117.wav,Canada,curious,What did you save it as?,2.833,L117
+L119.wav,Canada,dry,Let's test it.,2.833,L119
+L121.wav,Canada,dry,We walked six feet.,2.833,L121
+L123.wav,Canada,curious,Who's calling now?,2.833,L123
+L068.wav,France,playful,I'm drawing a map of your street.,2.75,L068
+L070.wav,France,playful,Right here.,2.75,L070
+L071.wav,France,dry,Now I draw it over there.,2.75,L071
+L073.wav,France,dry,Did the building move?,2.75,L073
+L075.wav,France,playful,Location and map data are different.,2.75,L075
+L077.wav,France,playful,Even when the map is wrong.,2.75,L077
+L034.wav,Germany,playful,Let's bring in more satellites.,2.667,L034
+L036.wav,Germany,dry,Keep going.,2.667,L036
+L037.wav,Germany,playful,Four or more for a typical fix.,2.667,L037
+L039.wav,Germany,dry,Your phone's clock isn't perfectly synchronized.,2.667,L039
+L040.wav,Germany,playful,We solve for the time difference too.,2.667,L040
+L042.wav,Germany,dry,It is a computer.,2.667,L042
+L044.wav,Germany,curious,Did you save the parking location?,2.667,L044
+L079.wav,India,curious,Have you downloaded a local map?,2.75,L079
+L081.wav,India,playful,Let's disconnect mobile data.,2.75,L081
+L083.wav,India,curious,Can you still see the saved streets?,2.708,L083
+L085.wav,India,dry,GPS signals still reach the receiver.,2.75,L085
+L086.wav,India,dry,Live traffic may need a connection.,2.75,L086
+L088.wav,India,dry,You saved the same wrong map.,2.75,L088
+L124.wav,Italy,shocked,You changed my delivery address.,2.542,L124
+L126.wav,Italy,dry,You texted it to me.,2.542,L126
+L128.wav,Italy,curious,Who gets the anchovy special?,2.542,L128
+L130.wav,Italy,dry,I just got back.,2.542,L130
+L132.wav,Italy,playful,For a delivery fee.,2.542,L132
+L134.wav,Italy,dry,A million. In real money.,2.5,L134
+L046.wav,Japan,curious,Can you see much sky?,2.75,L046
+L048.wav,Japan,dry,Those can block signals.,2.75,L048
+L049.wav,Japan,playful,Signals can also bounce off buildings.,2.75,L049
+L051.wav,Japan,playful,The reflected path is longer.,2.75,L051
+L053.wav,Japan,playful,That's called multipath.,2.75,L053
+L055.wav,Japan,dry,Find a clear patch of sky.,2.75,L055
+L090.wav,Russia,curious,Did you file that map correction?,2.542,L090
+L092.wav,Russia,dry,Precise timing does more than navigation.,2.542,L092
+L094.wav,Russia,playful,Communications networks use timing.,2.542,L094
+L095.wav,Russia,dry,Power grids use it too.,2.5,L095
+L097.wav,Russia,dry,That's a calendar problem.,2.5,L097
+L099.wav,Russia,curious,Where are you meeting?,2.5,L099
+L101.wav,Russia,playful,Take a towel.,2.542,L101
+L001.wav,USA,shocked,"Canada, somebody stole my garage.",2.75,L001
+L003.wav,USA,dry,My map says it's in the ocean.,2.75,L003
+L005.wav,USA,curious,Does coffee count?,2.708,L005
+L007.wav,USA,dry,The little picture of my garage.,2.708,L007
+L009.wav,USA,shocked,Then where are my souvenir mugs?,2.75,L009
+L011.wav,USA,playful,Get me the satellites.,2.75,L011
+L012.wav,USA,shocked,Hello? Space?,2.75,L012
+L014.wav,USA,curious,Why aren't they answering?,2.75,L014
+L017.wav,USA,curious,How do they know where I am?,2.75,L017
+L019.wav,USA,dry,This thing? It barely holds a charge.,2.75,L019
+L021.wav,USA,curious,How much time?,2.75,L021
+L024.wav,USA,curious,Is it running late?,2.75,L024
+L027.wav,USA,playful,So one satellite finds me.,2.708,L027
+L029.wav,USA,curious,Isn't that enough?,2.75,L029
+L031.wav,USA,curious,Which direction?,2.75,L031
+L033.wav,USA,dry,You enjoyed that.,2.75,L033
+L035.wav,USA,curious,Two?,2.667,L035
+L038.wav,USA,curious,Why the extra one?,2.667,L038
+L041.wav,USA,shocked,My phone's doing math behind my back.,2.667,L041
+L043.wav,USA,curious,Can it tell me where I parked?,2.667,L043
+L045.wav,USA,dry,Let's change the subject.,2.667,L045
+L047.wav,USA,dry,I can see a lot of buildings.,2.75,L047
+L050.wav,USA,curious,Like an echo?,2.708,L050
+L052.wav,USA,dry,So the receiver can misjudge distance.,2.708,L052
+L054.wav,USA,curious,What should I try?,2.75,L054
+L056.wav,USA,playful,I know a guy.,2.75,L056
+L058.wav,USA,shocked,Less sun would be fine.,2.75,L058
+L060.wav,USA,playful,My location dot is steady now.,2.75,L060
+L062.wav,USA,dry,Right behind a familiar shark.,2.75,L062
+L064.wav,USA,dry,In my driveway.,2.75,L064
+L066.wav,USA,shocked,I may have called the wrong department.,2.75,L066
+L069.wav,USA,curious,Where's the garage?,2.75,L069
+L072.wav,USA,shocked,You moved my garage!,2.75,L072
+L074.wav,USA,dry,No.,2.708,L074
+L076.wav,USA,curious,Can the hardware be right?,2.75,L076
+L078.wav,USA,dry,I owe space an apology.,2.75,L078
+L080.wav,USA,playful,I saved it yesterday.,2.75,L080
+L082.wav,USA,shocked,No connection.,2.75,L082
+L084.wav,USA,playful,Yep. And the dot moves.,2.75,L084
+L087.wav,USA,curious,Why's the garage still at sea?,2.75,L087
+L089.wav,USA,dry,At least it's consistent.,2.75,L089
+L091.wav,USA,dry,After I finish complaining.,2.5,L091
+L093.wav,USA,curious,Who else wants it?,2.5,L093
+L096.wav,USA,curious,Could we move my meeting back?,2.542,L096
+L098.wav,USA,shocked,My meeting started ten minutes ago!,2.542,L098
+L100.wav,USA,dry,The garage.,2.542,L100
+L103.wav,USA,curious,When did the address move?,2.667,L103
+L105.wav,USA,shocked,Who did it?,2.667,L105
+L107.wav,USA,dry,That's not legally binding.,2.667,L107
+L109.wav,USA,curious,Which call?,2.667,L109
+L111.wav,USA,shocked,I named that pin home?,2.667,L111
+L113.wav,USA,dry,That's worse.,2.667,L113
+L114.wav,USA,playful,New plan. Delete the wrong pin.,2.833,L114
+L116.wav,USA,playful,Clear sky. Stable location.,2.833,L116
+L118.wav,USA,playful,Garage. Real one. Definitely dry.,2.833,L118
+L120.wav,USA,shocked,We made it!,2.833,L120
+L122.wav,USA,playful,"Thank you, space.",2.833,L122
+L125.wav,USA,curious,How did you get my private pin?,2.5,L125
+L127.wav,USA,dry,Right. Long week.,2.542,L127
+L129.wav,USA,playful,Our friend in the Atlantic.,2.5,L129
+L131.wav,USA,curious,Could you make one last trip?,2.542,L131
+L133.wav,USA,curious,How much?,2.5,L133
+L135.wav,USA,dry,I'll pick it up.,2.542,L135

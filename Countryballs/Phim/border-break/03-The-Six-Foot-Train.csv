@@ -1,0 +1,12 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L071,00:00.125,00:02.708,3,65,2.583,Japan,playful,Welcome aboard our newest railway.
+L072,00:03.042,00:05.625,73,135,2.583,USA,curious,Where does it go?
+L073,00:05.958,00:08.583,143,206,2.625,Japan,dry,Approximately six feet.
+L074,00:10.875,00:13.458,261,323,2.583,USA,dry,That's a very short railway.
+L075,00:13.792,00:16.375,331,393,2.583,Japan,playful,It's a very fast train.
+L076,00:18.667,00:21.250,448,510,2.583,USA,curious,When does it leave?
+L077,00:21.583,00:23.208,518,557,1.625,Japan,playful,It did.
+L078,00:26.458,00:29.042,635,697,2.583,USA,shocked,Hey! The track is running away!
+L079,00:29.375,00:32.000,705,768,2.625,Japan,curious,That's unusual.
+L080,00:35.250,00:36.875,846,885,1.625,USA,shocked,Call the driver!
+L081,00:37.208,00:39.792,893,955,2.583,Japan,dry,The track IS the driver.

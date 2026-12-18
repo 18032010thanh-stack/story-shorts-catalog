@@ -1,0 +1,195 @@
+# North | Please update your sleigh | UC
+3 U! pair sleigh Santa just landed on my garage.
+3 C? solo empty Did he leave anything?
+2 .~ item offline
+3 U- duo offline A very detailed error message.
+3 C? pair snowphone Why's his navigator offline?
+3 U+ duo remote I installed a little update.
+2 .~ item press
+3 C! duo offline You updated Christmas? Tonight?
+3 U- solo empty It said two minutes.
+3 C- pair clock When did you start?
+3 U- solo calendar Thanksgiving.
+2 .~ item sack
+3 C! pair sack There's still a present inside.
+3 U? duo gift Who's it for?
+2 .~ item envelope
+# North | The last address | CU
+3 C? pair envelope There's a drawing instead of an address.
+3 U+ duo house Easy. Red house. Snow.
+2 .~ item fir
+3 C- solo empty That narrows it down to Canada.
+3 U? pair empty Which part?
+3 C- solo empty Yes.
+2 .~ item envelope
+3 U? duo starblue What's that blue star?
+3 C+ duo house It's hanging above the door.
+3 U+ pair snowphone I'll search for it.
+2 .~ item offline
+3 C- solo empty How's that update going?
+3 U- duo offline Estimated time remaining, Easter.
+3 C+ pair plan Let's find it ourselves.
+3 U! duo sleigh Who's driving?
+# Britain | Driving on the wrong cloud | BU
+3 B! pair sleigh You're on the wrong side!
+3 U? solo empty Of what? The sky?
+3 B- duo house My roof, for a start.
+2 .~ item chimney
+3 U? pair envelope Have you seen this house?
+3 B+ duo house Red brick. Looks like mine.
+3 U? duo starblue And the blue star?
+3 B- solo empty That's a little trickier.
+2 .~ item tea
+3 B+ pair tea I have a blue teacup.
+3 U- solo empty Can't hang tea on a door.
+2 .~ item teastar
+3 B+ duo teastar I beg to differ.
+3 U? pair compass Which way to France?
+3 B- duo chimney Try up first.
+# Paris | A terrible wrapping job | FU
+3 F? pair gift Who wrapped this parcel?
+3 U+ duo tape I did. Waterproof. Bearproof.
+2 .~ item knot
+3 F- solo empty Also apparently childproof.
+3 U? pair envelope Do you recognize the drawing?
+3 F+ duo envelope Wait. Turn it over.
+2 .~ item reverse
+3 F! duo tracks There are tiny tracks.
+3 U+ pair train It lives near a railway!
+3 F- solo empty Those are hoofprints.
+3 U? duo tracks Are you absolutely sure?
+2 .~ item antlers
+3 F- pair antlers Ask the witness.
+3 U! solo empty He's eating the evidence.
+2 .~ item reverse
+# Berlin | The backup navigation system | GU
+3 G+ pair compass I have a backup navigator.
+3 U? duo battery How long does the battery last?
+3 G- solo empty It doesn't have one.
+2 .~ item compass
+3 U! pair empty How does it download maps?
+3 G- duo compass It points north.
+3 U? solo empty And then?
+3 G- pair empty You do the rest.
+2 .~ item sleigh
+3 U+ duo compass Look. North is moving.
+3 G! duo compass Get that away from the motor.
+2 .~ item gears
+3 G- pair plan Let's compare the tracks instead.
+3 U? duo tracks Why are there only three?
+3 G- solo empty Somebody lost a shoe.
+# Moscow | A cold case | RU
+3 R? pair horseshoe Looking for one of these?
+3 U! duo horseshoe That's our missing shoe!
+2 .~ item antlers
+3 R- solo empty He dropped it in my soup.
+3 U? pair empty Where did he go?
+3 R- duo tracks Follow the tracks past the tree.
+2 .~ item fir
+3 U! duo tracks They stop right here.
+3 R- pair empty You know what reindeer can do?
+3 U? solo empty Read?
+2 .~ item flying
+3 R- solo empty Fly.
+3 U? duo compass Could we follow him?
+3 R+ pair cookie Do you have snacks?
+3 U- duo cookie I used to.
+# Tokyo | A cookie with a passenger | JU
+3 J? pair cookie Is this your cookie?
+3 U+ duo cookie I'd recognize that bite anywhere.
+2 .~ item nibbled
+3 J- solo empty So would the passenger.
+3 U? pair antlers Did he come alone?
+3 J+ duo bell He brought a tiny bell.
+2 .~ item bell
+3 U! duo starblue There's that blue star!
+3 J? pair envelope What else is in the picture?
+3 U- duo house A red house. No windows.
+3 J? solo empty No windows at all?
+3 U? duo chimney Doesn't every house have windows?
+2 .~ item reverse
+3 J+ pair gift Depends who's living inside.
+3 U- solo empty That sounded important.
+# Sydney | Christmas in the sunshine | AU
+3 A+ pair sleigh Nice landing. Missed the pool.
+3 U! duo sun Where did all your snow go?
+3 A- solo empty It's December. We're having summer.
+2 .~ item sun
+3 U? pair house Red house, snow, blue star?
+3 A- duo envelope Can I see that?
+2 .~ item house
+3 A? duo house Why is the tree so big?
+3 U+ solo empty Artistic license.
+3 A- pair fir Or the house is tiny.
+2 .~ item tinyhouse
+3 U! duo tinyhouse It fits under the tree!
+3 A? pair gift What's inside the parcel?
+3 U- solo empty Can't open somebody else's present.
+3 A+ duo bell Then give it a shake.
+# Auckland | Someone answers | NU
+3 N? pair gift Do that again.
+2 .~ item shaking
+3 U- duo bell One little jingle.
+3 N- solo empty Listen after the jingle.
+2 .~ item bell
+2 .~ item echo
+3 U! pair empty Something answered!
+3 N? duo sack What's under that sack?
+2 .~ item antlers
+3 U! pair antlers You caught up with us again?
+3 N+ duo horseshoe He's waiting for his shoe.
+2 .~ item horseshoe
+3 U? duo starblue Can you take us here?
+3 N- pair cookie Try asking him in cookie.
+2 .~ item nibbled
+3 U+ duo flying He said yes!
+# North | Back where we started | CU
+3 C? pair sleigh You're back already?
+3 U- solo empty We went around the world.
+3 C- duo watch I made cocoa.
+2 .~ item mugs
+3 U? pair tracks Where do these tracks lead?
+3 C- duo chimney Behind your garage.
+2 .~ item fir
+3 U! duo tinyhouse A little red house!
+3 C? pair house No blue star though.
+3 U+ duo bell Hang the bell on the door.
+2 .~ item kennel
+3 C! solo empty That sound again.
+2 .~ item pup
+3 U- pair pup That's my neighbor's puppy.
+3 C+ duo gift Found our customer.
+# North | The present inside the present | UC
+3 U? pair gift How's he supposed to unwrap it?
+3 C- duo knot Waterproof. Bearproof.
+2 .~ item pup
+2 .~ item torn
+3 C- solo empty Apparently not puppyproof.
+3 U? duo collar A collar with a little star?
+3 C+ pair starblue Look at the drawing again.
+2 .~ item kennel
+3 U+ duo pup He signed his own Christmas list.
+3 C? solo empty With what?
+2 .~ item tracks
+3 U- pair empty Right. The tiny footprints.
+3 C+ duo happy Put it on him.
+2 .~ item happy
+3 U+ pair sleigh That's Christmas delivered.
+3 C? duo snowphone Is your phone ringing?
+# North | A very bad time to restart | CU
+3 C+ pair snowphone The update finally finished.
+3 U! duo snowphone We have navigation again!
+2 .~ item sleigh
+3 C? solo empty Where's Santa headed?
+3 U- duo house My garage.
+3 C! pair empty Tell him we found the address!
+2 .~ item chimney
+3 U- solo empty I think he knows.
+3 C? duo gift Wait. Another package?
+2 .~ item compass
+3 U+ pair compass He got me a compass.
+3 C- solo empty Smart man.
+3 U? duo cable Where's the charging port?
+2 .~ item offline
+3 C! pair empty Step away from the compass.
+2 .~ item happy

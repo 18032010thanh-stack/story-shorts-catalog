@@ -1,0 +1,182 @@
+# North | A shark with a lawyer | UC
+3 U! pair shark A shark ate my internet!
+3 C? solo empty What makes you say that?
+2 .~ item buffer
+3 U! duo buffer My video froze right here.
+3 C- pair shark That's a nature documentary.
+3 U- solo empty A very suspicious nature documentary.
+2 .~ item phone
+3 C? duo phone Somebody's calling from London.
+3 U+ pair empty Good. An eyewitness.
+2 .~ item jaw
+3 C- duo jaw Actually, it's the shark's lawyer.
+3 U? solo empty How'd he get my number?
+3 C+ pair wetwire Same way he got the video.
+3 U! duo wetwire There's a wire down there?
+# Britain | A very wet cloud | BU
+3 B+ pair cloud Where did you think videos went?
+3 U+ duo cloud The cloud. Obviously.
+2 .~ item raining
+3 B- solo empty It's a very wet cloud.
+3 U? pair wetwire Across the entire Atlantic?
+3 B+ duo wetwire And plenty of other oceans.
+3 B- duo fiber Data travels as light through glass fibers.
+2 .~ item beam
+3 U! pair empty Glass? Under all that water?
+3 B+ duo armor Look at the protective layers.
+2 .~ item armor
+3 U? solo empty Does the shark know about those?
+3 B- pair jaw He'd like you to stop calling.
+3 U+ duo case Fine. Let's examine the evidence.
+# Tokyo | The witness never saw a fish | JU
+3 J+ pair phone Show me the original recording.
+3 U! duo buffer Stuck. Right on the teeth.
+2 .~ item jaw
+3 J? solo empty When was this filmed?
+3 U- duo calendar Three years ago.
+3 J- pair empty And when did your connection slow down?
+3 U- solo empty About three minutes ago.
+2 .~ item clock
+3 J+ duo paid Congratulations. He has an alibi.
+3 U? pair shark Could a shark really do that?
+3 J- duo jaw Shark damage is exceptionally rare.
+3 U? solo empty Then what's actually common?
+2 .~ item anchor
+3 J- pair anchor Something with considerably fewer teeth.
+# Sydney | A suspect weighing several tons | AJ
+3 A? pair anchor You called about an anchor?
+3 J+ duo wetwire Could one damage a cable?
+3 A- solo empty So could some fishing gear.
+2 .~ item net
+3 J? duo armor Isn't the cable protected?
+3 A+ pair sandline Near shore, crews often bury it.
+2 .~ item sandline
+3 A- duo wetwire Deep down, it can rest exposed.
+3 J? solo empty Did an anchor cause today's problem?
+3 A- pair empty We've got no evidence of that.
+2 .~ item error
+3 J+ duo phone Let's ask somebody who's actually offline.
+3 A? pair empty How are you planning to call?
+3 J- solo empty Excellent point.
+# Mumbai | The long way around | IU
+3 I? pair phone Can you hear me?
+3 U! solo empty Perfectly. Is my internet back?
+3 I- duo routes Check the video again.
+2 .~ item buffer
+3 U- pair empty The shark's still smiling.
+3 I+ duo routes There can be several paths.
+3 I+ duo detour Traffic can move to another cable.
+2 .~ item detour
+3 U? solo empty So nobody notices?
+3 I- pair queue Depends how much spare capacity remains.
+3 U? duo stock Explain that in American.
+2 .~ item pizza
+3 I+ duo pizza One pizza. Eight people.
+3 U! pair pizza That's a personal pizza!
+# Rome | One pizza for everybody | TI
+3 T! pair pizza Who ordered one pizza for eight?
+3 I+ solo empty A networking experiment.
+3 T- duo slice I can make eight slices.
+2 .~ item slice
+3 I+ duo routes Great. Now close one road.
+3 T? pair detour All the scooters use the other road?
+2 .~ item detour
+3 I- solo empty And that road can get crowded.
+3 T! duo clock Everybody gets cold pizza.
+3 I+ pair empty That's the idea.
+3 T- solo empty I hate this experiment.
+2 .~ item phone
+3 I? pair phone America's calling. Any update?
+3 T- duo slice Yes. I'm eating the evidence.
+# North | America launches a moon | UC
+3 U+ pair satellite I have a solution. Space.
+3 C? duo satellite How much space?
+3 U+ solo empty All of it.
+2 .~ item rocket
+3 C- pair satellite Satellites can connect remote places.
+3 U+ duo cloud Perfect! Put everything up there.
+3 C- duo fiber Cables carry enormous amounts of data.
+3 C- pair coins Replacing that capacity would be expensive.
+2 .~ item bill
+3 U! solo empty Who ordered a second moon?
+3 C- duo forms You selected express delivery.
+3 U? pair remote Can I cancel?
+2 .~ item press
+3 C- solo empty That's your garage door.
+# Paris | The garage tells a different story | FU
+3 F? pair phone Where are you standing?
+3 U- duo house In my garage.
+3 F? duo signal How many Wi-Fi bars?
+2 .~ item offline
+3 U+ solo empty One. Occasionally.
+3 F- pair plan Walk back into the house.
+2 .~ item house
+3 U! duo signal Four bars!
+3 F? solo empty And the documentary?
+2 .~ item shark
+3 U- pair empty He just blinked.
+3 F+ duo phone So the problem might be nearby.
+3 U? solo empty How nearby?
+3 F- duo cable Start with your own equipment.
+# Berlin | A controlled experiment | GU
+3 G+ pair plan Same device. Same video. Same time.
+3 U? solo empty Can I wear a lab coat?
+3 G- duo cable Try a wired connection first.
+2 .~ item plug
+3 U+ pair shark Smooth swimming.
+3 G+ duo signal Now try wireless beside the router.
+2 .~ item shark
+3 U+ solo empty Still swimming.
+3 G? duo house Now in the garage?
+2 .~ item buffer
+3 U- pair jaw Same stupid grin.
+3 G+ duo plan What's between you and the router?
+3 U? solo empty You mean besides the wall?
+2 .~ item stock
+3 G! pair stock Where did those come from?
+# North | A hundred tiny suspects | CU
+3 C! pair stock You kept the toasters?
+3 U- solo empty They sent the whole order back.
+3 C? duo cable And where's your wireless router?
+3 U- pair crate Inside the metal cabinet.
+2 .~ item stock
+3 C! solo empty Why?
+3 U+ duo toast To keep the signal fresh.
+3 C- pair empty Move it into the open.
+2 .~ item signal
+3 U? duo phone Back to the garage?
+3 C+ solo empty Same test as before.
+2 .~ item shark
+3 U! pair empty He moved!
+3 C- duo shark He's been moving for three years.
+# Britain | An apology across the Atlantic | BU
+3 B? pair phone Ready to make a statement?
+3 U- solo empty I owe somebody an apology.
+2 .~ item shark
+3 U- duo shark Dear sir. I was wrong.
+3 B? pair empty About the internet?
+3 U- solo empty And the comments about your teeth.
+2 .~ item jaw
+3 B+ duo envelope He accepts. On one condition.
+3 U? duo coins How much?
+3 B- pair pizza A large pizza. Extra anchovies.
+2 .~ item pizza
+3 U+ solo empty I know a guy in Rome.
+3 B? duo phone Should I call him?
+3 U- pair empty Maybe use a different number.
+# Rome | Delivery by submarine | TU
+3 T- pair phone I recognize that voice.
+3 U+ duo pizza One pizza. Middle of the Atlantic.
+3 T? solo empty Street address?
+2 .~ item wetwire
+3 U- duo shark Look for a very patient shark.
+3 T! pair empty You expect me to swim?
+3 U+ duo satellite I can offer express delivery.
+2 .~ item rocket
+3 T- solo empty Absolutely not.
+2 .~ item boat
+3 U? pair phone How long until it arrives?
+3 T+ duo clock Three to five business days.
+2 .~ item buffer
+3 U! pair jaw Oh no. He froze again!
+3 T- duo pizza No. He's waiting for a tip.

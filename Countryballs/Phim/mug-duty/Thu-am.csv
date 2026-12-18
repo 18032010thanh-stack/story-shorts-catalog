@@ -1,0 +1,143 @@
+﻿filename,speaker,delivery,text,max_seconds,clip_id
+L047.wav,Britain,playful,"One souvenir mug, please.",2.75,L047
+L049.wav,Britain,curious,Wasn't it ten yesterday?,2.75,L049
+L051.wav,Britain,dry,I brought my own cup.,2.708,L051
+L053.wav,Britain,dry,I was supposed to choose.,2.75,L053
+L055.wav,Britain,playful,I'll take two.,2.75,L055
+L057.wav,Britain,playful,Then I'll take four.,2.75,L057
+L012.wav,Canada,curious,Who placed the order?,2.667,L012
+L014.wav,Canada,curious,Who's listed as the importer?,2.667,L014
+L016.wav,Canada,curious,Who normally owes US Customs the duty?,2.667,L016
+L018.wav,Canada,playful,You're getting the hang of this.,2.667,L018
+L020.wav,Canada,dry,They can handle the paperwork.,2.667,L020
+L021.wav,Canada,dry,Hiring one doesn't erase your obligation.,2.667,L021
+L023.wav,Canada,dry,That's a signature.,2.667,L023
+L036.wav,Canada,dry,Make sure the duty gets paid.,2.667,L036
+L038.wav,Canada,dry,You're responsible in our example.,2.667,L038
+L040.wav,Canada,curious,Now where does the mug go?,2.667,L040
+L042.wav,Canada,curious,At what price?,2.667,L042
+L044.wav,Canada,dry,It cost you twelve.,2.667,L044
+L046.wav,Canada,playful,Time for a pricing experiment.,2.667,L046
+L058.wav,Canada,playful,Try eleven.,2.667,L058
+L060.wav,Canada,dry,You still paid twelve.,2.667,L060
+L061.wav,Canada,dry,Selling at eleven leaves a dollar short.,2.667,L061
+L063.wav,Canada,playful,And you absorb the other dollar.,2.667,L063
+L065.wav,Canada,dry,No. It's one possible outcome.,2.667,L065
+L067.wav,Canada,curious,Before your next order?,2.667,L067
+L069.wav,Canada,dry,Good luck.,2.667,L069
+L083.wav,Canada,shocked,Why is my garage full?,2.667,L083
+L085.wav,Canada,curious,Did you negotiate a warehouse?,2.667,L085
+L087.wav,Canada,playful,Two dollars.,2.667,L087
+L089.wav,Canada,dry,Per mug.,2.667,L089
+L091.wav,Canada,dry,Maybe order fewer mugs.,2.667,L091
+L093.wav,Canada,playful,You could compare suppliers.,2.667,L093
+L108.wav,Canada,playful,The US International Trade Commission did.,2.458,L108
+L109.wav,Canada,dry,It studied tariffs from twenty eighteen through twenty twenty-one.,3.375,L109
+L111.wav,Canada,dry,"US importers bore nearly all the initial cost, on average.",3.417,L111
+L113.wav,Canada,dry,No. That's the import stage.,2.417,L113
+L114.wav,Canada,dry,Retailers still make their own decisions.,2.458,L114
+L116.wav,Canada,dry,Correct. It illustrates the choices.,2.458,L116
+L118.wav,Canada,playful,It's free.,2.458,L118
+L131.wav,Canada,curious,What did you order this time?,2.542,L131
+L133.wav,Canada,curious,Who's the importer?,2.5,L133
+L135.wav,Canada,playful,Who pays Customs?,2.542,L135
+L137.wav,Canada,curious,Who ultimately bears the cost?,2.542,L137
+L139.wav,Canada,playful,That's a nice mug.,2.542,L139
+L141.wav,Canada,curious,Is there something inside?,2.542,L141
+L002.wav,China,curious,Did you look underneath?,2.75,L002
+L004.wav,China,playful,Your shipment is at the port.,2.75,L004
+L006.wav,China,curious,Why send me your import duty?,2.75,L006
+L008.wav,China,dry,And you're importing them.,2.75,L008
+L010.wav,China,playful,Check the signature.,2.75,L010
+L024.wav,China,playful,Let's do a made-up example.,2.75,L024
+L025.wav,China,dry,Ten dollars of customs value per mug.,2.75,L025
+L027.wav,China,playful,Two dollars per mug.,2.75,L027
+L029.wav,China,dry,No. This is an example.,2.75,L029
+L031.wav,China,curious,How many mugs did you order?,2.75,L031
+L033.wav,China,dry,One container.,2.75,L033
+L071.wav,China,dry,You're asking me to earn less.,2.458,L071
+L073.wav,China,curious,Where would you put it?,2.458,L073
+L075.wav,China,playful,Suppose the new customs value is nine.,2.458,L075
+L077.wav,China,dry,Do the math again.,2.458,L077
+L078.wav,China,playful,Twenty percent of nine is one eighty.,2.458,L078
+L080.wav,China,playful,"Before other costs, yes.",2.458,L080
+L082.wav,China,dry,You found a calculator.,2.458,L082
+L121.wav,China,curious,Where's the handle?,2.75,L121
+L123.wav,China,dry,That's just a glass.,2.75,L123
+L125.wav,China,playful,Read the reviews.,2.75,L125
+L127.wav,China,curious,Anything about the price?,2.75,L127
+L129.wav,China,playful,Maybe test a small batch first.,2.75,L129
+L096.wav,Germany,curious,How much is the kiln?,2.667,L096
+L098.wav,Germany,dry,Where will the clay come from?,2.667,L098
+L100.wav,Germany,dry,Some parts or inputs might be imported.,2.667,L100
+L102.wav,Germany,playful,Yes. Also wages and equipment.,2.667,L102
+L104.wav,Germany,dry,That's a real difference.,2.667,L104
+L106.wav,Germany,playful,Write down all the costs.,2.667,L106
+L001.wav,USA,playful,Behold. The official American souvenir mug.,2.75,L001
+L003.wav,USA,dry,I was getting to that.,2.75,L003
+L005.wav,USA,playful,Great. I'll forward you the bill.,2.708,L005
+L007.wav,USA,playful,You're the exporter.,2.708,L007
+L009.wav,USA,curious,Does it actually say that?,2.75,L009
+L011.wav,USA,dry,I need a lawyer.,2.75,L011
+L013.wav,USA,playful,My souvenir shop.,2.667,L013
+L015.wav,USA,dry,My souvenir shop.,2.667,L015
+L017.wav,USA,dry,Please stop saying my souvenir shop.,2.667,L017
+L019.wav,USA,curious,What about the customs broker?,2.667,L019
+L022.wav,USA,dry,I'd like to cancel my autograph.,2.667,L022
+L026.wav,USA,curious,And a pretend twenty percent duty?,2.75,L026
+L028.wav,USA,curious,Is that today's actual rate?,2.708,L028
+L030.wav,USA,dry,So twelve before other costs.,2.75,L030
+L032.wav,USA,playful,One.,2.75,L032
+L034.wav,USA,shocked,That explains the parking problem.,2.75,L034
+L035.wav,USA,curious,What if I pay the broker?,2.667,L035
+L037.wav,USA,curious,Even if I already sent money?,2.667,L037
+L039.wav,USA,playful,Fine. Customs got the two.,2.667,L039
+L041.wav,USA,playful,The gift shop.,2.667,L041
+L043.wav,USA,dry,Ten sounds friendly.,2.667,L043
+L045.wav,USA,shocked,This shop hates me.,2.667,L045
+L048.wav,USA,playful,Twelve dollars.,2.75,L048
+L050.wav,USA,dry,I added the whole duty.,2.708,L050
+L052.wav,USA,shocked,You were supposed to pay!,2.75,L052
+L054.wav,USA,curious,What if I keep it at ten?,2.75,L054
+L056.wav,USA,dry,I'd lose money on both.,2.75,L056
+L059.wav,USA,curious,Who covers the extra dollar?,2.667,L059
+L062.wav,USA,curious,So the customer pays one extra?,2.667,L062
+L064.wav,USA,curious,Does that always happen?,2.667,L064
+L066.wav,USA,playful,What if I negotiate a discount?,2.667,L066
+L068.wav,USA,dry,I was hoping for last Tuesday.,2.667,L068
+L070.wav,USA,curious,Could you sell the next mug for nine?,2.458,L070
+L072.wav,USA,playful,I'm offering a bigger order.,2.458,L072
+L074.wav,USA,dry,Canada's garage.,2.458,L074
+L076.wav,USA,playful,Plus two dollars duty.,2.417,L076
+L079.wav,USA,curious,Ten eighty total?,2.458,L079
+L081.wav,USA,playful,I found twenty cents!,2.458,L081
+L084.wav,USA,playful,Excellent news. I negotiated.,2.667,L084
+L086.wav,USA,dry,How much is rent?,2.667,L086
+L088.wav,USA,playful,For the whole garage?,2.667,L088
+L090.wav,USA,shocked,That's more than the discount!,2.667,L090
+L092.wav,USA,curious,Could we make them closer?,2.667,L092
+L094.wav,USA,playful,I know a guy.,2.667,L094
+L095.wav,USA,playful,I'll make them right here.,2.667,L095
+L097.wav,USA,dry,I thought we'd use my toaster.,2.667,L097
+L099.wav,USA,curious,Do inputs matter too?,2.667,L099
+L101.wav,USA,dry,So I'd have to check those too?,2.667,L101
+L103.wav,USA,playful,But no ocean freight on finished mugs.,2.667,L103
+L105.wav,USA,curious,Which option wins?,2.667,L105
+L107.wav,USA,curious,Has anyone studied actual tariffs?,2.458,L107
+L110.wav,USA,curious,Did foreign sellers eat the bill?,2.458,L110
+L112.wav,USA,curious,Does that tell us every store price?,2.458,L112
+L115.wav,USA,curious,So our example isn't a forecast?,2.458,L115
+L117.wav,USA,curious,Could I return the report?,2.458,L117
+L119.wav,USA,dry,"Finally, a good deal.",2.458,L119
+L120.wav,USA,playful,I've invented a cheaper mug.,2.75,L120
+L122.wav,USA,playful,Available separately.,2.75,L122
+L124.wav,USA,curious,What do customers actually want?,2.708,L124
+L126.wav,USA,dry,Doesn't leak. Fits cup holder.,2.708,L126
+L128.wav,USA,dry,Yes. Most of the reviews.,2.75,L128
+L130.wav,USA,dry,I wish we'd met last Tuesday.,2.75,L130
+L132.wav,USA,playful,One mug. I checked.,2.5,L132
+L134.wav,USA,playful,My souvenir shop.,2.542,L134
+L136.wav,USA,dry,My souvenir shop.,2.5,L136
+L138.wav,USA,playful,Depends on prices and choices.,2.5,L138
+L140.wav,USA,playful,It's yours. Thanks for the garage.,2.5,L140
+L142.wav,USA,dry,A lease renewal. For the garage.,2.542,L142

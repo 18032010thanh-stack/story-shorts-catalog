@@ -1,0 +1,96 @@
+name: Countryballs Studio
+on:
+  push:
+    branches: ['studio/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  animate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        scene: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .agents/skills/countryballs-github/assets/studio/requirements.txt
+      - working-directory: .agents/skills/countryballs-github/assets/studio
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libegl1 libgl1 libfontconfig1
+          python -m pip install -q -r requirements.txt
+          if ! compgen -G 'build/*.mp4' >/dev/null; then
+            python atlas.py "${{ matrix.scene }}"
+            python film.py "${{ matrix.scene }}"
+          fi
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 build/*.mp4)" = 960
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.scene }}
+          path: .agents/skills/countryballs-github/assets/studio/build/*.mp4
+          compression-level: 0
+          include-hidden-files: true
+          retention-days: 7
+  master:
+    runs-on: ubuntu-24.04
+    needs: animate
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .agents/skills/countryballs-github/assets/studio/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: .agents/skills/countryballs-github/assets/studio/build
+      - working-directory: .agents/skills/countryballs-github/assets/studio
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -q -r requirements.txt
+          python timeline.py
+          python soundtrack.py
+          python finish.py
+          python verify.py
+          ffmpeg -v error -ss 1.2 -i ../video/toast-economy.mp4 -frames:v 1 -q:v 2 ../video/Thumbnail.jpg
+          ffmpeg -v error -i ../video/toast-economy.mp4 -vf 'fps=1/40,scale=384:216,tile=3x4' -frames:v 1 -q:v 3 ../video/Preview.jpg
+          cd ..
+          zip -q -r video/Editor.zip edit
+          cd video
+          sha256sum *.jpg *.mp4 Editor.zip > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Masters
+          path: .agents/skills/countryballs-github/assets/video/
+          compression-level: 0
+          include-hidden-files: true
+          retention-days: 14
+
+      - name: Release verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd .agents/skills/countryballs-github/assets
+          gh release create toast-economy video/* --target "$GITHUB_SHA" --title "$(head -1 edit/YouTube.md | cut -c3-)" --notes-file edit/YouTube.md --latest=false

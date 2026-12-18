@@ -1,0 +1,31 @@
+name: Verify and package the production workspace
+on:
+  push:
+    branches: ['library/countryballs-handoff-v31']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify extracted archive, cue sheets and plans
+        run: |
+          git archive -o Countryballs-Studio-v3.1.zip HEAD Countryballs
+          unzip -q Countryballs-Studio-v3.1.zip -d "$RUNNER_TEMP/qa"
+          cd "$RUNNER_TEMP/qa/Countryballs"
+          python Cong-cu/du_an.py check
+          python .agents/skills/countryballs-github/scripts/studio.py plan Kich-ban/tiny-chip.txt
+          test -z "$(find . -type f -iname '*.mp4' -print -quit)"
+      - name: Publish portable project without media masters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum Countryballs-Studio-v3.1.zip > SHA256SUMS.txt
+          gh release create countryballs-studio-v3.1 Countryballs-Studio-v3.1.zip Countryballs/PROMPT-HAU-KY.md Countryballs/PROMPT-TIEP-TUC.md SHA256SUMS.txt --target "$GITHUB_SHA" --title 'Countryballs Studio 3.1 • Bộ dự án và prompt AI' --notes-file README.md --latest=false

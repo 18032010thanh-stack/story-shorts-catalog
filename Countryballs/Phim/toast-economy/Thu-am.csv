@@ -1,0 +1,140 @@
+﻿filename,speaker,delivery,text,max_seconds,clip_id
+L002.wav,China,curious,Did you put money in it?,2.583,L002
+L004.wav,China,playful,Ten dollars. That's the old price.,2.583,L004
+L007.wav,China,dry,Check the terms and conditions.,2.583,L007
+L010.wav,China,curious,Did you keep the box?,2.625,L010
+L014.wav,China,curious,Compared with a year ago?,2.583,L014
+L017.wav,China,curious,What about unsold goods?,2.583,L017
+L019.wav,China,dry,"Imports get subtracted too, remember?",3.583,L019
+L021.wav,China,dry,It asked for a second opinion.,2.583,L021
+L023.wav,China,playful,China's growth picked up too.,2.583,L023
+L024.wav,China,playful,"One point two percent, quarter over quarter.",3.583,L024
+L026.wav,China,playful,Meet the employee of the month.,2.583,L026
+L027.wav,China,playful,November industrial robot output rose seventeen point two percent.,3.583,L027
+L028.wav,China,dry,That's versus last November.,2.583,L028
+L030.wav,China,playful,It made you another toaster.,2.583,L030
+L032.wav,China,dry,Then why order a hundred?,2.583,L032
+L048.wav,China,dry,Someone who included shipping in the price.,2.5,L048
+L050.wav,China,curious,What if the voyage takes longer?,2.542,L050
+L052.wav,China,dry,And a warehouse waiting for parts.,2.5,L052
+L055.wav,China,curious,Suppose delivery adds two.,2.542,L055
+L057.wav,China,shocked,Wait. Why is our shipment stuck?,2.5,L057
+L059.wav,China,playful,Welcome to Shenzhen. Remember November?,2.458,L059
+L061.wav,China,playful,APEC leaders met here November eighteenth and nineteenth.,3.375,L061
+L062.wav,China,playful,The Shenzhen Outlook backs more paperless trade.,3.375,L062
+L064.wav,China,curious,Where did you send it?,2.458,L064
+L066.wav,China,dry,You printed an electronic document?,2.458,L066
+L068.wav,China,curious,Which printer did you use?,2.458,L068
+L070.wav,China,curious,Show me where this cable goes.,2.542,L070
+L072.wav,China,dry,It's supposed to be your toaster.,2.5,L072
+L074.wav,China,dry,First fix the shipping form.,2.5,L074
+L075.wav,China,curious,What's inside the crates?,2.542,L075
+L077.wav,China,dry,The invoice says office equipment.,2.542,L077
+L079.wav,China,playful,Let's make both records match.,2.542,L079
+L082.wav,China,curious,Did you bring the check?,2.5,L082
+L085.wav,China,playful,Growth. Innovation.,2.542,L085
+L087.wav,China,dry,The OECD put G20 growth at one percent.,3.458,L087
+L088.wav,China,dry,Third quarter versus second. Provisional estimate.,2.542,L088
+L090.wav,China,dry,Growth measures output.,2.5,L090
+L091.wav,China,dry,It doesn't promise lower prices.,2.542,L091
+L105.wav,China,curious,Who pays the extra two?,2.5,L105
+L107.wav,China,dry,Then I earn two dollars less.,2.542,L107
+L109.wav,China,dry,Sure. There goes your margin.,2.5,L109
+L111.wav,China,curious,What if the customer walks?,2.542,L111
+L113.wav,China,dry,Don't start.,2.542,L113
+L115.wav,China,playful,A dollar each? Let's try.,2.542,L115
+L128.wav,China,playful,I disconnected the printer.,2.375,L128
+L131.wav,China,curious,Did you pay the delivery bill?,2.375,L131
+L133.wav,China,dry,And the breakfast customer?,2.375,L133
+L135.wav,China,curious,What happened to the printer?,2.417,L135
+L137.wav,China,shocked,Why are there two more bills?,2.375,L137
+L034.wav,Russia,curious,Have you priced the bread?,2.292,L034
+L036.wav,Russia,dry,Russia's November inflation was about seven point three percent.,3.167,L036
+L037.wav,Russia,dry,That's compared with a year earlier.,3.125,L037
+L039.wav,Russia,dry,That's a whole basket of prices.,2.25,L039
+L040.wav,Russia,dry,Your bread can behave differently.,2.292,L040
+L042.wav,Russia,curious,At what interest rate?,2.292,L042
+L043.wav,Russia,dry,Our November key rate was fourteen percent.,3.125,L043
+L045.wav,Russia,dry,No. Ask a bank.,2.292,L045
+L047.wav,Russia,curious,Who ships a toaster for free?,2.542,L047
+L049.wav,Russia,dry,A ship still needs fuel.,2.5,L049
+L051.wav,Russia,dry,More ship time. Possibly more fuel.,2.542,L051
+L053.wav,Russia,playful,Try a little experiment.,2.5,L053
+L054.wav,Russia,playful,Ten dollars for one breakfast.,2.542,L054
+L056.wav,Russia,dry,Somebody has to cover twelve.,2.5,L056
+L058.wav,Russia,dry,It needs a signature.,2.542,L058
+L094.wav,Russia,curious,Can we lose that duplicate form?,2.583,L094
+L096.wav,Russia,dry,Now look at the ship.,2.583,L096
+L098.wav,Russia,dry,"The declaration also stresses safe, predictable navigation.",3.583,L098
+L099.wav,Russia,dry,Think about the Strait of Hormuz.,2.583,L099
+L101.wav,Russia,dry,No. This is a different route.,2.583,L101
+L102.wav,Russia,dry,But energy prices can travel without your ship.,3.583,L102
+L116.wav,Russia,curious,Did either of you ask the customer?,2.542,L116
+L118.wav,Russia,dry,I've been here since November.,2.542,L118
+L120.wav,Russia,dry,Here's what I'd actually buy.,2.542,L120
+L121.wav,Russia,playful,"One slice, hot, every morning.",2.5,L121
+L123.wav,Russia,dry,Return them.,2.5,L123
+L125.wav,Russia,playful,Next truck going back empty?,2.5,L125
+L127.wav,Russia,dry,Great. About that toast.,2.542,L127
+L001.wav,USA,shocked,My toaster just printed a bill.,2.583,L001
+L003.wav,USA,dry,I put bread in.,1.625,L003
+L005.wav,USA,curious,What happens with two slices?,2.625,L005
+L006.wav,USA,shocked,Twelve bucks? Where's my toast?,2.625,L006
+L008.wav,USA,dry,I'm opening a diner tomorrow.,2.583,L008
+L009.wav,USA,shocked,I ordered a hundred of these!,2.583,L009
+L011.wav,USA,dry,I'm serving the boxes at this rate.,3.583,L011
+L012.wav,USA,playful,Good news. My economy picked up.,2.583,L012
+L013.wav,USA,playful,"Third quarter, up one point one percent.",3.583,L013
+L015.wav,USA,dry,"No, with the previous quarter.",2.583,L015
+L016.wav,USA,playful,People spent more. Businesses invested.,2.625,L016
+L018.wav,USA,dry,Changes in inventories count too.,2.583,L018
+L020.wav,USA,curious,How's my bank account doing?,2.583,L020
+L022.wav,USA,shocked,Get me the factory.,2.583,L022
+L025.wav,USA,curious,Can I borrow your factory?,2.583,L025
+L029.wav,USA,curious,Can your robot fix my toaster?,2.583,L029
+L031.wav,USA,shocked,I have enough toasters!,2.625,L031
+L033.wav,USA,dry,Free shipping over ninety-nine.,2.583,L033
+L035.wav,USA,dry,I was saving that for dessert.,2.25,L035
+L038.wav,USA,curious,So bread went up that much?,2.292,L038
+L041.wav,USA,playful,I'll borrow money for breakfast.,2.25,L041
+L044.wav,USA,curious,Is that my loan offer?,2.292,L044
+L046.wav,USA,dry,The bank wants collateral.,2.292,L046
+L060.wav,USA,dry,My wrist certainly does.,2.458,L060
+L063.wav,USA,playful,Excellent. I scanned the form.,2.458,L063
+L065.wav,USA,playful,Straight to the printer.,2.458,L065
+L067.wav,USA,dry,The printer wanted a copy.,2.458,L067
+L069.wav,USA,dry,I think we found the problem.,2.458,L069
+L071.wav,USA,playful,The kitchen. That's my fastest printer.,2.542,L071
+L073.wav,USA,shocked,So I just unplug it?,2.542,L073
+L076.wav,USA,playful,Bread machines.,2.5,L076
+L078.wav,USA,dry,That was a reasonable guess.,2.5,L078
+L080.wav,USA,shocked,The ship moved! Did the bill shrink?,3.458,L080
+L081.wav,USA,playful,Miami. December fourteenth and fifteenth.,2.542,L081
+L083.wav,USA,dry,I brought a hundred copies.,2.542,L083
+L084.wav,USA,playful,Three big G20 discussions.,2.542,L084
+L086.wav,USA,dry,And energy.,1.542,L086
+L089.wav,USA,curious,Then why is breakfast still twelve?,2.542,L089
+L092.wav,USA,playful,Someone brought scissors.,2.542,L092
+L093.wav,USA,playful,The Doral Declaration takes on red tape.,2.583,L093
+L095.wav,USA,playful,In my diner? Absolutely.,2.625,L095
+L097.wav,USA,curious,Why is it taking the long way?,2.583,L097
+L100.wav,USA,curious,Does our shipment even go there?,2.583,L100
+L103.wav,USA,dry,So the check stays here.,2.583,L103
+L104.wav,USA,playful,I'll keep the menu at ten.,2.542,L104
+L106.wav,USA,dry,You do. Congratulations.,2.542,L106
+L108.wav,USA,curious,Could the diner absorb it?,2.542,L108
+L110.wav,USA,playful,Put twelve on the menu.,2.5,L110
+L112.wav,USA,dry,Another warehouse full of imports?,2.5,L112
+L114.wav,USA,curious,What if we split it?,2.5,L114
+L117.wav,USA,curious,We have a customer?,2.5,L117
+L119.wav,USA,shocked,That one's on the house.,2.542,L119
+L122.wav,USA,curious,What about my other ninety-nine machines?,2.542,L122
+L124.wav,USA,curious,Isn't return shipping expensive?,2.542,L124
+L126.wav,USA,playful,There's one leaving right now.,2.542,L126
+L129.wav,USA,curious,Ready for the first real test?,2.417,L129
+L130.wav,USA,shocked,It's beautiful.,2.375,L130
+L132.wav,USA,playful,A dollar each. As agreed.,2.417,L132
+L134.wav,USA,playful,Finally got his toast.,2.375,L134
+L136.wav,USA,dry,I sent it to the bank.,2.375,L136
+L138.wav,USA,dry,The bank approved my loan.,2.417,L138
+L139.wav,USA,dry,They want their dough back.,2.375,L139
