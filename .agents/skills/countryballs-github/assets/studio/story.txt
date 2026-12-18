@@ -1,0 +1,182 @@
+# North | America's garage has moved | UC
+3 U! pair house Canada, somebody stole my garage.
+3 C? solo empty Are you standing in it?
+3 U- duo misplaced My map says it's in the ocean.
+2 .~ item misplaced
+3 C- pair empty Is your car wet?
+3 U? solo empty Does coffee count?
+2 .~ item tea
+3 C? duo routes Which part of the map moved?
+3 U- duo misplaced The little picture of my garage.
+3 C+ pair house Your actual garage seems fine.
+2 .~ item stock
+3 U! solo empty Then where are my souvenir mugs?
+3 C- duo crate Still in my garage.
+3 U+ pair satellite Get me the satellites.
+# North | A very one-sided phone call | CU
+3 U! duo phone Hello? Space?
+2 .~ item satellite
+3 C- pair signal They're broadcasting signals.
+3 U? solo empty Why aren't they answering?
+3 C+ duo satellite Your GPS receiver listens to them.
+3 C- pair empty It's not a two-way call.
+2 .~ item signal
+3 U? duo phone How do they know where I am?
+3 C+ solo empty Your receiver does the calculating.
+3 U- duo snowphone This thing? It barely holds a charge.
+2 .~ item battery
+3 C+ pair clock It starts with time.
+3 U? solo empty How much time?
+3 C- duo watch Less than this conversation.
+# Britain | Britain lends America a clock | BU
+3 B+ pair watch Imagine a signal leaves at noon.
+3 U? duo clock Is it running late?
+3 B- duo satellite It travels at the speed of light.
+2 .~ item beam
+3 B+ pair clock The travel time tells us about distance.
+3 U+ solo empty So one satellite finds me.
+3 B- duo plan It gives you a distance estimate.
+3 U? pair empty Isn't that enough?
+2 .~ item compass
+3 B- solo empty I'm ten miles from you.
+3 U? duo routes Which direction?
+3 B+ pair empty Exactly.
+2 .~ item satellite
+3 U- solo empty You enjoyed that.
+# Berlin | Four clocks and a phone | GU
+3 G+ duo satellite Let's bring in more satellites.
+3 U? pair routes Two?
+3 G- solo empty Keep going.
+2 .~ item satellite
+3 G+ duo four Four or more for a typical fix.
+3 U? pair clock Why the extra one?
+3 G- duo watch Your phone's clock isn't perfectly synchronized.
+3 G+ duo gears We solve for the time difference too.
+2 .~ item clock
+3 U! pair empty My phone's doing math behind my back.
+3 G- solo empty It is a computer.
+3 U? duo misplaced Can it tell me where I parked?
+3 G? pair empty Did you save the parking location?
+3 U- solo empty Let's change the subject.
+# Tokyo | A city full of mirrors | JU
+3 J? pair signal Can you see much sky?
+3 U- solo empty I can see a lot of buildings.
+3 J- duo satellite Those can block signals.
+2 .~ item offline
+3 J+ pair bounce Signals can also bounce off buildings.
+3 U? solo empty Like an echo?
+2 .~ item echo
+3 J+ duo bounce The reflected path is longer.
+3 U- pair clock So the receiver can misjudge distance.
+3 J+ solo empty That's called multipath.
+3 U? duo plan What should I try?
+3 J- pair sun Find a clear patch of sky.
+2 .~ item sun
+3 U+ solo empty I know a guy.
+# Sydney | An excellent patch of sky | AU
+3 A+ pair sun You wanted sky?
+3 U! duo sun Less sun would be fine.
+3 A? duo snowphone Does the position move outside?
+2 .~ item signal
+3 U+ pair misplaced My location dot is steady now.
+3 A? solo empty Where is the garage icon?
+2 .~ item misplaced
+3 U- duo shark Right behind a familiar shark.
+3 A? pair empty And where are you?
+3 U- solo empty In my driveway.
+3 A- duo plan That's two different markers.
+2 .~ item routes
+3 U! pair empty I may have called the wrong department.
+3 A+ duo phone Tell the shark I said hi.
+# Paris | The dot and the drawing | FU
+3 F+ duo pencil I'm drawing a map of your street.
+3 U? pair house Where's the garage?
+3 F+ solo empty Right here.
+2 .~ item house
+3 F- duo misplaced Now I draw it over there.
+2 .~ item misplaced
+3 U! pair empty You moved my garage!
+3 F- solo empty Did the building move?
+3 U- duo house No.
+3 F+ duo plan Location and map data are different.
+3 U? pair empty Can the hardware be right?
+3 F+ duo error Even when the map is wrong.
+2 .~ item phone
+3 U- solo empty I owe space an apology.
+# Mumbai | A map without the internet | IU
+3 I? pair snowphone Have you downloaded a local map?
+3 U+ solo empty I saved it yesterday.
+3 I+ duo cable Let's disconnect mobile data.
+2 .~ item cable
+3 U! duo offline No connection.
+3 I? pair misplaced Can you still see the saved streets?
+3 U+ solo empty Yep. And the dot moves.
+3 I- duo satellite GPS signals still reach the receiver.
+3 I- pair signal Live traffic may need a connection.
+2 .~ item detour
+3 U? duo misplaced Why's the garage still at sea?
+3 I- solo empty You saved the same wrong map.
+2 .~ item error
+3 U- pair empty At least it's consistent.
+# Moscow | What else uses the time | RU
+3 R? pair phone Did you file that map correction?
+3 U- solo empty After I finish complaining.
+3 R- duo clock Precise timing does more than navigation.
+3 U? pair watch Who else wants it?
+2 .~ item signal
+3 R+ duo signal Communications networks use timing.
+3 R- duo plug Power grids use it too.
+3 U? pair empty Could we move my meeting back?
+3 R- solo empty That's a calendar problem.
+2 .~ item calendar
+3 U! duo calendar My meeting started ten minutes ago!
+3 R? pair phone Where are you meeting?
+3 U- solo empty The garage.
+2 .~ item shark
+3 R+ duo boat Take a towel.
+# North | The last person to edit the map | CU
+3 C+ pair forms I found the change history.
+3 U? duo clock When did the address move?
+3 C- duo calendar Last Tuesday.
+3 U! solo empty Who did it?
+2 .~ item envelope
+3 C? pair pencil Recognize that signature?
+3 U- solo empty That's not legally binding.
+3 C+ duo phone You saved a pin during a call.
+3 U? pair empty Which call?
+2 .~ item shark
+3 C- duo pizza Somebody wanted a pizza delivered.
+3 U! solo empty I named that pin home?
+3 C- pair forms You named it garage.
+3 U- duo empty That's worse.
+# North | A small correction | UC
+3 U+ pair plan New plan. Delete the wrong pin.
+2 .~ item eraser
+3 C- duo house Stand beside the actual garage.
+3 U+ duo rightpin Clear sky. Stable location.
+2 .~ item paid
+3 C? pair snowphone What did you save it as?
+3 U+ solo empty Garage. Real one. Definitely dry.
+3 C- duo savedpin Let's test it.
+2 .~ item house
+3 U! pair empty We made it!
+3 C- solo empty We walked six feet.
+3 U+ duo satellite Thank you, space.
+2 .~ item phone
+3 C? pair empty Who's calling now?
+# Rome | A delivery for the ocean | TU
+3 T! pair pizza You changed my delivery address.
+3 U? solo empty How did you get my private pin?
+3 T- duo phone You texted it to me.
+2 .~ item forms
+3 U- pair empty Right. Long week.
+3 T? duo pizza Who gets the anchovy special?
+3 U+ duo shark Our friend in the Atlantic.
+3 T- pair boat I just got back.
+2 .~ item clock
+3 U? solo empty Could you make one last trip?
+3 T+ duo fee For a delivery fee.
+3 U? pair coins How much?
+2 .~ item million
+3 T- duo million A million. In real money.
+3 U- solo empty I'll pick it up.

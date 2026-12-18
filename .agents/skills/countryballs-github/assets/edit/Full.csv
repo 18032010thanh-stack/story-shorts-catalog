@@ -1,0 +1,136 @@
+﻿clip_id,in,out,in_frame,out_frame,seconds,speaker,delivery,text
+L001,00:00.125,00:02.875,3,69,2.75,USA,shocked,"Canada, somebody stole my garage."
+L002,00:03.208,00:05.958,77,143,2.75,Canada,curious,Are you standing in it?
+L003,00:06.292,00:09.042,151,217,2.75,USA,dry,My map says it's in the ocean.
+L004,00:11.417,00:14.167,274,340,2.75,Canada,dry,Is your car wet?
+L005,00:14.500,00:17.208,348,413,2.708,USA,curious,Does coffee count?
+L006,00:19.625,00:22.375,471,537,2.75,Canada,curious,Which part of the map moved?
+L007,00:22.708,00:25.417,545,610,2.708,USA,dry,The little picture of my garage.
+L008,00:25.750,00:28.500,618,684,2.75,Canada,playful,Your actual garage seems fine.
+L009,00:30.875,00:33.625,741,807,2.75,USA,shocked,Then where are my souvenir mugs?
+L010,00:33.958,00:36.708,815,881,2.75,Canada,dry,Still in my garage.
+L011,00:37.042,00:39.792,889,955,2.75,USA,playful,Get me the satellites.
+L012,00:40.125,00:42.875,963,1029,2.75,USA,shocked,Hello? Space?
+L013,00:45.250,00:48.000,1086,1152,2.75,Canada,dry,They're broadcasting signals.
+L014,00:48.333,00:51.083,1160,1226,2.75,USA,curious,Why aren't they answering?
+L015,00:51.417,00:54.167,1234,1300,2.75,Canada,playful,Your GPS receiver listens to them.
+L016,00:54.500,00:57.208,1308,1373,2.708,Canada,dry,It's not a two-way call.
+L017,00:59.625,01:02.375,1431,1497,2.75,USA,curious,How do they know where I am?
+L018,01:02.708,01:05.417,1505,1570,2.708,Canada,playful,Your receiver does the calculating.
+L019,01:05.750,01:08.500,1578,1644,2.75,USA,dry,This thing? It barely holds a charge.
+L020,01:10.875,01:13.625,1701,1767,2.75,Canada,playful,It starts with time.
+L021,01:13.958,01:16.708,1775,1841,2.75,USA,curious,How much time?
+L022,01:17.042,01:19.792,1849,1915,2.75,Canada,dry,Less than this conversation.
+L023,01:20.125,01:22.875,1923,1989,2.75,Britain,playful,Imagine a signal leaves at noon.
+L024,01:23.208,01:25.958,1997,2063,2.75,USA,curious,Is it running late?
+L025,01:26.292,01:29.042,2071,2137,2.75,Britain,dry,It travels at the speed of light.
+L026,01:31.417,01:34.167,2194,2260,2.75,Britain,playful,The travel time tells us about distance.
+L027,01:34.500,01:37.208,2268,2333,2.708,USA,playful,So one satellite finds me.
+L028,01:37.542,01:40.292,2341,2407,2.75,Britain,dry,It gives you a distance estimate.
+L029,01:40.625,01:43.375,2415,2481,2.75,USA,curious,Isn't that enough?
+L030,01:45.750,01:48.500,2538,2604,2.75,Britain,dry,I'm ten miles from you.
+L031,01:48.833,01:51.583,2612,2678,2.75,USA,curious,Which direction?
+L032,01:51.917,01:54.667,2686,2752,2.75,Britain,playful,Exactly.
+L033,01:57.042,01:59.792,2809,2875,2.75,USA,dry,You enjoyed that.
+L034,02:00.125,02:02.792,2883,2947,2.667,Germany,playful,Let's bring in more satellites.
+L035,02:03.125,02:05.792,2955,3019,2.667,USA,curious,Two?
+L036,02:06.125,02:08.792,3027,3091,2.667,Germany,dry,Keep going.
+L037,02:11.125,02:13.792,3147,3211,2.667,Germany,playful,Four or more for a typical fix.
+L038,02:14.125,02:16.792,3219,3283,2.667,USA,curious,Why the extra one?
+L039,02:17.125,02:19.792,3291,3355,2.667,Germany,dry,Your phone's clock isn't perfectly synchronized.
+L040,02:20.125,02:22.792,3363,3427,2.667,Germany,playful,We solve for the time difference too.
+L041,02:25.125,02:27.792,3483,3547,2.667,USA,shocked,My phone's doing math behind my back.
+L042,02:28.125,02:30.792,3555,3619,2.667,Germany,dry,It is a computer.
+L043,02:31.125,02:33.792,3627,3691,2.667,USA,curious,Can it tell me where I parked?
+L044,02:34.125,02:36.792,3699,3763,2.667,Germany,curious,Did you save the parking location?
+L045,02:37.125,02:39.792,3771,3835,2.667,USA,dry,Let's change the subject.
+L046,02:40.125,02:42.875,3843,3909,2.75,Japan,curious,Can you see much sky?
+L047,02:43.208,02:45.958,3917,3983,2.75,USA,dry,I can see a lot of buildings.
+L048,02:46.292,02:49.042,3991,4057,2.75,Japan,dry,Those can block signals.
+L049,02:51.417,02:54.167,4114,4180,2.75,Japan,playful,Signals can also bounce off buildings.
+L050,02:54.500,02:57.208,4188,4253,2.708,USA,curious,Like an echo?
+L051,02:59.625,03:02.375,4311,4377,2.75,Japan,playful,The reflected path is longer.
+L052,03:02.708,03:05.417,4385,4450,2.708,USA,dry,So the receiver can misjudge distance.
+L053,03:05.750,03:08.500,4458,4524,2.75,Japan,playful,That's called multipath.
+L054,03:08.833,03:11.583,4532,4598,2.75,USA,curious,What should I try?
+L055,03:11.917,03:14.667,4606,4672,2.75,Japan,dry,Find a clear patch of sky.
+L056,03:17.042,03:19.792,4729,4795,2.75,USA,playful,I know a guy.
+L057,03:20.125,03:22.875,4803,4869,2.75,Australia,playful,You wanted sky?
+L058,03:23.208,03:25.958,4877,4943,2.75,USA,shocked,Less sun would be fine.
+L059,03:26.292,03:29.042,4951,5017,2.75,Australia,curious,Does the position move outside?
+L060,03:31.417,03:34.167,5074,5140,2.75,USA,playful,My location dot is steady now.
+L061,03:34.500,03:37.208,5148,5213,2.708,Australia,curious,Where is the garage icon?
+L062,03:39.625,03:42.375,5271,5337,2.75,USA,dry,Right behind a familiar shark.
+L063,03:42.708,03:45.417,5345,5410,2.708,Australia,curious,And where are you?
+L064,03:45.750,03:48.500,5418,5484,2.75,USA,dry,In my driveway.
+L065,03:48.833,03:51.583,5492,5558,2.75,Australia,dry,That's two different markers.
+L066,03:53.958,03:56.708,5615,5681,2.75,USA,shocked,I may have called the wrong department.
+L067,03:57.042,03:59.792,5689,5755,2.75,Australia,playful,Tell the shark I said hi.
+L068,04:00.125,04:02.875,5763,5829,2.75,France,playful,I'm drawing a map of your street.
+L069,04:03.208,04:05.958,5837,5903,2.75,USA,curious,Where's the garage?
+L070,04:06.292,04:09.042,5911,5977,2.75,France,playful,Right here.
+L071,04:11.417,04:14.167,6034,6100,2.75,France,dry,Now I draw it over there.
+L072,04:16.542,04:19.292,6157,6223,2.75,USA,shocked,You moved my garage!
+L073,04:19.625,04:22.375,6231,6297,2.75,France,dry,Did the building move?
+L074,04:22.708,04:25.417,6305,6370,2.708,USA,dry,No.
+L075,04:25.750,04:28.500,6378,6444,2.75,France,playful,Location and map data are different.
+L076,04:28.833,04:31.583,6452,6518,2.75,USA,curious,Can the hardware be right?
+L077,04:31.917,04:34.667,6526,6592,2.75,France,playful,Even when the map is wrong.
+L078,04:37.042,04:39.792,6649,6715,2.75,USA,dry,I owe space an apology.
+L079,04:40.125,04:42.875,6723,6789,2.75,India,curious,Have you downloaded a local map?
+L080,04:43.208,04:45.958,6797,6863,2.75,USA,playful,I saved it yesterday.
+L081,04:46.292,04:49.042,6871,6937,2.75,India,playful,Let's disconnect mobile data.
+L082,04:51.417,04:54.167,6994,7060,2.75,USA,shocked,No connection.
+L083,04:54.500,04:57.208,7068,7133,2.708,India,curious,Can you still see the saved streets?
+L084,04:57.542,05:00.292,7141,7207,2.75,USA,playful,Yep. And the dot moves.
+L085,05:00.625,05:03.375,7215,7281,2.75,India,dry,GPS signals still reach the receiver.
+L086,05:03.708,05:06.458,7289,7355,2.75,India,dry,Live traffic may need a connection.
+L087,05:08.833,05:11.583,7412,7478,2.75,USA,curious,Why's the garage still at sea?
+L088,05:11.917,05:14.667,7486,7552,2.75,India,dry,You saved the same wrong map.
+L089,05:17.042,05:19.792,7609,7675,2.75,USA,dry,At least it's consistent.
+L090,05:20.125,05:22.667,7683,7744,2.542,Russia,curious,Did you file that map correction?
+L091,05:23.000,05:25.500,7752,7812,2.5,USA,dry,After I finish complaining.
+L092,05:25.833,05:28.375,7820,7881,2.542,Russia,dry,Precise timing does more than navigation.
+L093,05:28.708,05:31.208,7889,7949,2.5,USA,curious,Who else wants it?
+L094,05:33.458,05:36.000,8003,8064,2.542,Russia,playful,Communications networks use timing.
+L095,05:36.333,05:38.833,8072,8132,2.5,Russia,dry,Power grids use it too.
+L096,05:39.167,05:41.708,8140,8201,2.542,USA,curious,Could we move my meeting back?
+L097,05:42.042,05:44.542,8209,8269,2.5,Russia,dry,That's a calendar problem.
+L098,05:46.792,05:49.333,8323,8384,2.542,USA,shocked,My meeting started ten minutes ago!
+L099,05:49.667,05:52.167,8392,8452,2.5,Russia,curious,Where are you meeting?
+L100,05:52.500,05:55.042,8460,8521,2.542,USA,dry,The garage.
+L101,05:57.250,05:59.792,8574,8635,2.542,Russia,playful,Take a towel.
+L102,06:00.125,06:02.792,8643,8707,2.667,Canada,playful,I found the change history.
+L103,06:03.125,06:05.792,8715,8779,2.667,USA,curious,When did the address move?
+L104,06:06.125,06:08.792,8787,8851,2.667,Canada,dry,Last Tuesday.
+L105,06:09.125,06:11.792,8859,8923,2.667,USA,shocked,Who did it?
+L106,06:14.125,06:16.792,8979,9043,2.667,Canada,curious,Recognize that signature?
+L107,06:17.125,06:19.792,9051,9115,2.667,USA,dry,That's not legally binding.
+L108,06:20.125,06:22.792,9123,9187,2.667,Canada,playful,You saved a pin during a call.
+L109,06:23.125,06:25.792,9195,9259,2.667,USA,curious,Which call?
+L110,06:28.125,06:30.792,9315,9379,2.667,Canada,dry,Somebody wanted a pizza delivered.
+L111,06:31.125,06:33.792,9387,9451,2.667,USA,shocked,I named that pin home?
+L112,06:34.125,06:36.792,9459,9523,2.667,Canada,dry,You named it garage.
+L113,06:37.125,06:39.792,9531,9595,2.667,USA,dry,That's worse.
+L114,06:40.125,06:42.958,9603,9671,2.833,USA,playful,New plan. Delete the wrong pin.
+L115,06:45.375,06:48.208,9729,9797,2.833,Canada,dry,Stand beside the actual garage.
+L116,06:48.542,06:51.375,9805,9873,2.833,USA,playful,Clear sky. Stable location.
+L117,06:53.792,06:56.625,9931,9999,2.833,Canada,curious,What did you save it as?
+L118,06:56.958,06:59.792,10007,10075,2.833,USA,playful,Garage. Real one. Definitely dry.
+L119,07:00.125,07:02.958,10083,10151,2.833,Canada,dry,Let's test it.
+L120,07:05.375,07:08.208,10209,10277,2.833,USA,shocked,We made it!
+L121,07:08.542,07:11.375,10285,10353,2.833,Canada,dry,We walked six feet.
+L122,07:11.708,07:14.542,10361,10429,2.833,USA,playful,"Thank you, space."
+L123,07:16.958,07:19.792,10487,10555,2.833,Canada,curious,Who's calling now?
+L124,07:20.125,07:22.667,10563,10624,2.542,Italy,shocked,You changed my delivery address.
+L125,07:23.000,07:25.500,10632,10692,2.5,USA,curious,How did you get my private pin?
+L126,07:25.833,07:28.375,10700,10761,2.542,Italy,dry,You texted it to me.
+L127,07:30.583,07:33.125,10814,10875,2.542,USA,dry,Right. Long week.
+L128,07:33.458,07:36.000,10883,10944,2.542,Italy,curious,Who gets the anchovy special?
+L129,07:36.333,07:38.833,10952,11012,2.5,USA,playful,Our friend in the Atlantic.
+L130,07:39.167,07:41.708,11020,11081,2.542,Italy,dry,I just got back.
+L131,07:43.917,07:46.458,11134,11195,2.542,USA,curious,Could you make one last trip?
+L132,07:46.792,07:49.333,11203,11264,2.542,Italy,playful,For a delivery fee.
+L133,07:49.667,07:52.167,11272,11332,2.5,USA,curious,How much?
+L134,07:54.417,07:56.917,11386,11446,2.5,Italy,dry,A million. In real money.
+L135,07:57.250,07:59.792,11454,11515,2.542,USA,dry,I'll pick it up.
