@@ -108,6 +108,8 @@ def sound(i,q):
  if v!='item' and m in ('!','+','?'):
   swoosh(a+.09,.27,.048)
   pop(a+.535,175,.066)
+ if n=='standdown' or q.get('hand')=='lowergun':
+  swoosh(a+.42*d,.34,.072);whack(a+.78*d,.064)
  if n in ('bell','chime'):
   for offset in ([.16,.38] if n=='chime' else [.27]):
    for h,vol in [(72,.102),(84,.043),(91,.026)]:note(a+d*offset,h,vol,1.2,.07,'bell',False)

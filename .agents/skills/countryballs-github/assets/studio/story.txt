@@ -7,17 +7,17 @@
 3 C? duo second And the second?
 3 U! pair second Four twenty-three. Same harbor.
 3 C- solo clock Eleven minutes. That's oddly punctual.
-3 U! duo siren Half the world just joined in.
+3 U! duo siren@rifle Half the world just joined in.
 3 C? pair live Have you watched both tapes?
 3 U- duo live I saw the second one live.
 3 C? solo ferry Then who's driving that yellow ferry?
 2 .~ item ferry
 3 U- pair sos Nobody. They abandoned it at dawn.
 # Berlin | The wrong ringtone | GP
-3 G! pair siren Close the station. Another raid!
+3 G! duo siren@rifle Close the station. Another raid!
 2 .~ item siren
 3 P! duo train The last train's still boarding.
-3 G? solo clock How many people?
+3 G? solo clock@rifle How many people?
 3 P- pair cello Six hundred. Plus a cello.
 3 G- duo hotline Give me the emergency line.
 2 .~ item dead
@@ -29,13 +29,13 @@
 3 G+ pair lamps He just blinked back.
 2 .~ item nighttrain
 # Moscow | Three red dots | RX
-3 R! duo radar Three more flashes over the bay.
+3 R! duo radar@rifle Three more flashes over the bay.
 3 X? pair ghost How fast are they moving?
 2 .~ item ghost
 3 R? solo radar They're standing still.
 3 X- duo clock Excellent. Stationary panic.
-3 R! pair attack Our port's already burning.
-3 X- solo darkcity Mine too. I want answers.
+3 R! duo attack@rifle Our port's already burning.
+3 X- solo darkcity@rifle Mine too. I want answers.
 3 R? duo satellite Can your satellite see the water?
 2 .~ item satellite
 3 X! pair ferry There's a ferry in the smoke.
@@ -105,9 +105,9 @@
 3 C- duo attack Somebody did. Those fires are real.
 # Beijing | The first honest answer | XR
 3 X! duo replay Withdraw that second alert.
-3 R- pair siren The alert's gone. The war isn't.
-3 X? solo first Who fired at four twelve?
-3 R- duo radar I thought you knew.
+3 R- duo siren@rifle The alert's gone. The war isn't.
+3 X? solo first@rifle Who fired at four twelve?
+3 R- duo radar@rifle I thought you knew.
 2 .~ item radar
 3 X- pair hotline I told everyone I knew.
 3 R? solo clock Before you checked?
@@ -115,7 +115,7 @@
 3 R- pair dead So did I.
 2 .~ item darkcity
 3 X? solo ferry Can we agree on one thing?
-3 R- duo sos Get the passengers out.
+3 R- duo sos@lowergun Get the passengers out.
 3 X! pair hotline I'll ask for a pause.
 3 R- solo clock Ask quickly.
 # Berlin | A timetable for peace | GP
@@ -139,7 +139,7 @@
 3 U- duo second The second. I was wrong.
 2 .~ item replay
 3 R- pair radar My screen showed it too.
-3 U? solo clock Eleven minutes without shooting?
+3 U? solo clock@lowergun Eleven minutes without shooting?
 3 R- duo ferry Just around the ferry?
 3 U! pair world Everywhere. Nobody understands your map.
 2 .~ item world
@@ -172,7 +172,8 @@
 2 .~ item lamps
 3 J- duo ferry Look. She's turning toward them.
 2 .~ item bell
-3 X! pair clear The sky just went quiet.
+3 X! duo clear@lowergun The sky just went quiet.
+2 .~ item standdown
 2 .~ item rescue
 3 J+ duo safe Forty-two people off. Count again.
 3 X+ solo cello Forty-two. Plus a cello.

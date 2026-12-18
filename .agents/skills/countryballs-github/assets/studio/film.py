@@ -186,6 +186,23 @@ def alarm(x,y,side,z=1):
  for i in range(3):
   push(x,y,z,side*(i*30-47)+(180 if side<0 else 0))
   shape2([(0,0),(30,-7),(32,6)],'fff8c5',2);end()
+def rifle():
+ # Chunky cartoon silhouette. Local origin is the glove socket.
+ shape2([(-83,-14),(-47,-12),(-31,-7),(-30,7),(-56,13),(-79,24)],'bc5d2b',5)
+ boxy(-88,-17,-78,26,4,'41415a')
+ line((-70,-6),(-53,-5),'ffb962',4)
+ shape2([(-30,5),(-11,6),(-22,38),(-41,34)],'8b452d')
+ shape2([(7,7),(30,7),(41,39),(18,43)],'3e4763')
+ boxy(31,-12,102,1,4,'535e75')
+ boxy(89,-17,105,6,4,'33374c')
+ boxy(-43,-20,35,12,5,'39415b')
+ boxy(25,-17,64,7,4,'c0682a')
+ line((31,-10),(56,-10),'ffc175',4)
+ line((-36,-12),(14,-12),'9aafd0',4)
+ for x in [-26,10]:boxy(x,-30,x+7,-19,2,'525d71',3)
+ boxy(-34,-40,23,-27,5,'414a62')
+ boxy(14,-44,30,-23,4,'303449')
+ line((26,-39),(26,-29),'5cdaee',3)
 def actor(c,x,y,r,side,mood,t,d,talk=False,acc='',phase=0):
  # A single ballistic arc, then a smaller recoil. The map never follows the airborne body.
  beat=clip((d-.045)/.52)
@@ -282,7 +299,11 @@ def actor(c,x,y,r,side,mood,t,d,talk=False,acc='',phase=0):
   lead=hand==side
   wave=(6+9*e)*sin(6*t+hand)
   up=(32*e+27*lift if lead else 15*lift+7*e) if talk else 0
-  push(hand*(96+4*lift+3*e),27+wave-up,1,hand*(10-25*e))
+  if lead and acc in ('rifle','lowergun'):
+   down=zoom(d/length,.31,.78) if acc=='lowergun' else 0
+   push(hand*92,42+3*sin(6*t)-8*lift+12*down)
+   push();g.scale(hand,1);g.rotate(-39-9*lift+72*down);g.scale(.89,.89);rifle();end()
+  else:push(hand*(96+4*lift+3*e),27+wave-up,1,hand*(10-25*e))
   oval(0,4,24,22,'431d1528')
   oval(0,0,23,22,rad(-7,-9,32,W,'f2f7ff','abc2e5'))
   oval(0,0,23,22,K,4.2);oval(-7,-9,8,5,W)
@@ -1038,7 +1059,11 @@ def ferry(t,light=False):
    path(P().moveTo(x-15,y).quadTo(x,y+12,x+15,y),'6deeff',5)
 def war(n,t,p):
  mint='55ffbc';hot='ff5035'
- if n in ('war','attack','darkcity','sunrise'):
+ if n=='standdown':
+  shadow(0,64,99)
+  push(-5,36*sm(p),1,-31+31*sm(p));rifle();end()
+  push(29,-8-72*sm(p),.16+.48*sm(p),-14);war('dove',t,p);end()
+ elif n in ('war','attack','darkcity','sunrise'):
   push();g.clipRRect(s.RRect.MakeRectXY(R(-120,-85,120,85),12,12),doAntiAlias=True)
   dawn=n=='sunrise'
   rec(-121,-86,121,86,0,lin((0,-85),(0,85),'0857aa' if dawn else '191536','ffb45b' if dawn else 'a6314c','ff8038'))
@@ -1325,7 +1350,7 @@ def render(f,q,portrait=False):
  def play(c,x,y,r,side):
   talk=c==who
   quiet=['?','-','+','?','-'][reaction] if mood=='+' else ['?','-','?','!','-'][reaction]
-  actor(c,x,y,r,side,mood if talk else quiet,t,d,talk)
+  actor(c,x,y,r,side,mood if talk else quiet,t,d,talk,q.get("hand","") if talk else "")
  def show(x,y,mag):
   push(x,y+10*sin(3*t),mag*(.915+.085*sm(p)+.13*sin(pi*clip(d/.31))),3*sin(t*2))
   obj(n,t,p);end()
@@ -1355,12 +1380,13 @@ def render(f,q,portrait=False):
   show(960,538,3.8)
  else:
   sign=1 if who==a else -1
-  close=v=='solo'
+  close=v=='solo' and not q.get('hand')
   mag=1.21 if layout[who]<140 else ((1.09 if layout[who]<185 else 1.0) if close else .968)
   x=960-sign*((232 if close else 383)+45*sm(p))
   stage('land'+who,x,628 if layout[who]>180 else 562,z*mag)
   play(who,0,0,layout[who],sign);end()
-  show(960+sign*(399 if close else 388),514+71*sin(k*3.2),1.53 if close else (3.38 if n=="war" else 2.84))
+  if q.get('hand'):show(960+sign*501,467+60*sin(k*3.2),1.88)
+  else:show(960+sign*(399 if close else 388),514+71*sin(k*3.2),1.53 if close else (3.38 if n=="war" else 2.84))
  return surface
 def frames(i,port):
  for q in scenes[i]['shots']:

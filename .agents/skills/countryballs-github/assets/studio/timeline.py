@@ -15,7 +15,8 @@ for line in open('story.txt'):
   scenes.append(dict(loc=loc,title=title,pair=pair,shots=[]))
  else:
   n,actor,view,prop,*words=line.strip().split()
-  scenes[-1]['shots'].append(dict(weight=float(n),actor=actor[0],mood=actor[1],view=view,prop=prop,text=' '.join(words)))
+  prop,_,hand=prop.partition('@')
+  scenes[-1]['shots'].append(dict(hand=hand,weight=float(n),actor=actor[0],mood=actor[1],view=view,prop=prop,text=' '.join(words)))
 for i,sc in enumerate(scenes):
  start=F*(40*i); dur=F*40*(i+1)-start
  weights=sum(q['weight'] for q in sc['shots']);count=0
