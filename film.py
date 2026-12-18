@@ -1022,8 +1022,102 @@ def silicon(n,t,p):
   dot(0,0,84,W);boxy(-67,-33,67,21,19,navy);rec(-53,-23,53,8,13,'20caff')
   for j in range(3):line((-28,37+8*j),(28,37+8*j),'3978ab',3)
 
+def ferry(t,light=False):
+ push(0,3*sin(t*4),1,4*sin(t*3))
+ boxy(-48,-42,53,0,6,'fff9d7')
+ line((-29,-40),(-29,-71),K,5)
+ shape2([(-29,-71),(1,-62),(-29,-54)],'ffdf34',3)
+ for x in range(-37,47,19):boxy(x-6,-32,x+6,-16,2,gold if light else bl,2)
+ shape2([(-83,-6),(90,-6),(66,34),(-57,34)],'ffb524')
+ rec(-54,1,54,26,3,ink);label('FERRY  7',0,21,21)
+ end()
+ for j in range(2):
+  for l in range(-3,4):
+   x=30*l+8*sin(4*t+j);y=36+16*j+4*cos(l+t*4)
+   path(P().moveTo(x-15,y).quadTo(x,y+12,x+15,y),'07387d',10)
+   path(P().moveTo(x-15,y).quadTo(x,y+12,x+15,y),'6deeff',5)
+def war(n,t,p):
+ mint='55ffbc';hot='ff5035'
+ if n in ('war','attack','darkcity','sunrise'):
+  push();g.clipRRect(s.RRect.MakeRectXY(R(-120,-85,120,85),12,12),doAntiAlias=True)
+  dawn=n=='sunrise'
+  rec(-121,-86,121,86,0,lin((0,-85),(0,85),'0857aa' if dawn else '191536','ffb45b' if dawn else 'a6314c','ff8038'))
+  if dawn:disk(33,40-53*sm(p),37,'fff098')
+  if n in ('war','attack'):
+   for j in range(3):
+    u=clip((p-.17*j)/.48);x=-71+69*j
+    disk(x,37,54*sin(pi*u),'ff9014');disk(x,37,44*sin(pi*u),'fff69c')
+    for l in range(8):
+     disk(x+9*sin(j+4*l+t*3),32-u*l*13,17*u+5,'d5413551')
+    for l in range(8):disk(x+53*u*sin(7*l),30-78*u*abs(cos(7*l))+u*u*24,2,gold)
+  for j in range(15):
+   x=-123+17*j;top=6+int(23*sin(j*42))
+   rec(x,top,x+17,90,1,'18162d')
+   for l in range(4):
+    if dawn or p<.31 or (n!='darkcity' and (j+l)%3):rec(x+4,top+6+11*l,x+10,top+11+11*l,0,gold)
+  if n=='war':
+   push(0,-25,1+.09*sm(p),-5)
+   boxy(-110,-42,110,19,3,'bd1231')
+   label('WWIII',0,7,59);boxy(-75,14,75,42,3,ink,2);label('FICTION',0,35,21,gold);end()
+  end();rec(-120,-85,120,85,12,K,5)
+ elif n in ('sos','ferry','safe'):
+  if n=='sos':
+   for j in range(3):disk(0,0,(30+(t*42+j*25)%75),'94ffffde',3)
+  ferry(t,n=='safe')
+  if n!='ferry':
+   push(44,-64,1,-5);boxy(-41,-17,41,17,7,RED if n=='sos' else '00866a');label('SOS' if n=='sos' else 'SAFE',0,9,24);end()
+ elif n in ('radar','ghost','clear'):
+  dot(0,0,90,ink);dot(0,0,79,'003f46',3)
+  for r in (22,47,70):disk(0,0,r,'369c8e',1)
+  for j in range(12):push(0,0,1,j*30);line((0,-78),(0,-68),mint,1);end()
+  for j in range(20):
+   push(0,0,1,t*142-j*2);line((0,0),(0,-73),'265affaa',3);end()
+  for x,y in [(-32,-28),(28,38),(42,-13)][:0 if n=='clear' else 3]:
+   for delta in ([0,11] if n=='ghost' else [0]):
+    disk(x+delta,y,5,gold if delta else hot)
+    disk(x+delta,y,8+5*abs(sin(5*t)),gold if delta else hot,2)
+ elif n in ('hotline','dead','agreed'):
+  for j in range(3):
+   disk(0,0,54+(22*j+40*t)%59,'98fffcd6',3)
+  push(0,0,1,-25+7*sin(33*t) if n=='hotline' else -33)
+  boxy(-82,-18,82,14,15,RED if n!='agreed' else '29cd82')
+  for h in (-1,1):boxy(h*61-24,-16,h*61+24,40,13,RED if n!='agreed' else '29cd82')
+  line((-55,-10),(55,-10),'ffffd2',4);end()
+  if n=='dead':
+   for j in [-1,1]:
+    line((-32,j*32),(32,-j*32),K,16);line((-32,j*32),(32,-j*32),gold,9)
+ elif n in ('first','second','replay','live'):
+  boxy(-112,-70,112,70,11,ink)
+  rec(-102,-60,102,60,5,'152c46')
+  if n in ('replay','live'):
+   push(0,6,.71);ferry(t);end()
+   for y in range(-57,60,6):line((-101,y),(101,y),'32ffffff',1)
+   boxy(-94,-56,-5,-29,4,RED if n=='live' else bl,2)
+   label(n.upper(),-50,-36,17)
+  else:
+   label('04:12' if n=='first' else '04:23',0,5,58,hot if n=='second' else mint)
+   label('UTC',0,38,22)
+  line((-94,51),(92,51),'7491a6',4);disk(-94+186*(1-p if n=='replay' else p),51,5,RED)
+ elif n in ('paperbird','dove'):
+  push(0,-11*sin(6*t),1,7*sin(4*t))
+  shape2([(-99,-8),(96,-34),(-39,46),(-30,10)],'f6fafb')
+  shape2([(-39,46),(-10,15),(96,-34),(-30,10)],'acc7dc')
+  shape2([(-6,7),(-65,-36-33*sin(7*t)),(48,-21)],W)
+  if n=='dove':
+   line((69,-21),(102,5),'0d613d',4)
+   for j in range(3):oval(76+j*9,-20+9*j,6,10,'47d649')
+  end()
+ elif n in ('siren','greenlight'):
+  c=hot if n=='siren' else mint
+  for j in [-1,1]:
+   for h in [-1,0,1]:
+    push(0,0,1,h*24);line((j*67,0),(j*(89+15*sin(t*12)),0),c,8);end()
+  boxy(-54,-66,54,50,43,'8c1c3c' if n=='siren' else '00866a')
+  disk(28*sin(t*10),-12,24,c);oval(27*sin(t*10),-19,12,14,W)
+  boxy(-71,32,71,62,8,ink);line((-50,46),(50,46),c,5)
 def obj(n,t,p):
  from timeline import lib
+ if n in lib["war"].split():return war(n,t,p)
  if n in lib["silicon"].split():return silicon(n,t,p)
  if n in lib["gps"].split():return gps_props(n,t,p)
  if n in lib["customs"].split():return customs(n,t,p)
