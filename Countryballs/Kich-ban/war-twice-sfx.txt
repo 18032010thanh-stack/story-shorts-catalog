@@ -1,0 +1,183 @@
+# North | Two attacks before breakfast | UC
+3 U! duo war World War Three started twice this morning.
+2 .~ item attack
+3 C? pair first When was the first one?
+3 U- solo first Four twelve. The harbor went dark.
+2 .~ item darkcity
+3 C? duo second And the second?
+3 U! pair second Four twenty-three. Same harbor.
+3 C- solo clock Eleven minutes. That's oddly punctual.
+3 U! duo siren@rifle Half the world just joined in.
+3 C? pair live Have you watched both tapes?
+3 U- duo live I saw the second one live.
+3 C? solo ferry Then who's driving that yellow ferry?
+2 .~ item ferry
+3 U- pair sos Nobody. They abandoned it at dawn.
+# Berlin | The wrong ringtone | GP
+3 G! duo siren@rifle Close the station. Another raid!
+2 .~ item siren
+3 P! duo train The last train's still boarding.
+3 G? solo clock@rifle How many people?
+3 P- pair cello Six hundred. Plus a cello.
+3 G- duo hotline Give me the emergency line.
+2 .~ item dead
+3 P? solo dead Is that hold music?
+3 G- pair dead My national anthem. On recorder.
+3 P! duo darkcity There goes the station power.
+3 G! pair battery Bring the platform lamps outside.
+3 P? solo signal Will the driver see them?
+3 G+ pair lamps He just blinked back.
+2 .~ item nighttrain
+# Moscow | Three red dots | RX
+3 R! duo radar@rifle Three more flashes over the bay.
+3 X? pair ghost How fast are they moving?
+2 .~ item ghost
+3 R? solo radar They're standing still.
+3 X- duo clock Excellent. Stationary panic.
+3 R! duo attack@rifle Our port's already burning.
+3 X- solo darkcity@rifle Mine too. I want answers.
+3 R? duo satellite Can your satellite see the water?
+2 .~ item satellite
+3 X! pair ferry There's a ferry in the smoke.
+3 R- solo flagzoom Yellow hull. Bent flagpole.
+3 X? duo second What time did you see it?
+3 R- pair first Four twelve. Why?
+3 X! duo second Mine says four twenty-three.
+# Britain | A witness in the wind | BF
+3 B? pair live Can we enlarge the flag?
+3 F- solo ferry I can enlarge everything except patience.
+2 .~ item live
+3 B! duo flagzoom There. It sticks to the pole.
+3 F? pair replay Run the older recording.
+2 .~ item replay
+3 F- duo flagzoom Same fold. Same little twitch.
+3 B? solo clock Could the wind do that twice?
+3 F- pair satellite With eleven minutes of rehearsal?
+3 B! duo signal I need the original transmission.
+3 F? solo cable From which station?
+3 B- pair world All of them.
+3 F- duo tea I'll make a larger pot.
+2 .~ item tea
+# Tokyo | A name on the deck | JX
+3 J! duo sos I'm getting a call from Seven.
+3 X? pair ferry The abandoned boat?
+3 J- solo hotline Someone's breathing into the radio.
+2 .~ item sos
+3 X! duo signal Put them through.
+3 J- pair hotline They're asking about the night train.
+3 X? solo train Why would a sailor ask that?
+3 J- duo ticket He's holding a train ticket.
+3 X! pair ferry There are passengers aboard?
+2 .~ item ferry
+3 J- solo sos Forty-two. They missed the evacuation.
+3 X? pair radar Can anyone reach them?
+3 J! duo dead Wait. I've lost the signal.
+2 .~ item dead
+# Paris | A very small desk | FS
+3 F! pair hotline We need a neutral switchboard.
+3 S? solo hotline Do I look like furniture?
+3 F- duo cable You're the last working number.
+2 .~ item hotline
+3 S- pair mugs Fine. Nobody shout.
+3 F! duo attack They're fighting across three oceans!
+3 S- pair mugs You lasted four seconds.
+3 F? solo ferry Can you get the ferry back?
+3 S- duo signal Let's try the harbor office.
+2 .~ item signal
+3 F? pair hotline Any luck?
+3 S! solo hotline Yes. Everyone stop talking.
+3 S- duo bell I hear a ship's bell.
+2 .~ item bell
+# North | Count the bells | UC
+3 C! pair bell Listen to the old tape.
+2 .~ item first
+3 U? solo chime Two bells. Then a squeak.
+3 C- duo replay Now play the new one.
+2 .~ item second
+3 U! pair chime Two bells. Same stupid squeak!
+3 C? duo live What does the live boat sound like?
+3 U- solo hotline Hold on. They're calling.
+2 .~ item sos
+3 C? pair signal Well?
+3 U- duo bell One bell. A man coughing.
+3 C! solo replay The second attack was a replay.
+3 U! pair attack We sent planes over a rerun?
+3 C- duo attack Somebody did. Those fires are real.
+# Beijing | The first honest answer | XR
+3 X! duo replay Withdraw that second alert.
+3 R- duo siren@rifle The alert's gone. The war isn't.
+3 X? solo first@rifle Who fired at four twelve?
+3 R- duo radar@rifle I thought you knew.
+2 .~ item radar
+3 X- pair hotline I told everyone I knew.
+3 R? solo clock Before you checked?
+3 X- duo darkcity I needed something to tell people.
+3 R- pair dead So did I.
+2 .~ item darkcity
+3 X? solo ferry Can we agree on one thing?
+3 R- duo sos@lowergun Get the passengers out.
+3 X! pair hotline I'll ask for a pause.
+3 R- solo clock Ask quickly.
+# Berlin | A timetable for peace | GP
+3 P! pair train The train's leaving. Where's the ferry?
+3 G- duo sos Still out there.
+3 P? solo ticket How many seats do we need?
+3 G! pair ferry Forty-two. They found more blankets.
+2 .~ item ticket
+3 P- duo train We have forty-one seats.
+3 G? solo cello And the cello?
+3 P! pair cello It's got its own ticket!
+3 G- duo ticket Can it sit on somebody's lap?
+2 .~ item nighttrain
+3 P+ pair ticket Done. Forty-two.
+3 G? solo clock How long can you wait?
+3 P- duo clock Eleven minutes. Then the bridge closes.
+3 G! pair hotline Tell Switzerland.
+# North | The call nobody wanted | UR
+3 U- solo hotline I had the wrong tape.
+3 R? pair first Which one?
+3 U- duo second The second. I was wrong.
+2 .~ item replay
+3 R- pair radar My screen showed it too.
+3 U? solo clock@lowergun Eleven minutes without shooting?
+3 R- duo ferry Just around the ferry?
+3 U! pair world Everywhere. Nobody understands your map.
+2 .~ item world
+3 R? solo hotline Who calls China?
+3 U- duo dead I tried. Line's busy.
+3 R+ pair hotline That's me. You're on speaker.
+3 U? solo mugs How much did they hear?
+3 R- pair tea Even the map thing.
+# Mumbai | The last signature | IS
+3 I! duo papers The draft has ninety pages!
+3 S- pair paperbird Ninety-one. You missed the appendix.
+3 I? solo clock How long until the train goes?
+3 S! duo pauseclock Under twelve minutes.
+2 .~ item pauseclock
+3 I- pair signed Give me a pen.
+3 S? solo papers What are you crossing out?
+3 I- duo signed Everything after the first sentence.
+3 S? pair clock Everybody stops for eleven minutes?
+3 I- solo ferry Starting when Seven rings that bell.
+2 .~ item bell
+3 S! duo agreed They're all saying yes.
+3 I? pair signal Can the ferry hear us?
+3 S- solo dead That's a different question.
+# Tokyo | One bell | JX
+3 J! pair signal Seven, do you copy?
+2 .~ item dead
+3 X- duo darkcity The harbor's completely dark.
+3 J? solo battery What about those platform lamps?
+3 X! pair lamps The crew left them outside!
+2 .~ item lamps
+3 J- duo ferry Look. She's turning toward them.
+2 .~ item bell
+3 X! duo clear@lowergun The sky just went quiet.
+2 .~ item standdown
+2 .~ item rescue
+3 J+ duo safe Forty-two people off. Count again.
+3 X+ solo cello Forty-two. Plus a cello.
+3 J? pair pauseclock When do we start shooting again?
+3 X- duo hotline I forgot to set the timer.
+3 J+ pair dove Good. They're still talking.
+3 .~ item homeward

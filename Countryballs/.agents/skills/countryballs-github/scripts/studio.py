@@ -42,9 +42,13 @@ def stage(src,wd):
    loc,title,pair=map(str.strip,l[1:].split('|'))
    assert loc in lib['maps'] or loc in 'North Home Merged Britain Sydney Tokyo'.split(),loc
    assert len(pair)==2 and set(pair)<=lib['characters'].keys()
+   assert pair[0]!=pair[1]
    heads.append('%02d:%02d %s'%(*divmod(len(heads)*40,60),title))
   else:
    w,who,v,n,*rest=l.split()
+   n,_,hand=n.partition('@')
+   assert not hand or (v!='item' and hand in ('rifle','lowergun')),(j,l)
+   assert who[0]=='.' or who[0] in pair,(j,l)
    assert float(w)>0 and who[1] in '+-!?~' and n in props,(j,l)
    assert (v=='item' and who=='.~' and not rest) or (v in ('solo','duo','pair') and who[0] in lib['characters'] and rest),(j,l)
  assert len(heads)==12

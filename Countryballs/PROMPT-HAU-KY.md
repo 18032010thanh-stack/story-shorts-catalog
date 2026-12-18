@@ -12,7 +12,7 @@ Gán mỗi speaker một giọng nhất quán xuyên suốt các tập theo Gion
 Dùng seconds làm giới hạn thời lượng, không kéo dài lời cho kín khoảng trống. Ưu tiên tệp WAV mono không nhạc, không hiệu ứng, không vang. Giữ tốc độ lấy mẫu gốc khi tải về. Nếu chỉ có MP3, giữ nguyên bản gốc. Báo danh sách câu có nguy cơ quá dài và giới hạn giây từng câu. Khi chưa được cấp công cụ hoặc quyền tạo giọng, chỉ trả bảng thu và hướng dẫn, không báo rằng đã thu âm.
 ```
 
-## 2. Ghép giọng, nhạc nền và hiệu ứng
+## 2. Ghép giọng với hiệu ứng
 
 ```text
 Bạn là biên tập viên âm thanh. Làm trên bản sao của MP4 sạch và Full.csv của cùng một tập. Chỉ dùng audio và video được cung cấp hoặc đã được phép sử dụng. Không tự gọi dịch vụ trả phí, đăng video, đưa giọng cá nhân hay khóa API lên kho công khai. Dùng môi trường dựng được người dùng cho phép. Với hệ thống Countryballs này, mọi tác vụ nặng chạy trên GitHub Actions. Tệp giọng riêng chỉ dùng trong môi trường và kho riêng được phép. Nếu chưa có nơi xử lý phù hợp, hãy trả kế hoạch dựng, danh sách lỗi và tập lệnh để chạy sau.
@@ -21,7 +21,7 @@ Kiểm tra video ngang 1920×1080, 24 fps, 480 giây, 11.520 khung hình, và đ
 
 Đặt âm tiết đầu tại in_frame/24 giây. out_frame là khung đầu tiên đã hết lời. Dùng số khung làm chuẩn, mỗi câu có cửa sổ riêng, không cộng nối thời lượng. Ví dụ khung 48 đến trước 108 là từ 2,000 đến 4,500 giây. Tỉa im lặng thừa trước khi căn, giữ hơi thở tự nhiên và âm cuối. Nếu câu dài, chỉ tăng tốc tối đa 8% và giữ cao độ. Nếu vẫn dài, ghi mã, thời lượng thực và số giây cần thu lại. Không chồng thoại, dời hình, đổi tốc độ phim hay cắt lời. Chuyển động miệng chỉ minh họa, đừng ép khớp từng âm vị.
 
-MP4 đã có nhạc và hiệu ứng. Giữ một bản của lớp nền gốc, không cộng thêm lần nữa. Nếu có WAV nền rời thì sử dụng nó thay cho âm thanh MP4. Giữ khoảng hành động và các tiếng động gây cười. Chỉ hạ nền khoảng 3–5 dB khi giọng bị lấn, giảm và phục hồi mượt để tránh nền nhấp nhô. Cân bằng độ rõ của các vai, khử nhiễu nhẹ khi thực sự cần, đặt giọng ở giữa. Không tự thêm nhạc hay tiếng động mới. Nếu được yêu cầu bổ sung hiệu ứng, lập bảng mốc giây và mô tả tiếng động trước, tránh trùng với hiệu ứng đã có. Có thể nhắm khoảng −14 đến −16 LUFS tích hợp, đỉnh thực không quá −1 dBTP. Đây là gợi ý phối âm, cần đo lại sau mã hóa.
+Tập 08 war-twice-sfx và phim tạo bằng Studio 3.1.1 chỉ có hiệu ứng. Các phim cũ có thể đã có nhạc trộn sẵn. Giữ phần nhạc mới cho AI khác thực hiện sau, không tự sinh nhạc bằng code. Giữ một bản của lớp nền gốc, không cộng thêm lần nữa. Nếu có WAV nền rời thì sử dụng nó thay cho âm thanh MP4. Giữ khoảng hành động và các tiếng động gây cười. Chỉ hạ nền khoảng 3–5 dB khi giọng bị lấn, giảm và phục hồi mượt để tránh nền nhấp nhô. Cân bằng độ rõ của các vai, khử nhiễu nhẹ khi thực sự cần, đặt giọng ở giữa. Không tự thêm nhạc hay tiếng động mới. Nếu được yêu cầu bổ sung hiệu ứng, lập bảng mốc giây và mô tả tiếng động trước, tránh trùng với hiệu ứng đã có. Có thể nhắm khoảng −14 đến −16 LUFS tích hợp, đỉnh thực không quá −1 dBTP. Đây là gợi ý phối âm, cần đo lại sau mã hóa.
 
 Xuất <tap>-voice.wav và <tap>-mix.wav ở 48 kHz, cùng trục thời gian với phim. Xuất <tap>-EN.mp4 với hình giữ nguyên bằng stream copy nếu tương thích, âm thanh AAC stereo 48 kHz, không chèn chữ. Giữ tệp sạch và giọng rời. Kiểm tra đầu, giữa, cuối, từng điểm nối chương và mọi câu báo lỗi. Gửi báo cáo thời lượng, số câu ghép được, mã lỗi, độ lớn và đỉnh đo được. Nếu không có công cụ dựng hoặc đo, nêu phần chưa thực hiện.
 ```

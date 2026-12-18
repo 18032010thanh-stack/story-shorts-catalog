@@ -56,6 +56,14 @@
     "commit": "c1ae986f05b7e39480b6980a4bbe56cddab38b91"
   },
   {
+    "slug": "war-twice-sfx",
+    "mp4": "war-twice-sfx.mp4",
+    "tag": "war-twice-sfx",
+    "sha256": "c84c94347ef3ea2062e30a921a8ae4808754c17394a180e18bf287ad5f08c988",
+    "cues": 137,
+    "commit": "ba61bacab565c096ff65637e8a3a9eb821aae646"
+  },
+  {
     "slug": "midnight-glitch",
     "mp4": "midnight-glitch.mp4",
     "tag": "midnight-glitch",

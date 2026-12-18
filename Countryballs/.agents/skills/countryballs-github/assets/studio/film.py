@@ -186,15 +186,46 @@ def alarm(x,y,side,z=1):
  for i in range(3):
   push(x,y,z,side*(i*30-47)+(180 if side<0 else 0))
   shape2([(0,0),(30,-7),(32,6)],'fff8c5',2);end()
+def rifle():
+ # Chunky cartoon silhouette. Local origin is the glove socket.
+ shape2([(-83,-14),(-47,-12),(-31,-7),(-30,7),(-56,13),(-79,24)],'bc5d2b',5)
+ boxy(-88,-17,-78,26,4,'41415a')
+ line((-70,-6),(-53,-5),'ffb962',4)
+ shape2([(-30,5),(-11,6),(-22,38),(-41,34)],'8b452d')
+ shape2([(7,7),(30,7),(41,39),(18,43)],'3e4763')
+ boxy(31,-12,102,1,4,'535e75')
+ boxy(89,-17,105,6,4,'33374c')
+ boxy(-43,-20,35,12,5,'39415b')
+ boxy(25,-17,64,7,4,'c0682a')
+ line((31,-10),(56,-10),'ffc175',4)
+ line((-36,-12),(14,-12),'9aafd0',4)
+ for x in [-26,10]:boxy(x,-30,x+7,-19,2,'525d71',3)
+ boxy(-34,-40,23,-27,5,'414a62')
+ boxy(14,-44,30,-23,4,'303449')
+ line((26,-39),(26,-29),'5cdaee',3)
 def actor(c,x,y,r,side,mood,t,d,talk=False,acc='',phase=0):
- h=sin(pi*clip((d-.02)/.42)) if talk else 0
+ # A single ballistic arc, then a smaller recoil. The map never follows the airborne body.
+ beat=clip((d-.045)/.52)
+ bounce=clip((d-.565)/.243)
+ h=(4*beat*(1-beat)+.235*4*bounce*(1-bounce)) if talk else 0
+ strength={'!':1.,'?':.75,'+':.84,'-':.43}[mood]
+ if talk and length>2.6:
+  u=clip((d-length*.58)/.36)
+  h+=1.22*u*(1-u)
  e=(.15+.85*abs(sin(12.9*d+sin(19*d)))*(.76+.24*cos(5*d)))*zoom(d,.10,.18)*(1-zoom(d,length-.32,length-.17)) if talk else 0
- jump=r*h*(.31 if mood=='!' else .14)
- shadow(x,y+r-1,r)
- sw=.022*sin(t*5+ord(c))+.065*e+.06*h
- tilt=2*sin(t*4+ord(c))+side*(4*e-9*h+(7 if mood=='?' else 0))
+ squash=(exp(-((d-.566)/.063)**2)+.32*exp(-((d-.81)/.04)**2)+.6*exp(-((d-.04)/.037)**2)) if talk else 0
+ lift=h*strength
+ jump=r*.93*lift
+ drift=side*r*.64*lift*(1.35-.7*beat)
+ shadow(x+drift*.26,y+r-1,r*(1-.31*lift))
+ sw=.019*sin(t*5+ord(c))+.063*e+.092*lift-.18*squash
+ tilt=2*sin(t*4+ord(c))+side*(4*e-16*lift+9*squash+(6 if mood=='?' else 0))
  if mood=='!':tilt+=2*sin(t*45)
- push(x,y-jump-r*sw,r/100,tilt);g.scale(1-.7*sw,1+sw)
+ if lift>.6:
+  for j in (0,1):
+   xx=x+drift-side*r*(.84+.24*j);yy=y-jump+r*(.65-.34*j)
+   line((xx,yy),(xx-side*r*.23,yy+r*.32),'dfffffff',r*.036)
+ push(x+drift,y-jump-r*sw,r/100,tilt);g.scale(1-.7*sw,1+sw)
  body(c)
  if c=='R':
   push(0,-79,1,6);boxy(-76,-36,76,24,17,'594053')
@@ -263,6 +294,20 @@ def actor(c,x,y,r,side,mood,t,d,talk=False,acc='',phase=0):
   for cc,w in [(K,13),(W,7)]:
    path(P().moveTo(-12,-12).cubicTo(-10,-35,26,-23,10,-6).quadTo(0,0,0,6),cc,w)
   dot(0,20,5,W,3);end()
+ # Two round, separately articulated mitts.
+ for hand in (-1,1):
+  lead=hand==side
+  wave=(6+9*e)*sin(6*t+hand)
+  up=(32*e+27*lift if lead else 15*lift+7*e) if talk else 0
+  if lead and acc in ('rifle','lowergun'):
+   down=zoom(d/length,.31,.78) if acc=='lowergun' else 0
+   push(hand*92,42+3*sin(6*t)-8*lift+12*down)
+   push();g.scale(hand,1);g.rotate(-39-9*lift+72*down);g.scale(.89,.89);rifle();end()
+  else:push(hand*(96+4*lift+3*e),27+wave-up,1,hand*(10-25*e))
+  oval(0,4,24,22,'431d1528')
+  oval(0,0,23,22,rad(-7,-9,32,W,'f2f7ff','abc2e5'))
+  oval(0,0,23,22,K,4.2);oval(-7,-9,8,5,W)
+  end()
  end()
 def suitcase():
  boxy(-17,-40,17,-18,7,'653631');boxy(-45,-29,45,33,7,'a84720')
@@ -748,7 +793,7 @@ def winter(n,t,p):
   else:
    push(0,0,1,22*sin(10*t));dot(0,-65,15,gold);dot(0,55,20,'db7021')
    h=P().moveTo(-64,46).cubicTo(-40,6,-57,-57,0,-57).cubicTo(57,-57,40,6,64,46).close()
-   path(h,gold);path(h,K,4);boxy(-73,39,73,54,7,'ff9922');badge(0,-4,31);end()
+   path(h,gold);path(h,K,4);boxy(-73,39,73,54,7,'ff9922');label('7',0,22,48,ink);end()
 
 def ocean(n,t,p):
  a=zoom(p,.12,.78);b=sin(t*6);cyan='52f9ff';sea='1966ba';steel='7cabc8'
@@ -998,8 +1043,183 @@ def silicon(n,t,p):
   dot(0,0,84,W);boxy(-67,-33,67,21,19,navy);rec(-53,-23,53,8,13,'20caff')
   for j in range(3):line((-28,37+8*j),(28,37+8*j),'3978ab',3)
 
+def ferry(t,light=False):
+ push(0,3*sin(t*4),1,4*sin(t*3))
+ boxy(-48,-42,53,0,6,'fff9d7')
+ line((-29,-40),(-29,-71),K,5)
+ shape2([(-29,-71),(1,-62),(-29,-54)],'ffdf34',3)
+ for x in range(-37,47,19):boxy(x-6,-32,x+6,-16,2,gold if light else bl,2)
+ shape2([(-83,-6),(90,-6),(66,34),(-57,34)],'ffb524')
+ rec(-54,1,54,26,3,ink);label('FERRY  7',0,21,21)
+ end()
+ for j in range(2):
+  for l in range(-3,4):
+   x=30*l+8*sin(4*t+j);y=36+16*j+4*cos(l+t*4)
+   path(P().moveTo(x-15,y).quadTo(x,y+12,x+15,y),'07387d',10)
+   path(P().moveTo(x-15,y).quadTo(x,y+12,x+15,y),'6deeff',5)
+def war(n,t,p):
+ mint='55ffbc';hot='ff5035'
+ if n=='standdown':
+  shadow(0,64,99)
+  push(-5,36*sm(p),1,-31+31*sm(p));rifle();end()
+  push(29,-8-72*sm(p),.16+.48*sm(p),-14);war('dove',t,p);end()
+ elif n in ('war','attack','darkcity','sunrise'):
+  push();g.clipRRect(s.RRect.MakeRectXY(R(-120,-85,120,85),12,12),doAntiAlias=True)
+  dawn=n=='sunrise'
+  rec(-121,-86,121,86,0,lin((0,-85),(0,85),'0857aa' if dawn else '191536','ffb45b' if dawn else 'a6314c','ff8038'))
+  if dawn:disk(33,40-53*sm(p),37,'fff098')
+  if n in ('war','attack'):
+   for j in range(3):
+    u=clip((p-.17*j)/.48);x=-71+69*j
+    disk(x,37,54*sin(pi*u),'ff9014');disk(x,37,44*sin(pi*u),'fff69c')
+    for l in range(8):
+     disk(x+9*sin(j+4*l+t*3),32-u*l*13,17*u+5,'d5413551')
+    for l in range(8):disk(x+53*u*sin(7*l),30-78*u*abs(cos(7*l))+u*u*24,2,gold)
+  for j in range(15):
+   x=-123+17*j;top=6+int(23*sin(j*42))
+   rec(x,top,x+17,90,1,'18162d')
+   for l in range(4):
+    if dawn or p<.31 or (n!='darkcity' and (j+l)%3):rec(x+4,top+6+11*l,x+10,top+11+11*l,0,gold)
+  if n=='war':
+   push(0,-25,1+.09*sm(p),-5)
+   boxy(-110,-42,110,19,3,'bd1231')
+   label('WWIII',0,7,59);boxy(-75,14,75,42,3,ink,2);label('FICTION',0,35,21,gold);end()
+  end();rec(-120,-85,120,85,12,K,5)
+ elif n in ('sos','ferry','safe'):
+  if n=='sos':
+   for j in range(3):disk(0,0,(30+(t*42+j*25)%75),'94ffffde',3)
+  ferry(t,n=='safe')
+  if n!='ferry':
+   push(44,-64,1,-5);boxy(-41,-17,41,17,7,RED if n=='sos' else '00866a');label('SOS' if n=='sos' else 'SAFE',0,9,24);end()
+ elif n in ('radar','ghost','clear'):
+  dot(0,0,90,ink);dot(0,0,79,'003f46',3)
+  for r in (22,47,70):disk(0,0,r,'369c8e',1)
+  for j in range(12):push(0,0,1,j*30);line((0,-78),(0,-68),mint,1);end()
+  for j in range(20):
+   push(0,0,1,t*142-j*2);line((0,0),(0,-73),'265affaa',3);end()
+  for x,y in [(-32,-28),(28,38),(42,-13)][:0 if n=='clear' else 3]:
+   for delta in ([0,11] if n=='ghost' else [0]):
+    disk(x+delta,y,5,gold if delta else hot)
+    disk(x+delta,y,8+5*abs(sin(5*t)),gold if delta else hot,2)
+ elif n in ('hotline','dead','agreed'):
+  for j in range(3):
+   disk(0,0,54+(22*j+40*t)%59,'98fffcd6',3)
+  push(0,0,1,-25+7*sin(33*t) if n=='hotline' else -33)
+  boxy(-82,-18,82,14,15,RED if n!='agreed' else '29cd82')
+  for h in (-1,1):boxy(h*61-24,-16,h*61+24,40,13,RED if n!='agreed' else '29cd82')
+  line((-55,-10),(55,-10),'ffffd2',4);end()
+  if n=='dead':
+   for j in [-1,1]:
+    line((-32,j*32),(32,-j*32),K,16);line((-32,j*32),(32,-j*32),gold,9)
+ elif n in ('first','second','replay','live'):
+  boxy(-112,-70,112,70,11,ink)
+  rec(-102,-60,102,60,5,'152c46')
+  if n in ('replay','live'):
+   push(0,6,.71);ferry(t);end()
+   for y in range(-57,60,6):line((-101,y),(101,y),'32ffffff',1)
+   boxy(-94,-56,-5,-29,4,RED if n=='live' else bl,2)
+   label(n.upper(),-50,-36,17)
+  else:
+   label('04:12' if n=='first' else '04:23',0,5,58,hot if n=='second' else mint)
+   label('UTC',0,38,22)
+  line((-94,51),(92,51),'7491a6',4);disk(-94+186*(1-p if n=='replay' else p),51,5,RED)
+ elif n in ('paperbird','dove'):
+  push(0,-11*sin(6*t),1,7*sin(4*t))
+  shape2([(-99,-8),(96,-34),(-39,46),(-30,10)],'f6fafb')
+  shape2([(-39,46),(-10,15),(96,-34),(-30,10)],'acc7dc')
+  shape2([(-6,7),(-65,-36-33*sin(7*t)),(48,-21)],W)
+  if n=='dove':
+   line((69,-21),(102,5),'0d613d',4)
+   for j in range(3):oval(76+j*9,-20+9*j,6,10,'47d649')
+  end()
+ elif n in ('siren','greenlight'):
+  c=hot if n=='siren' else mint
+  for j in [-1,1]:
+   for h in [-1,0,1]:
+    push(0,0,1,h*24);line((j*67,0),(j*(89+15*sin(t*12)),0),c,8);end()
+  boxy(-54,-66,54,50,43,'8c1c3c' if n=='siren' else '00866a')
+  disk(28*sin(t*10),-12,24,c);oval(27*sin(t*10),-19,12,14,W)
+  boxy(-71,32,71,62,8,ink);line((-50,46),(50,46),c,5)
+ elif n=='flagzoom':
+  line((-64,79),(-64,-29),K,10);line((-64,-29),(-79,-75),K,10)
+  dot(-79,-76,9,gold)
+  u=sm(abs(cos(pi*p)))
+  push(-73,-64,.28+.72*u)
+  shape2([(0,0),(76,11),(156,-7+9*sin(2*pi*p)),(139,44),(157,93),(78,106),(0,90)],gold)
+  shape2([(0,0),(75,11),(79,106),(14,93)],'ff9a16',2)
+  label('7',111,68,60,ink);end()
+ elif n=='lamps':
+  for j in (-1,0,1):
+   push(j*73,6*abs(j),.83 if j else 1)
+   disk(0,0,100,rad(0,0,100,'dffff758','00fff45b'))
+   oval(0,-32,26,42,K,5)
+   boxy(-27,-34,27,44,15,'fff4a6' if sin(6*t+j)>-.5 else 'ed8127')
+   for h in (-1,1):
+    boxy(-35,40*h-9,35,40*h+9,5,bl);line((h*20,-34),(h*20,34),K,3)
+   disk(0,7,11,W);end()
+ elif n=='world':
+  dot(0,0,91,bl)
+  for j in [-2,-1,0,1,2]:line((-69,27*j),(69,27*j),'589edd',2)
+  for j in [-1,1]:oval(0,0,44 if j==1 else 75,90,'589edd',3)
+  shape2([(-71,-38),(-28,-61),(-9,-12),(-31,7),(-27,66),(-54,36),(-47,3)],'61d887',2)
+  shape2([(7,-27),(40,-51),(72,-35),(50,-6),(23,49),(2,15),(22,-7)],'66de88',2)
+  for j in range(3):star(45*cos(j*2),46*sin(j*2),12+7*sin(t*6+j),hot)
+ elif n in ('signed','papers'):
+  for j in (range(5) if n=='papers' else [0]):
+   push(2*j,-3*j,1,6*j-9)
+   boxy(-65,-75,65,84,4,'fff6d7')
+   label('TRUCE',0,-42,24,ink)
+   for y in range(-24,54 if n=='papers' else -10,14):line((-47,y),(47,y),bl,4)
+   if n=='signed':
+    label('11 MIN',0,17,23,ink)
+    path(P().moveTo(-46,54).quadTo(-8,0,-30,56).quadTo(15,22,46,51),bl,3)
+    if p>.44:
+     dot(35,53,21,RED);star(35,53,14,gold)
+   end()
+ elif n=='pauseclock':
+  boxy(-109,-52,109,52,13,'3c425b')
+  boxy(-96,-38,96,38,6,ink)
+  label('11:00',0,19,53,mint)
+  boxy(-24,-65,24,-51,5,RED)
+ elif n=='cello':
+  push(0,0,1,23+6*sin(4*t))
+  line((0,65),(0,104),K,4)
+  dot(0,33,43,'bf5720');dot(0,-12,33,'d16224')
+  rec(-17,-8,17,30,2,'cf6425');boxy(-6,-94,6,40,4,'5b271c')
+  for j in (-1,1):
+   line((j*3,46),(j*3,-86),'ffe899',1)
+   dot(j*11,-77+j*7,6,'693828',2)
+   path(P().moveTo(j*16,38).cubicTo(j*34,30,j*10,19,j*21,12),ink,4)
+  line((-52+16*sin(6*t),2),(65+16*sin(6*t),34),K,5)
+  end()
+ elif n=='chime':
+  for j in (-1,1):
+   push(j*54,4,.55);winter('bell',t+j*.33,p);end()
+ elif n in ('homeward','nighttrain','rescue'):
+  push();g.clipRRect(s.RRect.MakeRectXY(R(-154,-96,154,96),12,12),doAntiAlias=True)
+  day=n=='homeward'
+  rec(-155,-96,155,96,0,lin((0,-96),(0,64),'71cffa' if day else '0e153b','ffae50' if day else '8e4671'))
+  disk(73,-18-35*p,29,'fff6b7')
+  for j in range(16):
+   x=(j*31-p*83)%435-189;y=5-15*cos(j)
+   rec(x,y,x+25,80,0,'504266')
+   for k in range(3):rec(x+4,y+6+k*9,x+9,y+10+k*9,0,gold)
+  rec(-154,35,155,97,0,'135896')
+  for j in range(16):
+   x=(j*33-t*31)%321-164;line((x,42+3*j),(x+22,42+3*j),'699fe8',2)
+  if n=='rescue':
+   push(-129+210*sm(p),36,.76);ferry(t,True);end()
+   for j in range(3):boxy(110+14*j,30,119+14*j,86,1,'643316',2)
+  else:
+   for x in [-125,-28,69]:rec(x,52,x+8,100,0,ink)
+   rec(-155,45,155,55,0,ink)
+   push(-176+335*sm(p),14,.61);train();push(-278,0);train();end();end()
+   if day:
+    push(-94+128*p,-39-9*sin(pi*p),.35);war('dove',t,p);end()
+  end();rec(-154,-96,154,96,12,K,5)
 def obj(n,t,p):
  from timeline import lib
+ if n in lib["war"].split():return war(n,t,p)
  if n in lib["silicon"].split():return silicon(n,t,p)
  if n in lib["gps"].split():return gps_props(n,t,p)
  if n in lib["customs"].split():return customs(n,t,p)
@@ -1109,159 +1329,64 @@ def rays(x,y,t):
  for i in range(50):
   push(x,y,1,rng.random()*360)
   poly([(rng.randrange(425,860)+85*sin(30*t+i),0),(1420,11),(1420,-11)],'80ffffff');end()
+@lru_cache(None)
+def geo_layout():
+ return json.load(open('layout.json'))
 def render(f,q,portrait=False):
  global g,length,tall,reaction,caller
- tall=portrait
  t=f/F;d=(f-q['start'])/F;length=(q['stop']-q['start'])/F;p=d/length
- i=q['scene'];k=q['k'];sc=scenes[i];who=q['actor'];mood=q['mood'];v=q['view'];n=q['prop']
+ tall=False;i=q['scene'];k=q['k'];sc=scenes[i];who=q['actor'];mood=q['mood'];v=q['view'];n=q['prop']
  reaction=(k+3*i)%5
- caller=sc['pair'][0] if who==sc['pair'][1] else sc['pair'][1]
- port=portrait
- Wd,Ht=(1080,1920) if port else (1920,1080)
- surface=s.Surface(Wd,Ht);g=surface.getCanvas()
- if port:g.translate(540,960);g.scale(1.27,1.27);g.translate(-960,-540)
- mp=sc['loc']
- north=mp in ['North','Home','Merged']
- merged=mp=='Merged' or n=='restore'
- key='bg%d'%merged if north else mp
- z=(1.06 if port else .87)+.08*sm(p)+[.025,.26,.1,.33,.17][k%5]
- if v=='solo':z+=.25
- if v=='chase':z=1.04 if port else .85
- cx,cy=960+sin(i+3*k)*132+75*(p-.5),540+cos(k*4)*64+36*sin(t*.8)
- if v=='chase':cx=760+400*p;cy=540
- if n in ['restore','draw','stretch','stretch2','elastic','dots','shift']:cx=960;cy=480;z=1 if not port else 1.05
- if mood=='!' and d<.34:
-  cx+=14*sin(d*95)*exp(-7*d);cy+=14*cos(100*d)*exp(-7*d)
- if v=='item' and n in ['wake','tag','picture','phone','doze','loop','clockline','calendar','case','tip','postcard','dust','curve','whiskers','nod','blank','knot','escape','open','spin','hug','alarm','tired','rope','splash']:
-  z+=.2
- push(960,540,z);g.translate(-cx,-cy)
- def paintmap(b):
-  g.drawImage(load(b),-540,-410,s.SamplingOptions(s.FilterMode.kLinear))
- paintmap(key)
- if v=='item' and n in ('shark','jaw','buffer','anchor','wetwire','sandline','armor','fiber','beam','net'):
-  rec(-540,-410,2460,1490,0,lin((0,-200),(0,1250),'16dbef','0078c7','081443'))
-  for j in range(11):
-   x=229*j-240+38*sin(t+j);poly([(x,-300),(x+110,-300),(x-400,1140),(x-715,1140)],'13ffffff')
-  for j in range(30):
-   x=104*j-440;disk(x,1100+42*sin(1.6*j),122,'103161')
-   y=1290-(j*177+t*129)%1650;disk(x+43*cos(t+j),y,9+5*(j%4),'67ffffff',3)
- if config['slug']=='santa-offline' and mp not in ['Sydney','Auckland']:
-  rec(-535,-410,2460,1490,0,'40062865')
-  for j in range(74):disk((j*359+35*sin(t*2+j))%2600-350,(j*117+t*(54+7*(j%7)))%1680-320,3+j%6,'c7ffffff')
-  for j in range(16):
-   x=j*163-230;y=52+64*sin(j*.82)
-   line((x,y),(x+163,52+64*sin((j+1)*.82)),ink,6)
-   line((x,y),(x,y+25),ink,6);dot(x,y+36,17,[RED,gold,'20e0b7'][j%3],3);disk(x-4,y+33,6,W)
- if n=='restore':
-  push();g.clipRect(R(-540,-410,-400+2720*zoom(p,.1,.78),1490));paintmap('bg0');end()
- end()
- if n in ('launch','fireworks','party','stuck','lights','overload','relay','drop','timer') and v=='item':
-  city(t,port)
- if n in ('party','fireworks'):fireworks(t)
- if v=='item' and n not in ['rush','train','surf','doze','draw','restore','stretch','stretch2','elastic','shift','rail','boat','flip','splash','snag']:
-  rec(-20,-230,1940,1310,0,'32081839')
- if mp=='Ocean' or n in ['surf','doze','wave','sail','boat','splash','spray','ship','flip']:wave(t,750 if v!='item' else 637)
- if mood=='!' and d<.84 or n in ['rush','elastic','spin']:rays(960,540,t)
- bump=(1+.09*exp(-((d-.21)/.16)**2)+.04*sin(t*4))
- if v=='chase':
-  if port:
-   actor(who if who!='.' else sc['pair'][0],822+sin(t*6)*55,267+sin(t*8)*21,159,1,mood if who!='.' else '!',t,d,who!='.')
-  else:
-   actor(who if who!='.' else sc['pair'][0],327+220*p,548-88*abs(sin(6*t)),178,1,mood if who!='.' else '!',t,d,who!='.')
-  xx=(785+307*p if port else 1080+540*p)+55*sin(t*6)
-  yy=702 if port else 517
-  for j in range(6):
-   a=(p*3+j*.16)%1;xx0=xx-218-a*510
-   line((xx0,yy+j*42-136),(xx0+93,yy+j*42-136),'acffffff',7)
-  if n=='snag':
-   push(xx-130,yy-97,2.1,58*sm(p));obj('net',t,p);end()
-   push(xx,yy+42,1.65,-22*p);sombrero();end()
-  elif n=='train':
-   push(xx,yy,1.79);train();push(27,-61,.55);noodle(t,'case');end();end()
-  elif n in ['sail','ship']:
-   push(xx,yy+68*sin(5*t),2.08);obj(n,t,p);end()
-  else:
-   push(xx,yy-42*abs(sin(t*8)),2.14 if port else 2.67);noodle(t,'run');end()
- elif v in ['pair','duo','solo']:
-  pair=sc['pair']
-  solo=v=='solo'
-  if who not in pair:pair=who+pair[0]
-  first=who==pair[0];side=1 if first else -1
-  acc='whiskers' if n=='whiskers' else ''
-  have=n!='empty' and n!='whiskers'
-  if not solo and v=='pair':
-   if port:pos=[(788,252,163),(1114,810,166)]
-   else:pos=[(445,570,245),(1473,534,243)]
-   if not have:
-    if not port:pos=[(579,546,275),(1350,556,262)]
-    else:pos=[(866,283,210),(1045,797,207)]
-   for idx,c in enumerate(pair):
-    x,y,r=pos[idx];talk=c==who
-    rx=('?' if mood=='!' else '-' if mood=='+' else '+' if k%2==0 else '?')
-    actor(c,x,y,r*(1+.052*sm(p) if talk else .92),1 if not idx else -1,mood if talk else rx,t,d,talk,acc if c=='M' else '')
-   ox,oy,scale=(956,510,1.12) if port else (960,539,1.73)
-  else:
-   if port:
-    x,y,r=(960,323,223) if have else (960,534,275)
-    ox,oy,scale=946,790,1.72
-   else:
-    x,y,r=(573 if side==1 else 1347,549,295) if have else (960+side*36*sin(t*2),555,319)
-    ox,oy,scale=960+side*385,544,2.3 if v=='duo' else 1.93
-   if who in 'BAMCJF' and not port:r*=.88;y+=36
-   actor(who,x,y,r*(1+.055*sm(p)),side,mood,t,d,True,acc)
-   if not have and mood=='+' and k%2==0:bursts(x,y,t,1.52)
-  if have:
-   push(ox,oy+21*sin(t*3.7),scale*bump,5*sin(3*t))
-   obj(n,t,p);end()
- else:
-  x=960;y=540
-  if n in ['stretch','stretch2','elastic']:
-   z=zoom(p,.1,.8) if n=='stretch' else 1+zoom(p,.1,.8)*.7 if n=='stretch2' else 1.7-1.7*zoom(p,.14,.36)
-   push(960,540);g.scale(1+z*(.75 if port else 1.92),1/(1+z*1.36));actor('U',0,0,181 if port else 198,1,'!' if z>.7 else '?',t,d,False);end()
-  elif n in ['draw','shift','restore','cheers']:
-   if n=='cheers':
-    actor('C',1089 if port else 1260,290 if port else 330,163,-1,'+',t,d)
-    actor('U',824 if port else 580,744 if port else 694,177,1,'+',t,d);bursts(960,520,t,1.48)
-   else:
-    for j in range(29):
-     xx=265+49*j;yy=476+21*sin(.26*j)-11*cos(j*.31)
-     h=(j%2*2-1)*sin(t*6) if n=='shift' else 0
-     if (n!='draw' or j<=zoom(p,.05,.87)*28) and (n!='restore' or xx>2720*zoom(p,.1,.78)-400):
-      dot(xx,yy-32*h,14,K if h<.08 else W,3)
-      if h<0:
-       for b in [-5,5]:oval(xx+b,yy-32*h-2,3,5,W)
-    if n=='draw':
-     a=zoom(p,.05,.87)
-     push(265+1372*a+177,336+20*sin(a*7),2,4*sin(23*t));pencil();end()
-    if n=='shift':
-     push(960,724,1.6);noodle(t,'nod');end()
-    if n=='restore':bursts(960,540,t,1.79)
-  elif n in ['rail','rush']:
-   for h in [-20,25]:
-    line((450,590+h),(1470,590+h),K,16);line((450,590+h),(1470,590+h),'d0dfe5',6)
-   for z in range(14):line((460+76*z,548),(460+76*z,632),ink,9)
-   if n=='rush':
-    xx=-421+2880*zoom(p,.22,.76)
-    for h in range(5):line((xx-745,419+28*h),(xx-286,419+28*h),'aaffffff',12)
-    push(xx,450,1.98);train();end()
-   else:push(958,485,2.4);noodle(t,'rail');end()
-  elif n=='splash':
-   push(960,619,2.22,70*sm(p));boat();end()
-   for j in range(21):
-    u=(p+.048*j)%1;a=(j%2*2-1)
-    dot(960+a*u*(287+100*cos(j)),679-440*sin(pi*u),21*sin(pi*u),'63e1fe',3)
-  elif n=='snag':
-   push(931,610,2.7,-22);umbrella();end()
-   push(1118-183*sm(p),200+224*sm(p),2.6,110);obj('net',t,p);end()
-  else:
-   scale=(2.38 if port else 3.21) * bump
-   if n in ['surf','doze','boat','flip']:scale*=.88
-   if n in ['dust','tired','wake','case','clock','clockline','spin','calendar','alarm','phone','picture','postcard','tag','tip']:scale*=1.06
-   if n=='surf':x+=(100 if port else 381)*sin(4*t)
-   if n in ['globe','battery','wake','open','tag','postcard','picture','ticket','hug','nod','case']:bursts(x,y,t,1.68 if not port else 1.18)
-   push(x,y+23*sin(3*t),scale,3*sin(t*3))
-   obj(n,t,p)
+ a,b=sc['pair']
+ caller=a if who==b else b
+ surface=s.Surface(1920,1080);g=surface.getCanvas()
+ layout=geo_layout()
+ if v!='item':a,b=layout['order']
+ z=1+.054*sm(p if k%3!=1 else 1-p)
+ wob=sin(d*72)*exp(-8*d)*10 if mood=='!' else 0
+ def stage(key,x,y,z):
+  push(x+wob,y,z)
+  g.drawImage(load(key),-1500,-950,s.SamplingOptions(s.FilterMode.kLinear))
+ def play(c,x,y,r,side):
+  talk=c==who
+  quiet=['?','-','+','?','-'][reaction] if mood=='+' else ['?','-','?','!','-'][reaction]
+  actor(c,x,y,r,side,mood if talk else quiet,t,d,talk,q.get("hand","") if talk else "")
+ def show(x,y,mag):
+  push(x,y+10*sin(3*t),mag*(.915+.085*sm(p)+.13*sin(pi*clip(d/.31))),3*sin(t*2))
+  obj(n,t,p);end()
+ if v=='pair':
+  if 'both' in layout:
+   north=set(sc['pair'])==set('UC')
+   stage('both',(731 if north else 960)+(p-.5)*48,581 if north else 549,z)
+   for c in (a,b):
+    x,y,r=layout['both'][c]
+    play(c,x,y,r,1 if x<0 else -1)
    end()
+   show(1440,505,2.05) if north else show(960,904,1.43)
+  else:
+   split=960+(1 if who==a else -1)*(50+37*sm(p))
+   for c,l,r,sign in [(a,0,split,1),(b,split,1920,-1)]:
+    push();g.clipRect(R(l,0,r,1080))
+    stage('land'+c,(l+r)/2-sign*20,616 if c==who else 569,z if c==who else .97)
+    play(c,0,0,layout[c],sign);end();end()
+   line((split,0),(split,1080),K,16);line((split,0),(split,1080),W,6)
+   show(split,777,1.78)
+ elif v=='item':
+  stage('land'+a,966+98*(p-.5),558,z*.86);end()
+  rec(0,0,1920,1080,0,rad(960,540,1120,'71222b55','cf0b1035'))
+  for j in range(22):
+   push(960,540,1,j*360/22+5*t)
+   poly([(480,0),(1220,67),(1220,-67)],'20ffffff');end()
+  show(960,538,3.8)
+ else:
+  sign=1 if who==a else -1
+  close=v=='solo' and not q.get('hand')
+  mag=1.21 if layout[who]<140 else ((1.09 if layout[who]<185 else 1.0) if close else .968)
+  x=960-sign*((232 if close else 383)+45*sm(p))
+  stage('land'+who,x,628 if layout[who]>180 else 562,z*mag)
+  play(who,0,0,layout[who],sign);end()
+  if q.get('hand'):show(960+sign*501,467+60*sin(k*3.2),1.88)
+  else:show(960+sign*(399 if close else 388),514+71*sin(k*3.2),1.53 if close else (3.38 if n=="war" else 2.84))
  return surface
 def frames(i,port):
  for q in scenes[i]['shots']:
