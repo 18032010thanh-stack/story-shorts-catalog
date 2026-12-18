@@ -1,0 +1,18 @@
+# North | Test | UR
+2 U! pair satellite Jump
+2 R? solo clock Test
+# North | Test | GP
+2 G! pair satellite Jump
+2 P? solo clock Test
+# North | Test | FS
+2 F! pair satellite Jump
+2 S? solo clock Test
+# North | Test | HX
+2 H! pair satellite Jump
+2 X? solo clock Test
+# North | Test | BJ
+2 B! pair satellite Jump
+2 J? solo clock Test
+# North | Test | CU
+2 C! pair satellite Jump
+2 U? solo clock Test

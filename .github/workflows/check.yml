@@ -1,0 +1,23 @@
+name: Geography and motion
+on: push
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          python -m pip install -q -r requirements.txt
+          python qa.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geography
+          path: test.jpg
