@@ -16,3 +16,15 @@
 # North | Test | CU
 2 C! pair radar Jump
 2 U? solo war Test
+# North | Test | RX
+2 R! pair ferry Jump
+2 X? solo live Test
+# North | Test | IS
+2 I! pair ferry Jump
+2 S? solo live Test
+# North | Test | BF
+2 B! pair ferry Jump
+2 F? solo live Test
+# North | Test | JX
+2 J! pair ferry Jump
+2 X? solo live Test

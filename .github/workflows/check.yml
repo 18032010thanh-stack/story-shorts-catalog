@@ -18,6 +18,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y libegl1 libgl1 libfontconfig1
           python -m pip install -q -r requirements.txt
           python qa.py
+          base64 -w 3000 test.jpg | sed "s/^/FRAME-/"
       - uses: actions/upload-artifact@v4
         with:
           name: geography
