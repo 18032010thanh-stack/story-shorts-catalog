@@ -8,10 +8,17 @@ unzip -oq catalog-source.zip 'story-shorts-studio/code/*' -d "$base"
 cd "$base/story-shorts-studio/code"
 mkdir -p src/studio out
 cp ../../../*.ts ../../../*.tsx ../../../episode.json src/studio/
-npm ci --no-audit --no-fund --loglevel=error
+if [[ ! -x node_modules/.bin/tsx || ! -f node_modules/.studio-lock ]] || ! cmp -s package-lock.json node_modules/.studio-lock; then
+  npm ci --no-audit --no-fund --loglevel=error
+  cp package-lock.json node_modules/.studio-lock
+fi
 npx --no-install tsc --noEmit --skipLibCheck --esModuleInterop --resolveJsonModule --target es2022 --module commonjs --jsx react-jsx --strict src/studio/*.ts src/studio/*.tsx
 npx --no-install tsx src/studio/check.ts
 python3 ../../../inventory.py
+python3 ../../../narration.py prepare
+if [[ "$mode" == check ]]; then
+  python3 -m py_compile ../../../qc.py
+fi
 case "$mode" in
   check) exit 0 ;;
   preview) composition=Preview; width=540 ;;
@@ -23,4 +30,5 @@ npx --no-install remotion render src/studio/Studio.tsx "$composition" out/shop.m
   tail -25 out/render.log
   exit 1
 }
+python3 ../../../narration.py mix
 python3 ../../../qc.py out/shop.mp4 "$width"

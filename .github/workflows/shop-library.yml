@@ -47,17 +47,35 @@ jobs:
           fi
       - name: Validate library and requested output
         run: bash studio/run.sh "${{ steps.request.outputs.mode }}"
+      - name: Assemble portable studio kit
+        if: steps.request.outputs.mode == 'check'
+        run: |
+          mkdir -p kit/.github/workflows kit/studio kit/index
+          cp catalog-source.zip kit/
+          cp .github/workflows/shop-library.yml kit/.github/workflows/
+          cp studio/*.{ts,tsx,py,md,json,sh} studio/.gitignore kit/studio/
+          cp studio/build/story-shorts-studio/code/out/{library.json,inventory.json,shop.en.srt} kit/index/
+          test -s kit/studio/Studio.tsx
+          unzip -tq kit/catalog-source.zip
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode == 'check'
+        with:
+          name: Dark-Cartoon-Studio
+          path: kit/
+          include-hidden-files: true
+          retention-days: 30
       - name: Summary
         if: always()
         run: |
           cd studio/build/story-shorts-studio/code/out || exit 0
           if test -f qc.json; then cat qc.json >> "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && steps.request.outputs.mode != 'check'
         with:
           name: shop-${{ steps.request.outputs.mode }}
           path: |
             studio/build/story-shorts-studio/code/out/shop.mp4
+            studio/build/story-shorts-studio/code/out/shop.en.srt
             studio/build/story-shorts-studio/code/out/qc.json
             studio/build/story-shorts-studio/code/out/inventory.json
             studio/build/story-shorts-studio/code/out/library.json

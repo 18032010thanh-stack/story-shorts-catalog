@@ -2,11 +2,8 @@ import React,{useLayoutEffect,useRef} from 'react';
 import {AbsoluteFill,Audio,Composition,registerRoot,useCurrentFrame,useVideoConfig} from 'remotion';
 import episode from './episode.json';
 import {compile,pose} from './library';
-import {brushes} from './brushes';
 import {shop} from './room';
-import {torso,face,gripLid,restingHand} from './actors';
-import {counter,jar,ticket} from './objects';
-import {rainAndLamp,glowAndDust} from './lighting';
+import {paint} from './paint';
 import {sound} from './audio';
 
 const plan=compile(episode);
@@ -23,10 +20,7 @@ export function CounterScene(){
   },[width,height]);
   useLayoutEffect(()=>{
     world.current!.paint(state);
-    const b=brushes(fg.current!.getContext('2d')!,state);
-    rainAndLamp(b); torso(b); face(b);
-    counter(b); restingHand(b); jar(b); gripLid(b); ticket(b);
-    glowAndDust(b);
+    paint(fg.current!.getContext('2d')!,state);
   },[f,width,height]);
   const style:React.CSSProperties={position:'absolute',width:'100%',height:'100%'};
   const [x,y]=state.origin;

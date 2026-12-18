@@ -1,3 +1,4 @@
+import {verifyDrawing} from './drawing-check';
 import assert from 'node:assert/strict';
 import episode from './episode.json';
 import {actors,jars,modifiers,cameras,moods,compile,pose,Episode} from './library';
@@ -42,6 +43,14 @@ for(let i=0;i<p.frames;i++){
   }
   prior=s;
 }
+verifyDrawing(p);
+verifyDrawing(variant);
+const matrix=Object.keys(actors).flatMap((actor,i)=>moods.map((mood,j)=>({
+  line:'Test',frames:30,actor,prop:Object.keys(jars)[(i+j)%4],mood,
+  light:j%2?'warm':'cold',camera:'counter',hits:[],switchAt:12,reactAt:18
+})));
+verifyDrawing(compile({id:'matrix',fps:30,shots:matrix}));
+console.log('PASS all drawing calls, '+matrix.length+' actor/expression combinations');
 const catalog={actors:Object.keys(actors),props:Object.keys(jars),modifiers,moods,
   cameras:Object.keys(cameras),room:'shop',fixtures:['pendant','clock','keys','books','counter','ticket'],
   effects:['rain','dust','glow','glass hit','power switch','chime']};

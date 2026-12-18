@@ -33,6 +33,8 @@ require(not errors,str(errors[:4]))
 lufs=float(re.findall(r'I:\s+(-?[0-9.]+) LUFS',log)[-1])
 peak=float(re.findall(r'Peak:\s+(-?[0-9.]+) dBFS',log)[-1])
 require(peak<=-0.5 and -33<=lufs<=-10,'audio peak or level')
+if Path('../../../voice.wav').exists():
+    require(abs(lufs+14)<=1.5,'narrated loudness')
 summary={'id':doc['id'],'frames':frames,'duration':duration,'width':width,'height':v['height'],
          'lufs':lufs,'peak':peak,'qc':'PASS'}
 Path('out/qc.json').write_text(json.dumps(summary,indent=2))
