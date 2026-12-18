@@ -1,0 +1,71 @@
+name: Check studio and render on request
+on:
+  push:
+    branches: [studio/pawn-lighting-v1]
+    paths:
+      - 'studio/**'
+      - '.github/workflows/shop-library.yml'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [check, preview, hd]
+        default: check
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: request
+        name: Only render explicit requests
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ -z "$MODE" ]; then
+            MODE=check
+            if git diff --name-only HEAD^ HEAD | grep -Fxq studio/request.json; then
+              MODE=$(jq -er .mode studio/request.json)
+            fi
+          fi
+          case "$MODE" in check|preview|hd) ;; *) exit 1 ;; esac
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+      - name: Install media checks
+        if: steps.request.outputs.mode != 'check'
+        run: |
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg > /dev/null
+          fi
+      - name: Validate library and requested output
+        run: bash studio/run.sh "${{ steps.request.outputs.mode }}"
+      - name: Summary
+        if: always()
+        run: |
+          cd studio/build/story-shorts-studio/code/out || exit 0
+          if test -f qc.json; then cat qc.json >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: shop-${{ steps.request.outputs.mode }}
+          path: |
+            studio/build/story-shorts-studio/code/out/shop.mp4
+            studio/build/story-shorts-studio/code/out/qc.json
+            studio/build/story-shorts-studio/code/out/inventory.json
+            studio/build/story-shorts-studio/code/out/library.json
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: diagnostics
+          path: studio/build/story-shorts-studio/code/out/*.log
+          if-no-files-found: ignore
+          retention-days: 3

@@ -1,0 +1,60 @@
+{
+  "id": "counter-study",
+  "fps": 30,
+  "shots": [
+    {
+      "line": "The shadow knocked twice.",
+      "frames": 90,
+      "actor": "broker",
+      "prop": "shadow",
+      "mood": "calm",
+      "light": "warm",
+      "camera": "counter",
+      "hits": [
+        30,
+        62
+      ],
+      "switchAt": 71,
+      "reactAt": 77
+    },
+    {
+      "line": "It knew what the customer had forgotten.",
+      "frames": 75,
+      "actor": "clerk",
+      "prop": "memory",
+      "mood": "worried",
+      "light": "cold",
+      "camera": "portrait",
+      "hits": [
+        27
+      ],
+      "reactAt": 36
+    },
+    {
+      "line": "The price was one minute.",
+      "frames": 90,
+      "actor": "collector",
+      "prop": "time",
+      "mood": "shock",
+      "light": "cold",
+      "camera": "jar",
+      "hits": [
+        18,
+        54
+      ],
+      "reactAt": 59
+    },
+    {
+      "line": "The broker had already sold it.",
+      "frames": 105,
+      "actor": "broker",
+      "prop": "empty",
+      "mood": "smirk",
+      "light": "cold",
+      "camera": "counter",
+      "hits": [],
+      "switchAt": 38,
+      "reactAt": 59
+    }
+  ]
+}
