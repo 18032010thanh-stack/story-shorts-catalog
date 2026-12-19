@@ -1,4 +1,4 @@
-name: Countryballs Studio 3.1.1 • North America acting preview
+name: Countryballs Studio 3.1.1 • Dialogue library and captioned preview
 on:
   push:
     branches: [preview/usa-gaze-311]
@@ -23,7 +23,7 @@ jobs:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
         run: |
           mkdir review checks
-          cp acting.py studio/
+          cp Countryballs/Huong-dan/Dialogue/{acting.py,north.json} studio/
           cd studio
           python -u acting.py
       - name: Copy the original AAC and verify picture and sound
@@ -33,10 +33,19 @@ jobs:
           python verify_preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: North-America-PREVIEW
-          path: review/*.mp4
+          name: North-America-Captioned-PREVIEW
+          path: review/
           compression-level: 0
           retention-days: 30
+      - name: Verify and package the portable Studio library
+        run: |
+          python -B pack.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Countryballs-Studio-3.1.1-Dialogue
+          path: Countryballs/
+          include-hidden-files: true
+          retention-days: 60
       - uses: actions/upload-artifact@v4
         with:
           name: Acting-checks

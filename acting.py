@@ -12,16 +12,21 @@ fps=30
 start=67.4
 count=534
 # Use the episode's Studio atlas on one common plane throughout the exchange.
-assert m.scenes[24]['pair']=='UC'
+from dialogue import read, shot_at, export_srt, Captions
+track=read("north.json")
+captions=Captions(track,json.loads(Path("library.json").read_text())["dialogue"])
+export_srt(captions.rows,'../review/Dialogue-English.srt',start)
+assert captions.rows[0][0]>=start and captions.rows[-1][1]<=start+count/fps+1e-6
+assert m.scenes[0]['pair']=='UC' 
 os.environ['MAP_PHASE']='0'
-sys.argv=['atlas.py','24']
+sys.argv=['atlas.py','0']
 atlas=Path('atlas.py').read_text()
 anchor="Path('layout.json').write_text(json.dumps(layout))"
 assert anchor in atlas
-atlas=atlas.replace(anchor, "zones={'north':(-102,40.5,22.8,'')}\n"+anchor)
+atlas=atlas.replace(anchor, "zones={'north':(-102,40.5,19.38,'')}\n"+anchor)
 atlas=atlas.replace("CAN='ff7062'","CAN='ff5548'").replace("USA='ffdb30'","USA='ffe33a'")
 exec(compile(atlas,'atlas.py','exec'),{'__name__':'__main__'})
-bg=m.load('north0')
+bg=m.load('north')
 def place(lon,lat,r):
     return ((lon+102)*22.8,(40.5-lat)*22.8/cos(math.radians(40.5)),r)
 pos={'C':place(-107,57,168),'U':place(-100.6,39.3,193),'M':place(-102.8,23,146)}
@@ -37,6 +42,8 @@ amp=np.convolve(amp,[.16,.68,.16],mode='same')
 # Each switch is a change of voice, not a camera cut.
 voices=[(67.50,71.03,'C'),(71.07,75.12,'M'),(75.17,79.54,'U'),
         (79.68,82.58,'C'),(82.70,85.16,'M')]
+assert all(any(who==c and lo<=(a+b)/2<hi for lo,hi,who in voices)
+           for a,b,c,*_ in captions.rows)
 def beat(t,a,b,c):
     return zoom(t,a,b)*(1-zoom(t,b,c))
 def pulse(t,center,width):
@@ -176,35 +183,25 @@ def perform(c,t,amount):
     lips(state,amount,rounded)
     end();end();end()
 
-# Cuts only at the start of each row. Within each row ease the camera, keeping the same map.
-takes=[
- [(67.4,-44,-234,.885),(68.82,-52,-232,.91),(69.57,-111,-507,1.85),(70.68,-112,-510,1.99)],
- [(70.70,32,38,1.81),(71.10,32,38,1.74),(71.55,10,262,.994),(72.75,10,270,1.01),(73.40,-17,527,1.89),(74.03,-16,521,1.98)],
- [(74.04,-111,-494,1.93),(75.16,-112,-494,2.17)],
- [(75.17,29,13,1.51),(75.64,28,8,1.66),(76.06,28,5,1.61),(76.40,-38,-23,.694),(77.43,-35,-23,.704)],
- [(77.44,30,15,1.78),(78.42,30,12,1.96),(78.69,29,12,1.84)],
- [(78.70,-109,-493,2.00),(79.46,-115,-494,2.15)],
- [(79.47,-40,-228,.875),(80.58,-44,-240,.924),(81.28,-111,-508,1.92),(81.98,-112,-507,2.03)],
- [(82.00,29,30,1.87),(82.49,29,30,1.96),(82.79,30,67,1.61),(83.22,30,72,1.60),(83.88,7,271,1.017),(84.55,-18,509,1.79)],
- [(84.56,-111,-489,1.93),(84.74,-111,-490,2.12),(85.20,-111,-490,2.07)]
-]
-def camera(t):
-    keys=next(row for row in reversed(takes) if t>=row[0][0])
-    return [curve(t,[(k[0],k[i]) for k in keys]) for i in range(1,4)]
 def frame(t,v):
     surface=s.Surface(1280,720)
     m.g=surface.getCanvas()
     m.g.scale(2/3,2/3)
-    x,y,z=camera(t)
-    assert abs(x)+960/z<1500 and abs(y)+540/z<950
+    idx,x,y,z=shot_at(track["camera"],t)
+    assert (abs(x)+960/z)*.85<1500 and (abs(y)+540/z)*.85<950
     push(960-x*z,540-y*z,z)
+    push(0,0,1/.85)
     m.g.drawImage(bg,-1500,-950,s.SamplingOptions(s.FilterMode.kLinear))
-    for c in 'CUM':
+    end()
+    for c in track['cast'][idx]:
+        if idx==0 and c=='M' and t<71.08:continue
+        if idx==3 and c=='M' and t<82.70:continue
         perform(c,t,v if any(a<=t<b and c==who for a,b,who in voices) else 0.)
     end()
+    captions.draw(m.g,t)
     return surface.makeImageSnapshot()
-checks=[67.86,68.67,69.85,70.88,71.13,71.77,73.65,74.81,75.56,76.53,77.16,78.32,
-        79.12,79.91,80.30,81.43,82.48,82.6,82.7,83.85,84.37,84.61,84.81,85.1]
+checks=[67.86,68.67,69.85,70.65,71.36,71.77,73.65,74.81,75.56,76.53,77.16,78.32,
+        79.12,79.91,80.30,81.43,82.48,82.6,82.87,83.85,84.37,84.61,84.81,85.1]
 samples=[round((t-start)*fps) for t in checks]
 sheet=Image.new('RGB',(4*416,6*234))
 cmd='ffmpeg -y -v error -f rawvideo -pix_fmt bgra -s 1280x720 -r 30 -i - -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -threads 3 -preset veryfast -crf 16 -g 30 ../acting.mp4'.split()
@@ -219,6 +216,7 @@ with sp.Popen(cmd,stdin=sp.PIPE) as proc:
         proc.stdin.write(shot.tobytes())
     proc.stdin.close()
     assert proc.wait()==0
+assert len(captions.seen)==len(captions.rows)
 sheet.save('../checks/checks.jpg',quality=94)
 Path('../checks/clock.json').write_text(json.dumps(dict(samples=checks,voices=voices,volume=amp.round(2).tolist())))
 
