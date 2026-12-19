@@ -29,11 +29,29 @@ class Monitor:
     def save(self,path):
         path.write_text(json.dumps(self.shots))
 
+def coalesce(shots):
+    """A held pose may extend past a chapter cut. Keep a single record per cue."""
+    from copy import deepcopy
+    merged=[]
+    for part in shots:
+        if not merged or part['line']!=merged[-1]['line']:
+            merged.append(deepcopy(part))
+            continue
+        main=merged[-1]
+        main['frames']+=part['frames']
+        main['model']=main['model'] or part['model']
+        for role,current in part['actors'].items():
+            old=main['actors'].setdefault(role,dict(visible=0,moved=False,still=0))
+            old['visible']+=current['visible']
+            old['still']=max(old['still'],current['still'])
+            old['moved']|=current['moved']
+    return merged
+
 def review(shots,fps=30):
     issues=[]
     prev=None
     streak=0
-    for row in shots:
+    for row in coalesce(shots):
         def mark(rule,who=''):
             issues.append(dict(line=row['line'],seconds=round(row['at'],3),rule=rule,subject=who))
         same=prev and row['camera']==prev['camera']

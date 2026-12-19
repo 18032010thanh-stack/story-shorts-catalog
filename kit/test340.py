@@ -21,3 +21,7 @@ with tempfile.TemporaryDirectory() as tmp:
     create(Path('EP01.md'),root/'episode')
     assert len(json.loads((root/'episode/lines.json').read_text()))==139
 print('Studio 3.4.0 modules passed',len(ART),'variants')
+from director340 import coalesce
+assert coalesce([m.shots[0],m.shots[0]])[0]['frames']==180
+assert not any(q['rule']=='same_prop' for q in review([m.shots[0],m.shots[0]]))
+print('Split cue deduplication OK')
