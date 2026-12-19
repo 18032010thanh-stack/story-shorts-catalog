@@ -1,0 +1,11 @@
+COUNTRYBALLS STUDIO 3.3.0 • PHIM DÀI
+
+Giải nén vào thư mục mới, giữ .agents và bản 3.2.1 để hoàn tác. Chạy python -B Cong-cu/du_an.py check trên Actions trước khi sửa. Đọc QUY-TAC.md và dùng PHIEU-CANH.csv.
+
+NightDesk là mẫu EP01 (11 chương, 139 câu, 13 vai). Đã tích hợp đạo cụ FINAL 3.2.1 vào mã hình preview. Không kèm file giọng hoặc khóa. Theo mục 03 của UPDATE-3.2.1.txt để chuẩn bị 11 cặp voice được phép công khai, thay nhánh bằng preview/night-desk-330. Chép NightDesk/preview.yml vào .github/workflows/desk.yml. Đẩy cả thư mục thư viện và dữ liệu vào kho công khai trên nhánh đó. [listen] chỉ phối âm và kiểm tra lời. Gói không tự thu giọng, dựng FINAL hoặc phát hành.
+
+Sửa đạo cụ từng chương trong NightDesk/scenes/0.json tới 10.json (số chương trên màn hình trừ 1). Ví dụ chương đầu có thể dùng {"1":{"scale":0.93,"tilt":-4}} cho điện thoại ở câu 1. scale 0.65–1.25, tilt −20 tới 20 độ, hide true để bỏ vật. Dùng {} để phục hồi. Chỉ đặt mã câu có đạo cụ trong chương đó. Chạy lại sau khi sửa. Xem timed/readability.json, ảnh partN.jpg và MP4 trong artifact. Số cảnh trong log bắt đầu từ 0.
+
+Cache theo chương, dữ liệu thời gian toàn tập, engine, chương trình và workflow. Chỉnh riêng một JSON chỉ đổi khóa chương đó. Đổi score hoặc mã chung làm mất hiệu lực tất cả để tránh ghép sai. Khi GitHub xóa cache hoặc đổi nhánh có thể phải dựng lại. Chỉ cache hình, luôn ghép với mix hiện tại. Khi nghi cache lỗi, xóa khóa liên quan trong Actions Caches. Dùng Re-run failed jobs cho lỗi hạ tầng nhất thời.
+
+Tập khác cần thay kịch bản, phân vai, timeline, nhạc, đạo cụ, các mốc tình tiết và điều kiện kiểm thử, cập nhật ma trận chương. production.audit dùng được với score cùng cấu trúc. Không dùng nguyên bộ kiểm tra EP01 để đánh giá tập khác. Hướng dẫn cũ trong kho lưu trữ chỉ dùng để phục hồi.

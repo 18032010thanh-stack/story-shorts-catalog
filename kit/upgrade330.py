@@ -1,0 +1,18 @@
+from pathlib import Path
+import shutil,json
+def install(root,skill,studio,night):
+    kit=Path('kit')
+    for f in ('production.py','smoke.py','preview.yml'):shutil.copy(kit/f,night)
+    shutil.copytree(kit/'scenes',night/'scenes')
+    shutil.copy(kit/'film330.py',night/'desk_film.py')
+    shutil.copy(kit/'join330.py',night/'desk_join.py')
+    for name in ['UPDATE-3.3.0.txt','QUY-TAC.md','PHIEU-CANH.csv']:
+        shutil.copy(kit/name,root)
+    for file in [root/'VERSION',studio/'library.json',studio/'cinema.py',studio/'world.py',studio/'dialogue.py',root/'00-BAT-DAU.md',skill/'SKILL.md']:
+        file.write_text(file.read_text().replace('3.2.1','3.3.0'))
+    for file in [root/'00-BAT-DAU.md',skill/'SKILL.md',root/'PROMPT-TIEP-TUC.md',root/'DIRECTOR-GUIDE.md']:
+        text=file.read_text()
+        pos=text.find('---',3)+3 if text.startswith('---') else 0
+        file.write_text(text[:pos]+'\nĐọc QUY-TAC.md và UPDATE-3.3.0.txt trước khi dựng. Quy tắc 3.3.0 thay hướng dẫn cũ nếu có xung đột.\n'+text[pos:])
+    for file in (root/'CHANGELOG.md',root/'FIX-VA-KINH-NGHIEM.md',skill/'references/lessons.md'):
+        file.write_text('# 3.3.0\n\n'+(kit/'QUY-TAC.md').read_text()+'\n\n'+file.read_text())

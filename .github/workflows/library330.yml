@@ -1,0 +1,32 @@
+name: Countryballs Studio 3.3.0 • portable library
+on:
+  push:
+    branches: [library/studio-3.3.0]
+    paths: ['kit/**', '.github/workflows/library330.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: setup.sh
+      - run: |
+          export RUNNER_ENVIRONMENT="${{ runner.environment }}"
+          python kit/integrate.py
+          bash setup.sh
+          python -B kit/check.py
+          python -B Countryballs/Cong-cu/du_an.py check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Countryballs-Studio-3.3.0
+          path: Countryballs/
+          include-hidden-files: true
+          retention-days: 90

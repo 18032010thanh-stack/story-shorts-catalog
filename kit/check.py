@@ -2,7 +2,7 @@ import json,os,sys,hashlib,subprocess,zipfile,re,shutil
 from pathlib import Path
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
 root=Path('Countryballs');core=root/'.agents/skills/countryballs-github/assets/studio'
-assert (root/'VERSION').read_text().strip()==json.load(open(core/'library.json'))['version']=='3.2.1'
+assert (root/'VERSION').read_text().strip()==json.load(open(core/'library.json'))['version']=='3.3.0'
 night=root/'NightDesk'
 for f in [*night.glob('*.py'),*core.glob('*.py')]:compile(f.read_bytes(),str(f),'exec')
 for f in root.rglob('*'):
@@ -15,7 +15,11 @@ subprocess.run([sys.executable,'desk_audio.py'],check=True)
 b=json.load(open('timed/score.json'))
 assert len(b['captions'])==451 and len(b['lines'])==139 and b['frames']==12855
 assert all('[' not in g and ']' not in g for a,e,c,g,*_ in b['captions'])
+subprocess.run([sys.executable,night/'production.py'],check=True)
+for filename in ['production.py','smoke.py','desk_film.py']:shutil.copy(night/filename,'studio')
+shutil.copytree(night/'scenes','studio/scenes')
 shutil.copy('timed/score.json','studio')
+subprocess.run([sys.executable,'smoke.py'],cwd='studio',check=True)
 sys.path.insert(0,str(Path('studio').resolve()))
 os.chdir('studio')
 import cinema,runpy

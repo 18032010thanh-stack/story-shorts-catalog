@@ -1,7 +1,7 @@
-name: Countryballs Studio 3.2.1 • Night Desk • EP01 PREVIEW
+name: Countryballs Studio 3.3.0 • Night Desk • EP01 PREVIEW
 on:
   push:
-    branches: [preview/night-desk-321]
+    branches: [preview/night-desk-330]
     paths: ['NightDesk/**', 'voice/**', '.agents/**', .github/workflows/desk.yml]
 permissions:
   contents: read
@@ -22,20 +22,42 @@ jobs:
           cp NightDesk/*py NightDesk/EP01.md .agents/skills/countryballs-github/assets/studio/dialogue.py .
           python3 validate_v4.py
           /usr/bin/python3 desk_audio.py
+          python3 production.py
       - uses: actions/upload-artifact@v4
         with:
           name: EP01-Mix-v4-PREVIEW
           path: timed/
           retention-days: 30
-  film:
+  smoke:
     if: "!contains(github.event.head_commit.message, '[listen]')"
     needs: mix
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: EP01-Mix-v4-PREVIEW
+          path: timed/
+      - run: |
+          export RUNNER_ENVIRONMENT="${{ runner.environment }}"
+          cp -r .agents/skills/countryballs-github/assets/studio studio
+          cp -r NightDesk/{scenes,production.py,smoke.py,desk_film.py} timed/score.json studio/
+          python -m pip install -q -r studio/requirements.txt
+          cd studio
+          python smoke.py
+  film:
+    needs: smoke
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
-        part: [0,1,2,3,4,5]
+        part: [0,1,2,3,4,5,6,7,8,9,10]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,10 +71,19 @@ jobs:
         with:
           name: EP01-Mix-v4-PREVIEW
           path: timed/
-      - run: |
+      - uses: actions/cache@v4
+        id: chapter
+        with:
+          path: |
+            build/
+            checks/
+          key: cb330-${{ matrix.part }}-${{ hashFiles('timed/score.json', '.agents/skills/countryballs-github/assets/studio/**', 'NightDesk/*.py', '.github/workflows/desk.yml', format('NightDesk/scenes/{0}.json', matrix.part)) }}
+      - if: steps.chapter.outputs.cache-hit != 'true'
+        run: |
           export RUNNER_ENVIRONMENT="${{ runner.environment }}"
           cp -r .agents/skills/countryballs-github/assets/studio studio
           cp NightDesk/desk_film.py .
+          cp -r NightDesk/scenes NightDesk/production.py studio/
           python -m pip install -q -r studio/requirements.txt
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg libegl1 libgl1 fonts-dejavu-core
@@ -91,7 +122,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: EP01-Who-Signed-for-Texas-PREVIEW
-          path: review/
+          path: |
+            review/
+            checks/
           retention-days: 30
           compression-level: 0
       - uses: actions/upload-artifact@v4
