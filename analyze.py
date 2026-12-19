@@ -10,8 +10,10 @@ data=json.loads(sp.check_output("ffprobe -v error -of json -show_streams source.
 (out/'clock.json').write_text(json.dumps({k:data[k] for k in ['duration','sample_rate','nb_frames','codec_name']}))
 from faster_whisper import WhisperModel
 model=WhisperModel("base.en",device="cpu",compute_type="int8",cpu_threads=3)
+import numpy as np
+samples=np.frombuffer(sp.check_output("ffmpeg -v error -i source.m4a -ar 16000 -ac 1 -f f32le -".split()),dtype="<f4")
 result=[]
-for s in model.transcribe(str(a),beam_size=3,word_timestamps=True,condition_on_previous_text=False,initial_prompt="USA, Poland, Canada, Mexico, Germany, France, Texas, Alaska, Russia, North Korea, South Korea.")[0]:
+for s in model.transcribe(samples,beam_size=3,word_timestamps=True,condition_on_previous_text=False,initial_prompt="USA, Poland, Canada, Mexico, Germany, France, Texas, Alaska, Russia, North Korea, South Korea.")[0]:
     print(round(s.start,2),s.text,flush=True)
     for w in s.words:result.append([w.start,w.end,w.word.strip(),round(w.probability,3)])
 (out/'words.json').write_text(json.dumps(result,ensure_ascii=False))
