@@ -55,7 +55,7 @@ jobs:
           trap 'rm -f recipient.pem reply.enc audio.zip' EXIT
           file="episode/key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.enc"
           for i in {1..22}; do
-            if gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_REF_NAME" >reply.enc 2>/dev/null && [[ $(stat -c%s reply.enc) == 384 ]]; then break; fi
+            if gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_REF_NAME" --jq .content 2>/dev/null | base64 -d >reply.enc && [[ $(stat -c%s reply.enc) == 384 ]]; then break; fi
             sleep 30
           done
           [[ $(stat -c%s reply.enc) == 384 ]]
