@@ -77,7 +77,7 @@ def build():
  for at in [drop+1.83,times['steel']+.31,times['bank']-.74,times['save']-.75]:file('skate',at,-22,.65)
  file('ding',times['call'],-19,.54);snd.sparkle(times['end']+.78);snd.pop(dur-.11,600,.13)
  y=voice+bed*(env*duck)[:,None]+fx*(.27+.73*duck)[:,None]
- y=.88*np.tanh(y*1.36);y[-1500:]*=np.linspace(1,0,1500)[:,None]
+ y=.68*np.tanh(y*1.36);y[-1500:]*=np.linspace(1,0,1500)[:,None]
  sf.write(D/'mix.wav',y,R)
  print('Natural voice timing',times,'Music onset',onset/100,flush=True)
  return N,times,captions,words

@@ -6,6 +6,7 @@ sys.path.insert(0,str(D.parent/'Canada'))
 import v2 as v
 from v2 import *
 import cairosvg
+import io
 from functools import lru_cache
 from PIL import ImageDraw
 # The legacy studio imports change cwd. All episode paths below are absolute.
@@ -16,8 +17,10 @@ YELLOW='ffd446'; SKY='91f4ff'
 @lru_cache(None)
 def art(key):
  svg=(D/'art'/(key+'.svg')).read_bytes()
- img=s.Image.MakeFromEncoded(cairosvg.svg2png(bytestring=svg,scale=4))
- assert img
+ raster=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg,scale=4))).convert('RGBA')
+ pixels=np.ascontiguousarray(raster,dtype=np.uint8)
+ if key=='syrup':assert pixels[350,175,3]>230 and pixels[420,160,3]>230
+ img=s.Image.fromarray(pixels,colorType=s.ColorType.kRGBA_8888_ColorType,copy=True)
  return img
 def asset(key,x,y,z=1,a=0,flip=1):
  im=art(key)
@@ -88,7 +91,7 @@ def lens():
  if t<U-.53:return keys([(O,315,689,1.10),(U-.53,313,671,1.19)])
  if t<U+.13:return keys([(U-.53,241,470,1.11),(U-.22,253,473,1.25),(U+.13,292,511,1.49)])
  if t<Z+.64:return keys([(U+.13,292,511,1.49),(Z,401,513,1.69),(Z+.64,328,551,1.1)])
- if t<B+.65:return keys([(Z+.64,328,551,1.1),(B-1.94,183,638,1.36),(B-.77,136,662,1.46),(B,111,638,1.58),(B+.65,83,660,1.16)])
+ if t<B+.65:return keys([(Z+.64,328,551,1.1),(B-1.94,183,687,1.47),(B-.77,136,710,1.52),(B,111,698,1.59),(B+.65,83,660,1.16)])
  if t<F+.24:return keys([(B+.65,83,660,1.16),(B+1.04,442,642,1.38),(F-.39,458,655,1.45),(F+.24,433,599,1.09)])
  if t<Q:return keys([(F+.24,433,599,1.09),(Q,270,518,.96)])
  if t<X:return (270,511,1+.04*pulse(Q,X-Q))
@@ -155,15 +158,15 @@ def sport():
  h=wave(L,L+.32)
  cx,cy,r,ang=keys([(L,192,417,79,0),(L+.27,187,393,92,-4),(O,193,408,80,2),
   (U-.63,183,407,76,5),(U-.34,140,423,69,-19),(U,157,404,70,12),(U+.08,157,404,70,12),
-  (U+.37,209,383,68,19),(Z+.36,249,410,68,9),(B-1,177,467,55,-22),(B-.33,122,481,54,-15),
-  (B+.26,174,484,50,13),(F-.38,337,442,63,21),(F,394,464,71,14),(Q,239,381,66,-4)])
+  (U+.37,161,381,68,19),(Z+.36,207,393,68,9),(B-1,177,363,55,-22),(B-.33,122,364,54,-15),
+  (B+.26,174,384,50,13),(F-.38,337,382,63,21),(F,362,407,71,14),(Q,239,381,66,-4)])
  if t<Q:
   frost(cx,cy+r,100+79*pulse(L,.89),7)
   if t<U-.22:ice(cx,cy,.77*h)
   if t>Z+.38:streak(cx,cy,r,1 if t<B else -1)
   # Both hands follow the shaft. Stick never follows the free puck.
-  rot=keys([(L,11),(U-.64,12),(U-.33,68),(U,0),(U+.075,0),(U+.34,-64),(Z+.38,-18),(B-1,18),(B+.5,-15),(F,14)])[0]
-  sx=cx+68;sy=cy+32-238*(1-wave(L+.12,L+.54))
+  rot=keys([(L,-8),(U-.64,12),(U-.33,68),(U,0),(U+.075,0),(U+.31,-79),(Z+.38,-44),(B-1,18),(B+.5,-15),(F,14)])[0]
+  sx=cx+68+54*(1-wave(L+.4,L+.8));sy=cy+32-238*(1-wave(L+.12,L+.54))
   if rot<0:asset('stick',sx,sy,1,rot)
   emote('C',cx,cy,r,'cold',ang,1+.17*bump(L)-.09*pulse(U-.56,.49)+.1*bump(U),h)
   if rot>=0:asset('stick',sx,sy,1,rot)
@@ -204,8 +207,9 @@ def sport():
  if t<=U:
   assert px==341 and py==535
  if abs(t-U)<.017:
-  tip=(225+98,436+99)
-  assert abs(px-.60*30-tip[0])<1 and py==tip[1] and abs(rot)<3
+  a=rot*pi/180
+  tip=(sx+98*cos(a)-99*sin(a),sy+98*sin(a)+99*cos(a))
+  assert abs(px-.60*30-tip[0])<2 and abs(py-tip[1])<2 and abs(rot)<3
   print('Puck contact at',t,tip,flush=True)
  shadow(px,py+12,16);asset('puck',px,py,.60,0 if t<=U else t*627)
  for a,x0,y0 in [(U,323,535),(B,146,664),(F,423,647)]:
@@ -247,7 +251,7 @@ def frame(i):
  rec(0,0,540,960,0,lin((0,0),(0,960),'54213950','00172958','00172958','42102346'))
  for start,stop,msg,c,name in captions:
   if start<=t<stop:
-   y0={'panic':215,'wait':188,'beg':159,'hockey':168,'warning':162,'saw':164,'call':181,'end':182}.get(name,176)
+   y0={'panic':329,'wait':218,'beg':190,'hockey':142,'warning':162,'saw':158,'call':181,'end':182}.get(name,176)
    hue={'U':YELLOW,'C':W,'N':'ffecaf','B':SKY}[c]
    if name=='warning' and t>=T['charge']:hue='ffbe41'
    push(261,y0,.91+.09*zoom(t,start,start+.055)+.045*pulse(start+.035,.12),-2 if c!='N' else 0)
