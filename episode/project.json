@@ -1,0 +1,131 @@
+{
+  "voices": {
+    "L": "CwhRBWXzGAHq8TQ4Fs17"
+  },
+  "lines": [
+    {
+      "id": "name",
+      "speaker": "U",
+      "text": "[curious] Why are these called French fries?",
+      "captions": [
+        "Why are these",
+        "called French fries?"
+      ],
+      "gap": 0.1
+    },
+    {
+      "id": "hope",
+      "speaker": "L",
+      "text": "[excited] Finally! Somebody asked!",
+      "captions": [
+        "Finally!",
+        "Somebody asked!"
+      ],
+      "gap": 0.18
+    },
+    {
+      "id": "quiet",
+      "speaker": "N",
+      "text": "[playful] France quietly removed the sign.",
+      "captions": [
+        "France quietly",
+        "removed the sign."
+      ],
+      "gap": 0.17
+    },
+    {
+      "id": "fix",
+      "speaker": "U",
+      "text": "[confident] Belgium, buddy. I'm gonna fix this.",
+      "captions": [
+        "Belgium, buddy.",
+        "I'm gonna",
+        "fix this."
+      ],
+      "gap": 0.1
+    },
+    {
+      "id": "dream",
+      "speaker": "L",
+      "text": "[moved] You'd really do that? For me?",
+      "captions": [
+        "You'd really",
+        "do that?",
+        "For me?"
+      ],
+      "gap": 0.26
+    },
+    {
+      "id": "print",
+      "speaker": "N",
+      "text": "[dramatic] Belgium waited for those two beautiful words.",
+      "captions": [
+        "Belgium waited",
+        "for those two",
+        "beautiful words."
+      ],
+      "gap": 0.45
+    },
+    {
+      "id": "reveal",
+      "speaker": "U",
+      "text": "[proud] American fries!",
+      "captions": [
+        "American fries!"
+      ],
+      "gap": 0.55
+    },
+    {
+      "id": "rent",
+      "speaker": "L",
+      "text": "[deadpan] Great. Then you can pay the rent.",
+      "captions": [
+        "Great.",
+        "Then you can",
+        "pay the rent."
+      ],
+      "gap": 0.24
+    },
+    {
+      "id": "cost",
+      "speaker": "U",
+      "text": "[shocked] That's for one month?",
+      "captions": [
+        "That's for",
+        "one month?"
+      ],
+      "gap": 0.3
+    },
+    {
+      "id": "day",
+      "speaker": "L",
+      "text": "[dryly] One day.",
+      "captions": [
+        "One day."
+      ],
+      "gap": 0.47
+    },
+    {
+      "id": "french",
+      "speaker": "U",
+      "text": "[nervous] Vive la France!",
+      "captions": [
+        "Vive la France!"
+      ],
+      "gap": 1.05
+    }
+  ],
+  "music": {
+    "offset": 0,
+    "envelope": [
+      [
+        0,
+        0.22
+      ],
+      [
+        60,
+        0.22
+      ]
+    ]
+  }
+}
