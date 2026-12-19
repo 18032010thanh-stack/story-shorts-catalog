@@ -1,13 +1,20 @@
-name: Countryballs Studio 3.1.1 • dialogue timing
+name: Countryballs Studio 3.1.1 • A2 B3 C3 • PREVIEW ONLY
 on:
   push:
     branches: [preview/usa-gaze-311]
 permissions:
   contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
 jobs:
-  source:
+  scene:
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        unit: [tests, 0, 1, 2, 3, 4, 5]
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,16 +22,78 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Find source word boundaries
+          cache: pip
+          cache-dependency-path: setup.sh
+      - name: Install verified Countryballs Studio 3.1.1 and check the ten archived titles
+        run: bash setup.sh
+      - name: Compile source-clock timeline, direct and render
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
-          HF_HUB_DISABLE_XET: '1'
+          PART: ${{ matrix.unit }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-          python -m pip install -q faster-whisper==1.2.1
-          python -u analyze.py
+          mkdir build checks
+          cd studio
+          python score.py ../Countryballs/Huong-dan/Cinematic ../source.m4a
+          python -u cinema.py "$PART"
+          if [ "$PART" = tests ] || [ "$PART" = 0 ]; then
+            cp score.json ../build/
+            cp timing-review.json ../checks/
+          fi
+      - name: Mux and audit test cuts
+        if: matrix.unit == 'tests'
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: python assemble.py tests
+      - uses: actions/upload-artifact@v4
+        if: matrix.unit == 'tests'
+        with:
+          name: A2-B3-C3-Scene-PREVIEWS
+          path: review/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: matrix.unit == 'tests'
+        with:
+          name: Scene-checks
+          path: checks/
+          retention-days: 20
+      - uses: actions/upload-artifact@v4
+        if: matrix.unit != 'tests'
+        with:
+          name: part-${{ matrix.unit }}
+          path: |
+            build/
+            checks/
+          compression-level: 0
+          retention-days: 3
+  full:
+    runs-on: ubuntu-24.04
+    needs: scene
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+      - name: Verify the full-length preview against source
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python3 assemble.py full
+          cp build/score.json checks/
       - uses: actions/upload-artifact@v4
         with:
-          name: Source-timing
-          path: analysis/
-          retention-days: 14
+          name: USA-A2-B3-C3-Long-PREVIEW
+          path: review/
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Long-checks
+          path: checks/
+          retention-days: 20

@@ -5,13 +5,13 @@
 4 UG G? pair world
 5 UG U- solo clock
 6 UG U! duo coins
-7 UF F? pair safe
-8 UF F+ duo coins
+7 FG F? pair safe
+8-0.32 FG F+ duo coins
 9 UF U- solo overload
 9+1.68 UC U+ duo dayoff
 12 UC C? pair world
 14 UC U+ duo dead
-15 UM U- pair world
+15+0.58 UM U- pair world
 # Famous last words
 16 PR P? solo dayoff
 17+0.65 PR P! pair radar
@@ -31,11 +31,11 @@
 # Airplane mode
 39 UC U- pair radar
 40 UM U! pair pencil
-41 CM M? pair clear
+41 UC C? pair clear
 42 UC C+ pair eraser
-43 UC U- solo radar
+43 UM M- pair radar
 44 UM M+ pair clear
-45 UC C+ solo dove
+45 CM M+ solo dove
 46 PR P- pair radar
 47 PR P! solo lens
 48 PR R+ duo hour1
@@ -192,5 +192,5 @@
 220 UP U! pair crown
 221 PG P? solo crown
 221+1.1 PG P+ pair radar
-222 PG P- duo siren@rifle
-222+0.96 PG G! pair attack
+222-0.18 PG P- duo siren@rifle
+222+0.56 PG G! pair attack

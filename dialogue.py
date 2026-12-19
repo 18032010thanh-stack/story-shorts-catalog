@@ -7,9 +7,10 @@ import json
 
 STYLE = {
  'colors': {'U':'FF5347','C':'FF6B59','M':'40DE91','B':'66DDFE','F':'79D6FF','G':'FFD853',
-            'P':'FF96AA','R':'B5B4FF','X':'FF8954','J':'FFADB0','D':'8FD2FF','K':'FF745A'},
+            'P':'FF96AA','R':'B5B4FF','X':'FF8954','J':'FFADB0','D':'8FD2FF','K':'FF745A',
+            'Y':'FFDB67','A':'89E6FF','S':'FF8779','N':'BEB7FF','I':'FFAD48','V':'FFDE57','E':'FFB739','T':'68EC97','H':'FF9151'},
  'fallback':'FFF7CE','baseline':985,'size':78,'accent':88,'edge':11,
- 'family':'DejaVu Sans','camera':'hold','language':'en'
+ 'family':'DejaVu Sans','language':'en'
 }
 
 def read(path):
@@ -22,17 +23,17 @@ def read(path):
     return data
 
 def shot_at(rows,t):
-    # Discontinuous changes are cuts. Within a take, only pan.
+    # Discontinuous changes are cuts. Each segment may move or change lens.
     idx=bisect_right([row[0][0] for row in rows],t)-1
     if idx<0:raise ValueError(t)
     row=rows[idx]
     a,x,y,z=row[0]
     for b,X,Y,Z in row[1:]:
-        if z!=Z or b<=a:raise ValueError("Use a cut for changes of scale")
+        if min(z,Z)<=0 or b<=a:raise ValueError("Check lens and time order")
         if t<b:
             u=(t-a)/(b-a)
             u=u*u*(3-2*u)
-            return idx,x+(X-x)*u,y+(Y-y)*u,z
+            return idx,x+(X-x)*u,y+(Y-y)*u,z+(Z-z)*u
         a,x,y=b,X,Y
     return idx,x,y,z
 
@@ -73,8 +74,10 @@ class Captions:
         # Brief accent on the word itself. Never change camera magnification.
         pop=1+(.055 if accent else .018)*sin(pi*min(1,max(0,(t-a)/.145)))
         g.save()
-        g.translate(960,style['baseline'])
-        g.scale(pop,pop)
+        jolt=accent and ('!' in words or '?' in words)
+        age=t-a
+        g.translate(960+(5*sin(65*age)*(1-min(1,age/.22)) if jolt else 0),style['baseline']-8*min(1,age/.09))
+        g.scale(pop,pop*(1+.095*sin(pi*min(1,age/.2)) if jolt else 1))
         for color,stroke,dy in [(0x880b0a18,style['edge']+3,5),
                                (0xff130f18,style['edge'],0),(ink,1.5,0)]:
             paint=s.Paint(AntiAlias=True,Color=color)
@@ -91,4 +94,5 @@ def load_track():
     if not src.exists():return None
     lib=json.loads(src.with_name('library.json').read_text())
     return Captions(read(src),lib['dialogue'])
+
 
