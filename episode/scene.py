@@ -66,15 +66,15 @@ def draw(canvas,t,cues,assets):
  shake=recoil(t,off)+recoil(t,plug)+recoil(t,roll+.46)+recoil(t,trip)
  if t<off:cx,cy,z=248,390,tween(t,0,off,1.48,1.33)
  elif t<q['unplug']['start']:cx,cy,z=270,487,1.03
- elif t<q['calm']['start']:cx,cy,z=339,597,tween(t,q['unplug']['start'],q['calm']['start'],1.32,1.55)
+ elif t<q['calm']['start']:cx,cy,z=309,511,tween(t,q['unplug']['start'],q['calm']['start'],1.19,1.32)
  elif t<roll-.32:cx,cy,z=220,392,1.48
- elif t<socket+.51:cx,cy,z=182,595,1.32+.63*pulse(t,socket-.32,.83)
+ elif t<socket+.51:cx,cy,z=206,521,1.24+.21*pulse(t,socket-.32,.83)
  elif t<quick:cx,cy,z=270,486,1
- elif t<pri:cx,cy,z=289,660,1.33
+ elif t<pri:cx,cy,z=273,523,1.17
  elif t<plug-.54:cx,cy,z=202,405,tween(t,pri,plug-.54,1.28,1.76)
- elif t<plug+.48:cx,cy,z=214,559,1.68
+ elif t<plug+.48:cx,cy,z=234,505,1.48
  elif t<train:cx,cy,z=284,399,1.65
- elif t<joke:cx,cy,z=328,635,1.46
+ elif t<joke:cx,cy,z=301,515,1.26
  elif t<last:cx,cy,z=217,400,1.62+.18*zoom(t,word(q,'wait',2),word(q,'wait',-1))
  elif t<trip:cx,cy,z=235,412,1.4
  else:cx,cy,z=260,495,1.04
@@ -118,4 +118,4 @@ def draw(canvas,t,cues,assets):
  if t>=trip:burst(t,trip,kx,ky)
  end()
  if 0<=t-off<.12 or 0<=t-trip<.11:rec(0,0,540,960,0,'cc050a1c')
- titles(t,q,{'F':'ffe492'})
+ titles(t,q,{'F':'ffe492'},137 if q['unplug']['start']<=t<joke and cy>=500 else 176)
