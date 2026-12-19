@@ -1,0 +1,137 @@
+{
+  "voices": {
+    "F": "CwhRBWXzGAHq8TQ4Fs17"
+  },
+  "lines": [
+    {
+      "id": "tea",
+      "speaker": "B",
+      "text": "[cheerful] Right. Time for tea!",
+      "captions": [
+        "Right.",
+        "Time for tea!"
+      ],
+      "gap": 0.22
+    },
+    {
+      "id": "dark",
+      "speaker": "N",
+      "text": "[surprised] And just like that, Britain went dark.",
+      "captions": [
+        "And just like that,",
+        "Britain went dark."
+      ],
+      "gap": 0.05
+    },
+    {
+      "id": "unplug",
+      "speaker": "F",
+      "text": "[incredulous] Did you just unplug your entire country?",
+      "captions": [
+        "Did you just",
+        "unplug",
+        "your entire country?"
+      ],
+      "gap": 0.06
+    },
+    {
+      "id": "calm",
+      "speaker": "B",
+      "text": "[reassuring] Relax. We have emergency power.",
+      "captions": [
+        "Relax.",
+        "We have",
+        "emergency power."
+      ],
+      "gap": 0.1
+    },
+    {
+      "id": "roll",
+      "speaker": "N",
+      "text": "[dramatic] One generator. One socket. A nation waiting.",
+      "captions": [
+        "One generator.",
+        "One socket.",
+        "A nation",
+        "waiting."
+      ],
+      "gap": 0.25
+    },
+    {
+      "id": "station",
+      "speaker": "F",
+      "text": "[urgent] Quick! The trains are stuck!",
+      "captions": [
+        "Quick!",
+        "The trains",
+        "are stuck!"
+      ],
+      "gap": 0.1
+    },
+    {
+      "id": "priority",
+      "speaker": "B",
+      "text": "[serious] I know. Priorities.",
+      "captions": [
+        "I know.",
+        "Priorities."
+      ],
+      "gap": 0.45
+    },
+    {
+      "id": "boil",
+      "speaker": "N",
+      "text": "[amused] He plugged in the kettle.",
+      "captions": [
+        "He plugged in",
+        "the kettle."
+      ],
+      "gap": 0.06
+    },
+    {
+      "id": "trains",
+      "speaker": "F",
+      "text": "[frustrated] What about the passengers?",
+      "captions": [
+        "What about",
+        "the passengers?"
+      ],
+      "gap": 0.25
+    },
+    {
+      "id": "wait",
+      "speaker": "B",
+      "text": "[deadpan] They're British. They're used to delays.",
+      "captions": [
+        "They're British.",
+        "They're used",
+        "to delays."
+      ],
+      "gap": 0.15
+    },
+    {
+      "id": "alarm",
+      "speaker": "B",
+      "text": "[concerned] Oh, dear. My tea's going cold.",
+      "captions": [
+        "Oh, dear.",
+        "My tea's",
+        "going cold."
+      ],
+      "gap": 1.05
+    }
+  ],
+  "music": {
+    "offset": 0,
+    "envelope": [
+      [
+        0,
+        0.22
+      ],
+      [
+        60,
+        0.22
+      ]
+    ]
+  }
+}
