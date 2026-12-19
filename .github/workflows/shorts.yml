@@ -1,0 +1,54 @@
+name: Countryballs Shorts
+on:
+  push:
+    paths: ['episode/run.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select delivery
+        id: mode
+        run: |
+          mode=$(jq -r '.mode' episode/run.json)
+          [[ "$mode" == preview || "$mode" == final ]]
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [[ "$mode" == final ]]; then
+            jq -e '.approved == true and (.run | type=="number")' episode/run.json
+            echo "run=$(jq .run episode/run.json)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1 libcairo2 >/dev/null
+          pip install -q -r .agents/skills/countryballs-shorts/assets/studio/requirements.txt cairosvg
+      - if: steps.mode.outputs.mode == 'preview'
+        env:
+          SESSION: ${{ secrets.COUNTRYBALLS_SHORTS_SESSION }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 120000 -pass env:SESSION -in episode/session.enc -out "$RUNNER_TEMP/audio.zip"
+          unzip -q "$RUNNER_TEMP/audio.zip" -d private
+      - if: steps.mode.outputs.mode == 'final'
+        uses: actions/download-artifact@v4
+        with:
+          name: preview
+          run-id: ${{ steps.mode.outputs.run }}
+          github-token: ${{ github.token }}
+          path: approved
+      - run: python .agents/skills/countryballs-shorts/scripts/render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.mode.outputs.mode }}
+          path: review/
+          retention-days: 14
+          if-no-files-found: error

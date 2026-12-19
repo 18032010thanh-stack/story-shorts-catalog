@@ -1,0 +1,16 @@
+**/__pycache__/
+*.pyc
+*.mp3
+*.wav
+*.mp4
+*.env
+.env*
+private/
+approved/
+review/
+*.zip
+*.key
+*API_key*
+*.pem
+*.token
+

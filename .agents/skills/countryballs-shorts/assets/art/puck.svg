@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-33 -18 66 36" width="66" height="36">
+<path d="M-30-5H30V7C29 20-29 20-30 7Z" fill="#182437" stroke="#080e18" stroke-width="4"/>
+<path d="M-25-1V8M-20-1V10M-15 0V11M-10 1V12M-5 0V12M0 1V12M5 2V12M10 2V11M15 1V10M20 1V10M25 1V9" stroke="#465164" stroke-width="2"/>
+<ellipse rx="30" ry="10" cy="-5" fill="#344253" stroke="#070f1f" stroke-width="3"/>
+<path d="M-24-7Q-9-15 14-11" fill="none" stroke="#899fb5" stroke-width="2"/>
+</svg>

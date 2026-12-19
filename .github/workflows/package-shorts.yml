@@ -1,0 +1,65 @@
+name: Countryballs Shorts Studio release
+on:
+  push:
+    branches: [library/countryballs-shorts-v1]
+    paths: ['.agents/**','.github/workflows/*.yml','tools/**','00-BAT-DAU.md']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble public package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download canada-v4-final -p Canada-V4-Royalty-FINAL.mp4 -D .agents/skills/countryballs-shorts/assets/ep01
+          python tools/package.py
+      - name: Restore and validate
+        working-directory: test/Countryballs-Shorts
+        run: |
+          sha256sum -c SHA256SUMS.txt --quiet
+          sudo apt-get update -qq &
+          pid=$!
+          pip install -q -r .agents/skills/countryballs-shorts/assets/studio/requirements.txt cairosvg
+          wait "$pid"
+          sudo apt-get install -qq -y ffmpeg fonts-dejavu-core libegl1 libgl1 libcairo2 >/dev/null
+          python ../../tools/smoke.py
+          ep=.agents/skills/countryballs-shorts/assets/ep01
+          python -u "$ep/render.py"
+          f=Canada-V4-Royalty-FINAL.mp4
+          ffmpeg -v error -i "$ep/$f" -map 0:a -c copy -f hash - > before
+          ffmpeg -v error -i "$ep/review/$f" -map 0:a -c copy -f hash - > after
+          cmp before after
+          ffmpeg -v error -i "$ep/$f" -i "$ep/review/$f" -filter_complex '[0:v][1:v]ssim=stats_file=compare.txt' -an -f null -
+          python -c "import re; x=list(map(float,re.findall(r'All:([0-9.]+)',open('compare.txt').read())));print('Replay SSIM',len(x),min(x));assert len(x)==913 and min(x)>.98"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shorts-studio
+          path: |
+            Countryballs-Shorts-Studio-v1.0.0.zip
+            SHA256SUMS.txt
+          compression-level: 0
+  publish:
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: shorts-studio
+      - name: Release validated ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release create countryballs-shorts-studio-v1.0.0 Countryballs-Shorts-Studio-v1.0.0.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title "Countryballs Shorts Studio 1.0 · Canada V4" --notes "Tải Countryballs-Shorts-Studio-v1.0.0.zip, giải nén và mở 00-BAT-DAU.md. Có skill riêng, công cụ thoại và phụ đề, pipeline GitHub preview/FINAL, SVG, bản đồ và EP01 Canada V4 gồm mã dựng và MP4 gốc. EP02 tự biên đạo. Không kèm khóa API hay các track âm thanh rời. Bản video dài 3.1.1 giữ nguyên."
+

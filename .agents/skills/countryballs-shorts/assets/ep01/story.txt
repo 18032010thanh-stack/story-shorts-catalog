@@ -1,0 +1,11 @@
+grab|U|[playful] Yoink! I'm taking all your syrup!|Yoink! / I'm taking / all your syrup!
+share|C|[friendly] Go ahead, bud. There's plenty more.|Go ahead, bud. / There's plenty more.
+idea|N|[playfully] That's when Britain got a terrible idea.|That's when Britain / got a / terrible idea.
+saw|B|[smug] Well, I'll just take the whole tree, then!|Well, I'll just / take the / whole tree, then!
+warning|C|[firmly] Syrup? Fine. [angry] Hands off my tree!|Syrup? / Fine. / Hands off / my tree!
+hockey|N|[excited] Canada plays hockey!|Canada / plays hockey!
+panic|U|[panicked] No, no, no!|No, / no, / no!
+wait|U|[pleading] Wait! I was just kidding!|Wait! / I was just / kidding!
+beg|B|[terrified] Please! You can keep the tree!|Please! / You can keep / the tree!
+call|C|[stern] Two minutes for slashing!|Two minutes / for slashing!
+end|C|[cheerful] Sorry, eh. Who wants pancakes?|Sorry, eh. / Who wants / pancakes?

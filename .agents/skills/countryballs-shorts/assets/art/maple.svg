@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-116 -255 232 260" width="232" height="260">
+<defs>
+<linearGradient id="bark"><stop stop-color="#612637"/><stop offset=".38" stop-color="#e68a3e"/><stop offset=".65" stop-color="#ac5132"/><stop offset="1" stop-color="#59202c"/></linearGradient>
+<linearGradient id="fall" x2=".2" y2="1"><stop stop-color="#ffe05c"/><stop offset=".43" stop-color="#ff8622"/><stop offset=".8" stop-color="#e53422"/><stop offset="1" stop-color="#94132c"/></linearGradient>
+<g id="spray" stroke-linejoin="round">
+<path d="M-43 15-54 6-44 3-52-9-37-10-39-25-28-21-23-39-11-34 1-55 13-37 25-42 26-28 39-30 36-14 53-10 44 1 57 14 39 17 43 29 26 26 22 40 7 33-5 42-14 31-32 34-31 23-49 26Z" fill="url(#fall)" stroke="#612139" stroke-width="2.8"/>
+<path fill="#ffcf3d" d="M-35-9-31-20-21-15-19-28-7-22 2-39 7-19 24-25 19-10 37-13 26 0 10-4 1 5-15-4-22 4Z"/>
+<path fill="#fff196" d="M-21-15-10-17-6-11-13-8Z M2-31 9-15-1-17Z M18-16 29-21 24-12Z"/>
+<path fill="#c92d20" d="M-26 9-8 16-6 7 2 21 12 13 26 14 15 24-8 29Z"/>
+</g>
+</defs>
+<path fill="url(#bark)" stroke="#1a1930" stroke-linejoin="round" stroke-width="4" d="M-48 0Q-16-7-18-35L-21-74-68-114-43-103-54-139-29-100-16-92-20-164 4-140 12-96 53-153 32-102 81-129 16-68 16-27Q18-9 46 0L10-3 0 3-17-3Z"/>
+<path d="M-11-6-9-72-31-92-3-74-6-121 7-84 36-106 7-67 0-16Z" fill="#743134"/><path d="M-14-61-11-19-7-45Z" fill="#ffc16a"/>
+<use xlink:href="#spray" transform="translate(-42 -139) scale(1.23)"/>
+<use xlink:href="#spray" transform="translate(45 -152) scale(1.18)"/>
+<use xlink:href="#spray" transform="translate(-48 -182) scale(.94)"/>
+<use xlink:href="#spray" transform="translate(18 -192) scale(1.1)"/>
+<use xlink:href="#spray" transform="translate(-5 -137) scale(1.05)"/>
+<path d="M-17-62H-41V-46H-33V-54H-17Z" fill="#e1f4ff" stroke="#1a1930" stroke-width="3"/>
+<path d="M-37-42Q-51-25-37-25Q-24-25-37-42" fill="#fda526" stroke="#722f17" stroke-width="2"/>
+</svg>

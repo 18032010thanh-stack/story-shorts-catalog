@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="130" viewBox="0 0 100 130">
+<defs>
+<linearGradient id="amber"><stop stop-color="#723017"/><stop offset=".29" stop-color="#ffa91b"/><stop offset=".62" stop-color="#cf550f"/><stop offset="1" stop-color="#752109"/></linearGradient>
+</defs>
+<g transform="translate(50,65)">
+<path d="M8-30C54-42 52 17 23 12" stroke="#1a1930" stroke-width="17" fill="none"/>
+<path d="M8-30C54-42 52 17 23 12" stroke="#ffe5ad" stroke-width="9" fill="none"/>
+<path d="M-19-44H10V-29Q33-15 32 7L30 46Q29 58 20 58H-29Q-41 58-41 47L-43 4Q-42-15-19-29Z" fill="#ffe7ae" stroke="#171b30" stroke-width="5"/>
+<path d="M-36-5Q-18 1 25-6L24 44Q24 51 16 51H-28Q-36 51-36 42Z" fill="url(#amber)"/>
+<rect x="-25" y="-58" width="41" height="20" rx="5" fill="#bc1931" stroke="#171b30" stroke-width="4"/>
+<path d="M-20-53H9M-30-9Q-27-16-17-21M-35 7V30" stroke="#fff9cd" stroke-width="4" stroke-linecap="round"/>
+<path d="M-33 11Q-6 3 26 11V36Q-6 45-33 36Z" fill="#ffefbb" stroke="#913519" stroke-width="2"/>
+<path d="M-5 12C-6 16-23 30-6 35C9 35 4 23-5 12" fill="#b94b10"/><path d="M-9 25-10 29" stroke="white" stroke-linecap="round" stroke-width="3"/>
+</g></svg>
