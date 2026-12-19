@@ -57,3 +57,9 @@ modify('film.py',[(' if n in lib["vacation"]', ' if n in lib["responses"].split(
 
 from plan import plan
 plan()
+# Make room for the new vertical facial poses in this North American test.
+modify('film.py',[
+ ("   push(-3,-3)\n   for i in range(15):","   push(1,-26,.44)\n   for i in range(15):"),
+ ("rec(-103,-101,-74,103,0,RED);rec(41,-101,103,103,0,RED);leaf(-16,-1,.85)",
+  "rec(-103,-101,-53,103,0,RED);rec(54,-101,103,103,0,RED);leaf(3,9,.49)")
+])
