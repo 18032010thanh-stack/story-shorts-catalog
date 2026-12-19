@@ -1,0 +1,91 @@
+name: Countryballs Studio 3.2.1 • EP01 FINAL 1080p
+on:
+  push:
+    branches: [final/ep01-321]
+    paths: ['master/**', '.github/workflows/master.yml']
+permissions:
+  actions: read
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [0,1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50540398506
+          name: Countryballs-Studio-3.2.1
+          path: kit321
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50538264656
+          name: EP01-Mix-v4-PREVIEW
+          path: timed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: kit321/.agents/skills/countryballs-github/assets/studio/requirements.txt
+      - name: Verify Studio and render native 1080p
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          pip install -q -r kit321/.agents/skills/countryballs-github/assets/studio/requirements.txt
+          if ! command -v ffmpeg || ! ldconfig -p | grep libEGL.so.1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg libegl1 libgl1 fonts-dejavu-core
+          fi
+          python -u master/render.py ${{ matrix.scene }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-scene-${{ matrix.scene }}
+          path: |
+            build/
+            checks/
+          compression-level: 0
+          retention-days: 5
+  master:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hd-scene-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50538264656
+          name: EP01-Mix-v4-PREVIEW
+          path: timed
+      - name: Decode and inspect the joined film
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-pil python3-numpy
+          /usr/bin/python3 master/inspect_film.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Map-Panic-Club-EP01-FINAL-1080p
+          path: delivery/
+          compression-level: 0
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-FINAL-QA
+          path: checks/
+          retention-days: 90
