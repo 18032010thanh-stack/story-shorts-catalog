@@ -6,8 +6,8 @@ unzip -q studio.zip
 python Countryballs/Cong-cu/du_an.py check
 cp -r Countryballs/.agents/skills/countryballs-github/assets/studio studio
 python -m pip install -q -r studio/requirements.txt
-if ! command -v ffmpeg; then
+if ! command -v ffmpeg || ! ldconfig -p | grep -q libEGL.so.1; then
   sudo apt-get update -qq
-  sudo apt-get install -y ffmpeg
+  sudo apt-get install -y ffmpeg libegl1 libgl1 libfontconfig1 fonts-dejavu-core
 fi
 python prepare.py
