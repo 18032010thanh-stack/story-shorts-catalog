@@ -36,10 +36,8 @@ def frame_plan(row,t):
     # Named lenses sample a single atlas. Unrelated countries get a straight cut.
     if n==83:
         return ((132.7,38.4),90,'KDJ',155)
-    if n in (109,110,111,112,113,114,140,141,142,165,166,167):
-        return ((-102,39),28,'UMC',156)
-    if n in (63,94,132) and t>row['stop']-.65:
-        return (HOME[{63:'R',94:'K',132:'F'}[n]],{63:16,94:105,132:65}[n],'',0)
+    for at,center,k,cast in zip(D['mapChanges'],[(32,54),(126.6,40.3),(3.6,47.8)],[34,85,61],['PRY','K','FG']):
+        if at-.68<=t<at+.68:return center,k,cast,152
     if row['view']=='pair' or n in (3,4,11,45,78,95):
         if c in 'BFGP' and other in 'BFGP':return ((9.5,50.8),54,'BFGP',168)
         if c in 'PRY' and other in 'PRY':return ((29.5,54),51,'PRY',179)

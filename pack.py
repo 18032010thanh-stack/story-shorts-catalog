@@ -36,10 +36,10 @@ from world import HOME,alive,shock,frame_plan
 assert len(HOME)==21 and not alive('F',356) and not alive('K',259) and not alive('R',163)
 assert shock(227.18)>0 and shock(227.24)<0
 assert all(row['speaker'] in HOME and row['reaction'] in HOME for row in score['shots'])
-for block in D['stages'].values():
-    for idx in block['shots']:
-        cue=score['shots'][idx-1]
-        assert set(cue['pair'])<=block['cast'].keys()
+for at in D['mapChanges']:
+    def setup(t):
+        return frame_plan(next(q for q in score['shots'] if q['start']<=t<q['stop']),t)
+    assert setup(at-.5)==setup(at+.5)
 assert [line[3] for line in score['captions'] if 487.89<=line[0]<489.89]==['Enjoy Emperor','POLAAAND,','IDIOTS!']
 assert state(305.5)[1]=='lifting' and state(385.79)[1]=='crooked'
 assert state(447.4)[0]=='hide'

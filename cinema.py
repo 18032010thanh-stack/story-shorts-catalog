@@ -102,17 +102,20 @@ def general(t,row,who,amp,level):
     prop,_,hand=row['prop'].partition('@')
     m.caller=mate;m.tall=False;m.reaction=n%5;m.length=row['stop']-row['start']
     center,k,cast,r=frame_plan(row,t) if usa else (HOME[c],55,c,228)
-    detail=usa and (300.3<=t<306.9 or 382.5<=t<386.7 or 444.8<=t<446.95 or 447.3<=t<448.55)
+    takeover=next((at for at in D["mapChanges"] if at-.68<=t<at+.68),None) if usa else None
+    detail=usa and (300.3<=t<301.92 or 303.97<=t<306.9 or 382.5<=t<386.7 or 444.8<=t<446.95 or 447.3<=t<448.55)
     if detail:center,k,cast=TX,56,''
     elif usa and n in (109,110,111,112,113,114,140,141,142,165,166,167):
         center,k,cast,r=(HOME['C'],28,'C',221) if c=='C' else ((-102,32),23,'UM',154)
     origin=xy(HOME[c],center,k)
+    if usa and 298<=t<387.39 and c=='M' and not detail:
+        center,k,cast,r=HOME['M'],44,'M',211
     cx=cy=dx=roll=0;z=1
-    if cast:
+    if cast and takeover is None:
         cx=origin[0]*.34;cy=origin[1]*.68-54
-        if len(cast)==1 and row['view']=='duo':cx=273 if row['pair'][0]==c else -273
+        if takeover is None and len(cast)==1 and row['view']=='duo':cx=273 if row['pair'][0]==c else -273
     if level>=2:
-        if n in (15,49,64,87,125,150,159,177,184):
+        if takeover is None and n in (15,49,64,87,125,150,159,177,184):
             z,dx,roll=lens(t,[(peak,'impact')],level)
         if n in (46,68,121,129):cx+=85*(zoom(d,.12,.76)-.5)
         if n==83 and usa:
@@ -127,8 +130,10 @@ def general(t,row,who,amp,level):
             u=zoom(t,300.32,301.1)*(1-zoom(t,305.31,306.32)) if t<380 else beat(t,383.94,384.65,385.64) if t<400 else 1-zoom(t,447.3,448.16)
             ruler(474-245*u,243-311*u,1.75,-60+39*u)
         if 385.6<t<386.25:burst(201,-172,t,385.6)
-    elif not cast:
-        push(0,-15,1.5+.32*pulse(p,.87,.09));m.obj('crown' if c=='P' else 'danger',t,p);end()
+    elif takeover is not None and t>=takeover:
+        u=zoom(t,takeover,takeover+.27)
+        push(0,-150+120*u,.5+.42*u+.14*pulse(t,takeover+.29,.08),-10+10*u)
+        m.obj('crown',t,u);end()
     for role in sorted(cast,key=lambda a:a==c):
         if usa and not alive(role,t):continue
         x,y=xy(HOME[role],center,k)
@@ -140,16 +145,21 @@ def general(t,row,who,amp,level):
         face={'+':'smile','-':'dry','?':'nervous','!':'stern'}[row['mood']] if lead else ('panic' if d>.19 and row['mood']=='!' else 'nervous')
         if role=='P' and not lead and t>163:face='knowing'
         if n==83 and role=='J':face='panic'
+        if takeover is not None:
+            face='panic' if role in 'RYKF' else 'knowing' if role=='P' else 'nervous'
+            look=xy(center,HOME[role],k)
         at=227.26 if n==83 and role=='J' else peak+(.18 if role==mate else .34)
         action=pose(role,t,row['motion'] if lead else [(at,'recoil' if face=='panic' else 'nod',side)])
         if usa and n in (109,110,111,112,113,114,140,141,142,165,166,167):action=track(role,t)
-        rr=r if lead else r*.76
+        if takeover is not None:
+            action=pose(role,t,[(takeover-.19,'recoil',side)] if role in 'RKFY' else [(takeover+.18,'hop',side)])
+        rr=r if lead or takeover is not None else r*.76
         if role in 'DK' and len(cast)>1:rr=min(rr,k*2.06)
         if n==83 and role=='K':
             push(x-199,y+64,.87);m.obj('danger',t,p);end()
         actor(role,t,(x,y,rr),action,look,face,only(role,who,amp),.85 if lead else .66,hand if lead else '',minimal=role in 'UCM')
         if not lead and role==mate and row['mood']=='!':burst(x-side*rr,y-rr,t,at)
-    if len(cast)==1 and row['view']=='duo' and prop not in ('clear','empire','missing','korea','takeover','wipe','france','theft','restoretx','crooked','alaska','neighbors'):
+    if takeover is None and len(cast)==1 and row['view']=='duo' and prop not in ('clear','empire','missing','korea','takeover','wipe','france','theft','restoretx','crooked','alaska','neighbors'):
         push(667 if cx>0 else -667,-43+11*sin(t*5),1.94*(.79+.21*zoom(d,0,.2)),3*sin(3*t));m.obj(prop,t,p);end()
     end()
 def draw(frame,level,width):
