@@ -15,7 +15,7 @@
 # Famous last words
 16 PR P? solo dayoff
 17+0.65 PR P! pair radar
-19 GP G- pair dove
+19 GP G- pair peace
 21 PR R+ pair dove
 22 PR R- duo pencil
 23 XU X+ pair clear
@@ -41,7 +41,7 @@
 48 PR R+ duo hour1
 49 UG G! pair sos
 51 FG F+ duo crown
-53 FG G! pair papers
+53 FG G! pair vote
 54 UG U- pair coins
 56 UC U+ duo airplane
 57 UC U+ pair trip
@@ -70,7 +70,7 @@
 79+2.08 GP G! duo empire
 81+0.68 BP B? pair empire
 83+0.49 PG P- duo hour2@rifle
-84+1.58 PG G! pair dove
+84+1.58 PG G! pair peace
 85+2.42 PF F+ pair empire
 87+0.84 BP B? duo empire
 88+1.92 BG G! solo hour1
@@ -80,7 +80,7 @@
 # Hour eight
 94 XJ X+ pair routes
 95+1.39 XJ X+ duo hour8
-96 XU X- pair nap
+96 XU X- duo nap
 96+2.22 JD J! duo radar
 99 DK K! duo danger
 99+2.65 DK D! pair danger
@@ -94,8 +94,8 @@
 109+1.74 JD J! duo sos
 # Closed for business
 111 XK X- solo overload
-113 XK X! duo hour0
-114 XK K? pair dove
+113 XK X! duo patience
+114 XK K? pair peace
 116 XK X- duo stock@rifle
 117 XK K! pair siren
 118 XK X! duo wipe@rifle
@@ -113,7 +113,7 @@
 133 GC G? pair lens
 135 CG C- pair dead
 137 MU M+ duo hour16
-137+0.79 MU M+ pair nap
+137+0.79 MU M+ duo nap
 139 CM C- pair pencil
 140 CM C+ duo alaska
 141+0.44 CM M+ pair alaska
@@ -135,7 +135,7 @@
 159-1.08 PF F! pair empire
 159+1.62 GF G! pair siren
 160+2.31 FP F+ duo dumpling
-162 FP F+ pair dove
+162 FP F+ pair peace
 163 PF P- solo clock@rifle
 165 PF F! pair baguette
 165+1.90 PF P! duo france
@@ -143,8 +143,8 @@
 169 PG P+ duo dove@lowergun
 170+1.78 XP X? pair empire
 172+0.43 PX P- duo neighbors@rifle
-173+0.41 XP X! pair dove
-174+1.10 JP J+ pair dove
+173+0.41 XP X! pair peace
+174+1.10 JP J+ pair peace
 175+0.94 JD D? duo hour23
 # Put it back
 177 CM C! duo hour23
@@ -153,7 +153,7 @@
 180 UC U+ duo hour24
 180+1.05 UC U+ pair trip
 181+0.5 UC C+ pair clear
-182 UM M+ pair dove
+182 UM M+ pair peace
 183 UC C+ solo pencil
 184 UB U+ duo world
 185+1.36 UB B! pair sos
@@ -166,7 +166,7 @@
 191 UP P+ solo trip
 191+1.87 UP U! pair dayoff
 192+1.55 UP P? duo dove
-193+1.6 UP P+ pair dove
+193+1.6 UP P+ pair peace
 194+0.3 UP U! duo empire
 195+1.12 UX X! pair sos
 196+1.46 UX U- pair korea
@@ -177,10 +177,10 @@
 203 UM M+ pair wind
 204 UC C+ pair wind
 # A whole year
-205+0.74 UP P+ pair dove
+205+0.74 UP P+ pair peace
 207-0.46 UP P+ duo empire
 207+1.24 GP G! pair siren
-208 GP G! duo radar
+208 GP G! solo radar
 209+0.91 BP B- pair lens
 210+1.86 XJ X! pair hotline
 212+1.1 JX J! pair korea

@@ -39,8 +39,6 @@ Path('studio/library.json').write_text(json.dumps(lib))
 modify('film.py',[('def obj(n,t,p):',Path('props.py').read_text()+'\ndef obj(n,t,p):'),(' if n in lib["war"]',' if n in lib["vacation"].split():return holiday(n,t,p)\n if n in lib["war"]'),(' return surface\ndef frames',' hour_mark(t)\n return surface\ndef frames'),('reaction=(k+3*i)%5','reaction=(k+3*i)%5; k=i')])
 modify('timeline.py',[(' start=F*(40*i); dur=F*40*(i+1)-start',""" start=0 if i==0 else scenes[i-1]['shots'][-1]['stop']
  dur=int(sum(v['weight'] for v in sc['shots']))""")])
-from plan import plan
-plan()
 # Cache a country's rendered land chart within a job.
 modify('atlas.py',[("world=[(i['properties']['ADM0_A3'],shape(i['geometry'])) for i in json.load(open('map.json'))['features']]", "world=countries()"),("  print(key,flush=True)", "  if not key.startswith('both') and Path(key+'.png').exists():continue\n  print(key,flush=True)")])
 modify('film.py',[('def load(key):','def load(key):'),('@lru_cache(None)\ndef load(key):','@lru_cache(7)\ndef load(key):'),("  g.drawImage(load(key),","  g.drawImage(load(key+sc['pair'] if key=='both' else key),")])
@@ -53,3 +51,9 @@ modify('atlas.py',[('for key,(x,y,k,focus) in zones.items():',"""for key,(x,y,k,
    if annexed:
     for sy in range(-420,1500,96):rec(-550,sy,2470,sy+22,0,'55ffffff')""")])
 modify('film.py',[("load(key+sc['pair'] if key=='both' else key)", "load(key+os.environ['MAP_PHASE']+(sc['pair'] if key=='both' else ''))")])
+lib['responses']='safe sos lens papers vote patience peace'
+Path('studio/library.json').write_text(json.dumps(lib))
+modify('film.py',[(' if n in lib["vacation"]', ' if n in lib["responses"].split():return response(n,t,p)\n if n in lib["vacation"]'),('show(960,904,1.43)','show(960,866,1.37)')])
+
+from plan import plan
+plan()

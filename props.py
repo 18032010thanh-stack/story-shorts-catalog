@@ -105,8 +105,8 @@ def panel(n,t,p):
   path(b,ink,1.3)
  end()
  txt={'wipe':'PRK','korea':'CHINA','empire':'POLAND','france':'FRANCE','takeover':'POLAND','missing':'RUSSIA?','neighbors':'PL  +  CN','alaska':'ALASKA'}[n]
- if n=='france' and t>353:txt='POLAND'
- if n=='wipe' and u>.65:txt='CHINA'
+ if n=='france' and (t>355 or u>.53):txt='POLAND'
+ if n=='wipe' and u>.48:txt='CHINA'
  boxy(-80,53,80,91,7,ink,3);label(txt,0,81,25)
  if n=='missing':label('?',29,-6,70,ink)
  elif n=='neighbors':
@@ -126,3 +126,46 @@ def hour_mark(t):
  boxy(0,0,w,91,23,ink,6);rec(9,8,w-9,83,16,'263655')
  push(53,45,.33);clock(d,True);end()
  label(txt,95+(w-103)/2,61,43 if start==0 else 48,W);end()
+
+def response(n,t,p):
+ u=zoom(p,.1,.85)
+ if n=='sos':
+  for i in range(3):
+   f=(.96*t+i/3)%1
+   disk(0,0,63+40*f,('%02x'%int(235*(1-f)))+'fffbd1',5)
+  push(0,0,1+.045*sin(t*11),-6+4*sin(t*7))
+  boxy(-94,-46,94,46,19,'b41139',6);rec(-85,-38,85,33,12,'f53145')
+  label('SOS',0,23,61,W);end()
+ elif n=='safe':
+  shape2([(-75,-64),(0,-88),(75,-64),(70,25),(50,58),(0,92),(-50,58),(-70,25)],'1e478b',6)
+  shape2([(-64,-54),(0,-74),(64,-54),(58,21),(42,47),(0,76),(-42,47),(-58,21)],'358beb',2)
+  star(0,-1,51,gold);fx(-24,-34,.65+.5*sin(t*6))
+ elif n=='lens':
+  push(-5+17*sin(t*4),-12+9*cos(t*4),1,-9)
+  line((38,38),(85,85),ink,31);line((41,41),(83,83),gold,18)
+  dot(-5,-5,66,'abbbf3ff',8)
+  for j in [-1,1]:
+   for h in [-1,1]:
+    rec(j*16-14,h*16-14,j*16+14,h*16+14,3,('ff3952' if (j==h) else W))
+  path(P().moveTo(-54,-24).quadTo(-43,-52,-16,-54),W,8)
+  end()
+ elif n in ('papers','vote'):
+  push(0,0,1,-10)
+  boxy(-72,-83,72,88,8,'ffedb0')
+  rec(-65,-77,65,79,4,'fffcf0')
+  label('VOTE' if n=='vote' else 'I QUIT',0,-21,35,ink)
+  for j in range(3):line((-48,-4+16*j),(47,-4+16*j),'626c92',4)
+  if n=='vote':
+   for side in [-1,1]:line((-42,side*47),(42,-side*47),RED,12)
+  else:
+   path(P().moveTo(-42,57).quadTo(-10,27,-29,68).quadTo(9,33,32,58),RED,6)
+  end()
+ elif n=='patience':
+  boxy(-117,-58,117,58,16,ink,5);label('PATIENCE',0,-9,29)
+  rec(-95,5,95,37,7,'513050');rec(-95,5,-95+190*(1-u),37,7,RED)
+  if u>.75:label('0',0,34,32,gold)
+ elif n=='peace':
+  dot(0,0,82,ink);disk(0,0,69,'46da91')
+  line((0,-68),(0,70),W,10)
+  for i in (-1,1):line((0,7),(i*52,46),W,10)
+  fx(52,-56,.68+.47*sin(t*6))
