@@ -1,0 +1,46 @@
+name: Canada short preview
+on:
+  push:
+    branches: [shorts/canada-01]
+    paths: ['Shorts/Canada/**', '.github/workflows/canada-preview.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Countryballs/.agents/skills/countryballs-github/assets/studio
+            Shorts/Canada
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare 3.1.1
+        run: |
+          sudo apt-get update -qq &
+          pid=$!
+          python -m pip install --quiet -r Countryballs/.agents/skills/countryballs-github/assets/studio/requirements.txt
+          wait "$pid"
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+      - name: Load user music excerpt
+        env:
+          SONG_KEY: ${{ secrets.CB_CANADA_01_MIX_6219 }}
+        run: openssl enc -d -aes-256-cbc -pbkdf2 -iter 120000 -pass env:SONG_KEY -in Shorts/Canada/clip.enc -out Shorts/Canada/mix.mp3
+      - name: Render full preview
+        run: python -u Shorts/Canada/pilot.py
+      - name: Inspect decoded audio and picture
+        working-directory: Shorts/Canada/review
+        run: |
+          ffmpeg -v error -xerror -i Canada-Preview.mp4 -f null -
+          ffprobe -v error -show_streams -of json Canada-Preview.mp4 | python -c 'import sys,json;v,a=json.load(sys.stdin)["streams"];print(v["width"],v["height"],v["nb_frames"],a["duration"]);assert (v["width"],v["height"],int(v["nb_frames"]))==(720,1280,720) and abs(float(a["duration"])-24)<.05'
+          ffmpeg -hide_banner -i Canada-Preview.mp4 -af volumedetect -vf blackdetect=d=0.1:pix_th=0.05 -f null - 2>&1 | grep -E 'volume|black_start'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Canada-review
+          path: Shorts/Canada/review/
+          retention-days: 10
+          if-no-files-found: error
