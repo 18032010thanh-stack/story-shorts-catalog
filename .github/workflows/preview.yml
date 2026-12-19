@@ -8,6 +8,7 @@ env:
   PYTHONDONTWRITEBYTECODE: '1'
 jobs:
   scene:
+    if: "!contains(github.event.head_commit.message, '[kit]')"
     strategy:
       fail-fast: false
       max-parallel: 7
@@ -97,3 +98,31 @@ jobs:
           name: Long-checks
           path: checks/
           retention-days: 20
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: setup.sh
+      - run: bash setup.sh
+      - name: Smoke test both planning modes, draw the boards and check manifest
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: python -u pack.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Countryballs-Studio-3.1.1-Cinematic-A2-B3-C3
+          path: Countryballs/
+          include-hidden-files: true
+          retention-days: 60
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Storyboards-Animatic-and-Timing
+          path: board/
+          retention-days: 30

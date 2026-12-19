@@ -9,6 +9,7 @@ from dialogue import Captions,shot_at,export_srt
 assert not m.shorts and os.getenv('RUNNER_ENVIRONMENT')=='github-hosted'
 book=read('score')
 fps=book['fps']
+usa=book.get('project',{}).get('name')=='USA-Day-Off'
 rows=book['shots']
 starts=[row['start'] for row in rows]
 text=Captions(book)
@@ -148,7 +149,7 @@ def general(t,row,who,amp,level):
     speak=row['speaker'];mate=row['reaction'];v=row['view']
     prop,_,hand=row['prop'].partition('@')
     m.caller=mate;m.tall=False;m.reaction=row["id"]%5;m.length=duration
-    phase=sum(t>=mark for mark in D['mapChanges'])
+    phase=sum(t>=mark for mark in D['mapChanges']) if usa else 0
     motion=pose(speak,t,row['motion'])
     peak=row['motion'][0][0]
     z,dx,roll=lens(t,[(peak,row['lens'])],level,motion[0]*230)
@@ -165,7 +166,7 @@ def general(t,row,who,amp,level):
         if islead and prop in ('sos','siren','trip','danger','dead','missing'):face='panic'
         keys=[(peak+.195,'recoil' if row['mood']=='!' else 'nod',side)]
         movement=motion if islead else pose(c,t,keys)
-        if level==3 and c=='P' and t>162.8 and islead:
+        if usa and level==3 and c=='P' and t>162.8 and islead:
             face='knowing' if row['mood']=='+' else 'stern'
         actor(c,t,(x,y,r),movement,(side,.11 if islead else -.12),face,only(c,who,amp),.78 if r>226 else .92,hand if islead else '')
         if not islead and level>=2 and row['mood']=='!':burst(x-172*side,y-r,t,peak+.09)
@@ -199,13 +200,14 @@ def draw(frame,level,width):
     amp=book['volume'][frame] if who else 0
     canvas=s.Surface(width,width*9//16);m.g=canvas.getCanvas()
     m.g.clear(m.col('15a3ed'));m.g.scale(width/1920,width/1920)
-    if 67.4<=t<85.2:north(t,who,amp,level)
+    if not usa:general(t,q,who,amp,level)
+    elif 67.4<=t<85.2:north(t,who,amp,level)
     elif 12.9<=t<17.4:france(t,who,amp,level)
     elif 298.1<=t<310.4 or 379.5<=t<387.4 or 443.4<=t<452.4:border(t,who,amp,level)
     else:general(t,q,who,amp,level)
     if level>=2:
         m.rec(0,0,1920,1080,0,m.rad(960,500,1200,'00071728','00071728','33071728'))
-    m.hour_mark(t)
+    if usa:m.hour_mark(t)
     text.draw(m.g,t)
     return canvas.makeImageSnapshot()
 
@@ -229,6 +231,7 @@ def movie(name,lo,hi,width,level,review):
     Path('../checks/'+name+'.json').write_text(json.dumps(dict(frames=hi-lo,captions=sorted(text.seen),fps=fps)))
 def run(part):
     if part=='tests':
+        assert usa,'The 7 preview cuts belong to USA-Day-Off'
         for name,(lo,hi) in D['clips'].items():
             for level in ([1,2,3] if name=='North' else [3]):
                 title=name+str(level)
@@ -236,7 +239,8 @@ def run(part):
                 movie(title,round(lo*fps),round(hi*fps),1280,level,[round(t*fps) for t in marks])
     else:
         part=int(part)
-        section=[r for r in rows if (r['chapter']-1)//2==part]
+        section=[r for r in rows if (r['chapter']-1)//book['project'].get('chapterGroup',2)==part]
         frames=[round((r['start']*.55+r['stop']*.45)*fps) for r in section]
         movie('part%d'%part,round(section[0]['start']*fps),round(section[-1]['stop']*fps),960,3,frames)
 if __name__=='__main__':run(sys.argv[1])
+

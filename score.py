@@ -13,7 +13,13 @@ def compile_score(folder,audio,fps=30):
     assert os.getenv('RUNNER_ENVIRONMENT')=='github-hosted'
     folder=Path(folder)
     load=lambda key:json.loads((folder/(key+'.json')).read_text())
-    times,lines,north=map(load,['times','lines','north'])
+    times,lines=map(load,['times','lines'])
+    project=load('project') if (folder/'project.json').exists() else {'name':'Custom'}
+    usa=project['name']=='USA-Day-Off'
+    north=load('north') if usa else {'captions':[]}
+    manual=project.get('manualDialogue') if usa else None
+    fps=int(os.getenv('CB_FPS',project.get('fps',fps)))
+    assert 10<=fps<=60
     words=load('words') if (folder/'words.json').exists() else []
     stream=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-select_streams','a:0','-of','json',audio]))['streams'][0]
     duration=float(stream['duration'])
@@ -46,7 +52,7 @@ def compile_score(folder,audio,fps=30):
         t=row['start'];end=shots[i+1]['start'] if i+1<len(shots) else duration
         assert t<end<=duration
         row['stop']=end
-        row['state']=state(t)
+        row['state']=state(t) if usa else []
         groups=line.split('|')
         weights=np.array([sum(2+len(w)**.65 for w in g.split()) for g in groups])
         edges=[t]
@@ -60,9 +66,10 @@ def compile_score(folder,audio,fps=30):
                 edges.append(round(max(edges[-1]+.22,min(end-.22*(len(groups)-j),aligned)),3))
             cursor+=len(g.split())
         edges.append(end)
-        if not (67.4<t<85.21):
+        if not manual or not manual[0]<=t<manual[1]:
             for a,b,g in zip(edges,edges[1:],groups):
-                if a<67.4:b=min(b,67.4)
+                if manual and a<manual[0]:b=min(b,manual[0])
+                if a>=b:continue
                 captions.append([a,b,row['speaker'],g,int(g.isupper() or '!' in g or g in ('protection,','Texas','a vacation.'))])
         section=level[round(t*fps):round(end*fps)]
         peaks=find_peaks(section,distance=round(.64*fps),prominence=.29)[0]
@@ -83,7 +90,7 @@ def compile_score(folder,audio,fps=30):
         row['reaction']=row['pair'].replace(row['speaker'],'')
     captions+=north['captions']
     captions.sort()
-    score=dict(fps=fps,frames=frames,duration=duration,chapters=chapters,shots=shots,captions=captions,volume=level.round(3).tolist())
+    score=dict(project=project,fps=fps,frames=frames,duration=duration,chapters=chapters,shots=shots,captions=captions,volume=level.round(3).tolist())
     Path('score.json').write_text(json.dumps(score,ensure_ascii=False))
     read('score.json')
     export_srt(captions,'English.srt')
@@ -92,3 +99,4 @@ def compile_score(folder,audio,fps=30):
     return score
 if __name__=='__main__':
     compile_score(sys.argv[1],sys.argv[2],int(os.getenv('CB_FPS','30')))
+

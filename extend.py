@@ -111,12 +111,17 @@ for name in 'cinema.py stage.py score.py presets.json direction.json'.split():
     note(skill/'public-files.txt','assets/studio/'+name)
 sample2=root/'Huong-dan'/'Cinematic'
 sample2.mkdir()
-for name in 'north.json shots.txt times.json lines.json words.json'.split():
-    if Path(name).exists():shutil.copy(name,sample2)
+for name in 'project.json north.json shots.txt times.json lines.json words.json'.split():
+    shutil.copy(name,sample2)
 for name in 'UPDATE-3.1.1.txt DIRECTOR-GUIDE.md CHANGELOG.md MIGRATION.md'.split():
-    if Path(name).exists():shutil.copy(name,root)
+    shutil.copy(name,root)
 for name in 'ACTING-GUIDE.md CAMERA-GUIDE.md COMEDY-GUIDE.md QUALITY-CHECKLIST.md'.split():
-    if Path(name).exists():shutil.copy(name,sample2)
+    shutil.copy(name,sample2)
+shutil.copy('assemble.py',sample2)
+shutil.copy('portable.yml',sample2/'preview.yml')
+for title,key in [('CHARACTER-PROFILES','profiles'),('CAMERA-PRESETS','camera'),('MOTION-PRESETS','motion')]:
+    (sample2/(title+'.json')).write_text(json.dumps(json.loads((studio/'presets.json').read_text())[key],indent=2))
+note(skill/'SKILL.md','For A2, B3 and C3 use UPDATE-3.1.1.txt first. The current kit is preview-only. Use the supplied read-only workflow and do not call submit or a release command.')
 # A portable kit cannot inadvertently publish a video via submit.
 edit(skill/'scripts/studio.py',"if __name__=='__main__':","if __name__=='__main__' and 'submit' in sys.argv:raise SystemExit('Preview only. Read UPDATE-3.1.1.txt')\nif __name__=='__main__':")
 wf=skill/'assets/studio.yml'
@@ -125,4 +130,5 @@ manifest=root/'SHA256SUMS.txt'
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 manifest.write_text(''.join(sha(p)+'  '+p.relative_to(root).as_posix()+'\n' for p in sorted(root.rglob('*')) if p.is_file() and p!=manifest))
+
 
