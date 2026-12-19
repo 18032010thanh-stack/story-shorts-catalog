@@ -14,9 +14,9 @@ assert all(p in files for p in (S/'SKILL.md',S/'assets/studio/map.json',S/'asset
 print('Checked',len(files),'files')
 if '--check' in sys.argv:sys.exit()
 assert digest(movie)==sha
-files.append(movie)
+files.extend([movie,S/'assets/art/EP01.png'])
 manifest=''.join(digest(f)+'  '+f.as_posix()+'\n' for f in sorted(files))
-out=Path('Countryballs-Shorts-Studio-v1.0.0.zip')
+out=Path('Countryballs-Shorts-Studio-v1.0.1.zip')
 with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for f in sorted(files):z.write(f,'Countryballs-Shorts/'+f.as_posix(),compress_type=zipfile.ZIP_STORED if f.suffix in ['.png','.mp4'] else zipfile.ZIP_DEFLATED)
  z.writestr('Countryballs-Shorts/SHA256SUMS.txt',manifest)

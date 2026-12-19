@@ -21,16 +21,21 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download canada-v4-final -p Canada-V4-Royalty-FINAL.mp4 -D .agents/skills/countryballs-shorts/assets/ep01
-          python tools/package.py
+
       - name: Restore and validate
-        working-directory: test/Countryballs-Shorts
+
         run: |
-          sha256sum -c SHA256SUMS.txt --quiet
+
           sudo apt-get update -qq &
           pid=$!
           pip install -q -r .agents/skills/countryballs-shorts/assets/studio/requirements.txt cairosvg
           wait "$pid"
           sudo apt-get install -qq -y ffmpeg fonts-dejavu-core libegl1 libgl1 libcairo2 >/dev/null
+          python tools/gallery.py
+          cp .agents/skills/countryballs-shorts/assets/art/EP01.png EP01.png
+          python tools/package.py
+          cd test/Countryballs-Shorts
+          sha256sum -c SHA256SUMS.txt --quiet
           python ../../tools/smoke.py
           ep=.agents/skills/countryballs-shorts/assets/ep01
           python -u "$ep/render.py"
@@ -44,8 +49,9 @@ jobs:
         with:
           name: shorts-studio
           path: |
-            Countryballs-Shorts-Studio-v1.0.0.zip
+            Countryballs-Shorts-Studio-v1.0.1.zip
             SHA256SUMS.txt
+            EP01.png
           compression-level: 0
   publish:
     needs: verify
@@ -61,5 +67,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS.txt
-          gh release create countryballs-shorts-studio-v1.0.0 Countryballs-Shorts-Studio-v1.0.0.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title "Countryballs Shorts Studio 1.0 · Canada V4" --notes "Tải Countryballs-Shorts-Studio-v1.0.0.zip, giải nén và mở 00-BAT-DAU.md. Có skill riêng, công cụ thoại và phụ đề, pipeline GitHub preview/FINAL, SVG, bản đồ và EP01 Canada V4 gồm mã dựng và MP4 gốc. EP02 tự biên đạo. Không kèm khóa API hay các track âm thanh rời. Bản video dài 3.1.1 giữ nguyên."
+          gh release create countryballs-shorts-studio-v1.0.1 Countryballs-Shorts-Studio-v1.0.1.zip SHA256SUMS.txt EP01.png --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title "Countryballs Shorts Studio 1.0.1 · Canada V4" --notes "Tải Countryballs-Shorts-Studio-v1.0.1.zip, giải nén và mở 00-BAT-DAU.md. Có thư viện 10 đạo cụ EP01, skill riêng, công cụ thoại và phụ đề, pipeline GitHub preview/FINAL, SVG, bản đồ và EP01 Canada V4 gồm mã dựng và MP4 gốc. EP02 tự biên đạo. Không kèm khóa API hay các track âm thanh rời. Bản video dài 3.1.1 giữ nguyên."
 

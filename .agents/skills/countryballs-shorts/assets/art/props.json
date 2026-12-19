@@ -1,0 +1,132 @@
+{
+  "helm": {
+    "name": "Mũ gạc nai",
+    "episode": "EP01",
+    "svg": true,
+    "origin": [
+      180,
+      196
+    ],
+    "preview": [
+      0.66,
+      55
+    ]
+  },
+  "stick": {
+    "name": "Gậy hockey",
+    "episode": "EP01",
+    "svg": true,
+    "origin": [
+      18,
+      140
+    ],
+    "preview": [
+      0.66,
+      0
+    ]
+  },
+  "puck": {
+    "name": "Puck",
+    "episode": "EP01",
+    "svg": true,
+    "origin": [
+      33,
+      18
+    ],
+    "preview": [
+      2.1,
+      0
+    ]
+  },
+  "maple": {
+    "name": "Cây phong",
+    "episode": "EP01",
+    "svg": true,
+    "origin": [
+      116,
+      255
+    ],
+    "preview": [
+      0.67,
+      82
+    ]
+  },
+  "syrup": {
+    "name": "Bình siro",
+    "episode": "EP01",
+    "svg": true,
+    "origin": [
+      50,
+      65
+    ],
+    "preview": [
+      1.32,
+      0
+    ]
+  },
+  "saw": {
+    "name": "Cưa tay",
+    "episode": "EP01",
+    "svg": true,
+    "origin": [
+      94,
+      34
+    ],
+    "preview": [
+      1.1,
+      0
+    ]
+  },
+  "glasses": {
+    "name": "Kính Mỹ",
+    "episode": "EP01",
+    "svg": false,
+    "origin": [
+      0,
+      0
+    ],
+    "preview": [
+      1.4,
+      0
+    ]
+  },
+  "top": {
+    "name": "Mũ Anh",
+    "episode": "EP01",
+    "svg": false,
+    "origin": [
+      0,
+      0
+    ],
+    "preview": [
+      1.4,
+      46
+    ]
+  },
+  "cakes": {
+    "name": "Pancake",
+    "episode": "EP01",
+    "svg": false,
+    "origin": [
+      0,
+      0
+    ],
+    "preview": [
+      1.5,
+      0
+    ]
+  },
+  "penalty": {
+    "name": "Khung phạt",
+    "episode": "EP01",
+    "svg": false,
+    "origin": [
+      0,
+      0
+    ],
+    "preview": [
+      0.47,
+      0
+    ]
+  }
+}
