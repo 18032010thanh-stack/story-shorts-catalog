@@ -16,4 +16,5 @@ p.write_text(p.read_text().replace('-preset veryfast -crf 17','-preset fast -crf
 src=Path('../kit321/NightDesk/desk_film.py').read_text()
 assert src.count('lo,hi,960,3,review')==1
 src=src.replace('lo,hi,960,3,review','lo,hi,1920,3,review').replace('[2,4,6,8,10]','range(1,11)')
+src=src.replace('def draw(frame,level,width):',Path('../master/props_hd.py').read_text()+'\n'+'def draw(frame,level,width):')
 exec(compile(src,'desk_film.py','exec'),{})
