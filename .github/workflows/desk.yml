@@ -26,6 +26,7 @@ jobs:
           path: timed/
           retention-days: 30
   film:
+    if: "!contains(github.event.head_commit.message, '[listen]')"
     needs: mix
     runs-on: ubuntu-24.04
     timeout-minutes: 18
@@ -104,14 +105,17 @@ jobs:
           name: EP01-Mix-v4-PREVIEW
           path: timed/
       - run: |
-          pip -q install faster-whisper
+          pip -q install faster-whisper imageio-ffmpeg
           python - <<'PY'
           import json,re
           from difflib import SequenceMatcher
           from faster_whisper import WhisperModel
           model=WhisperModel("base.en",device="cpu",compute_type="int8",cpu_threads=3)
+          import subprocess, imageio_ffmpeg, numpy as np
+          pcm=subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-i','timed/dialogue.m4a','-ac','1','-ar','16000','-f','f32le','-'])
+          audio=np.frombuffer(pcm,dtype="<f4")
           words=[]
-          for s in model.transcribe("timed/dialogue.m4a",beam_size=2,condition_on_previous_text=False)[0]:
+          for s in model.transcribe(audio,beam_size=2,condition_on_previous_text=False)[0]:
               words.append(s.text)
               print(round(s.start,2),s.text,flush=True)
           raw=' '.join(words)
