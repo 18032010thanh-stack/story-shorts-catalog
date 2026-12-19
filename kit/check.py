@@ -18,9 +18,11 @@ assert all('[' not in g and ']' not in g for a,e,c,g,*_ in b['captions'])
 shutil.copy('timed/score.json','studio')
 sys.path.insert(0,str(Path('studio').resolve()))
 os.chdir('studio')
-import cinema
-cinema.usa=True
-for t in (12.9,69,227.22):
+import cinema,runpy
+cinema.movie=lambda *args:None
+sys.argv=['desk_film.py','0']
+runpy.run_path('../Countryballs/NightDesk/desk_film.py')
+for t in (12.9,75,187.22,208.22,292.9,395.5):
  f=round(t*30)
  assert cinema.draw(f,3,640).tobytes()==cinema.draw(f,3,640).tobytes()
 os.chdir('..')
