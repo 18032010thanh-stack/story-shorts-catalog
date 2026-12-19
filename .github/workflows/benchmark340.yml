@@ -41,6 +41,7 @@ jobs:
           cp -r NightDesk/{scenes,*.py} timed/score.json studio/
           python -m pip install -q -r studio/requirements.txt
           cd studio
+          if ! ldconfig -p | grep libEGL.so.1; then sudo apt-get update -qq && sudo apt-get install -y libegl1 libgl1 fonts-dejavu-core; fi
           python smoke.py
   film:
     needs: smoke
