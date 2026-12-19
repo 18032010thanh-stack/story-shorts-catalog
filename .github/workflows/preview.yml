@@ -1,13 +1,13 @@
-name: Countryballs Studio 3.1.1 • Dialogue library and captioned preview
+name: Countryballs Studio 3.1.1 • dialogue timing
 on:
   push:
     branches: [preview/usa-gaze-311]
 permissions:
   contents: read
 jobs:
-  acting:
+  source:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,51 +15,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
-          cache-dependency-path: setup.sh
-      - run: bash setup.sh
-      - name: Stage the conversation in the 3.1.1 atlas and animate the eye lines
+      - name: Find source word boundaries
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          HF_HUB_DISABLE_XET: '1'
         run: |
-          mkdir review checks
-          cp Countryballs/Huong-dan/Dialogue/{acting.py,north.json} studio/
-          cd studio
-          python -u acting.py
-          python atlas.py 0
-          python - <<'PYTEST'
-          import json,film,dialogue
-          from pathlib import Path
-          q=next(s for s in film.scenes[0]['shots'] if s['view']=='pair')
-          f=(q['start']+q['stop'])//2
-          a=film.render(f,q).makeImageSnapshot().tobytes()
-          Path('captions.json').write_text(json.dumps(dict(captions=[[0,40,q['actor'],'Hold on!',1]])))
-          dialogue.load_track.cache_clear()
-          b=film.render(f,q).makeImageSnapshot().tobytes()
-          assert len(a)==len(b) and dialogue.load_track().seen=={0} and a[-1920*4*160:]!=b[-1920*4*160:]
-          PYTEST
-      - name: Copy the original AAC and verify picture and sound
-        run: |
-          ffmpeg -v error -i acting.mp4 -ss 67.4 -t 17.8 -i source.m4a -map 0:v -map 1:a -c copy -movflags +faststart review/North-America-PREVIEW.mp4
-          ffmpeg -xerror -v error -i review/North-America-PREVIEW.mp4 -f null -
-          python verify_preview.py
+          python -m pip install -q faster-whisper==1.2.1
+          python -u analyze.py
       - uses: actions/upload-artifact@v4
         with:
-          name: North-America-Captioned-PREVIEW
-          path: review/
-          compression-level: 0
-          retention-days: 30
-      - name: Verify and package the portable Studio library
-        run: |
-          python -B pack.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Countryballs-Studio-3.1.1-Dialogue
-          path: Countryballs/
-          include-hidden-files: true
-          retention-days: 60
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Acting-checks
-          path: checks/
+          name: Source-timing
+          path: analysis/
           retention-days: 14
