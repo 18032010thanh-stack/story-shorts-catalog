@@ -53,8 +53,10 @@ jobs:
           pip install -q faster-whisper
           python - <<'PY'
           from faster_whisper import WhisperModel
+          import numpy as np,subprocess as sp
           model=WhisperModel('base.en',device='cpu',compute_type='int8')
-          for f in ['dialog.wav','review/Canada-V2-Voice-A-Fearless-Funk.mp4']:
-              segments,_=model.transcribe(f,language='en',beam_size=4,condition_on_previous_text=False)
+          for f in ['dialog.wav','review/Canada-V2-Voice-A-Fearless-Funk.mp4','review/Canada-V2-Voice-B-Royalty-Funk.mp4']:
+              raw=sp.check_output(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-'])
+              segments,_=model.transcribe(np.frombuffer(raw,np.float32).copy(),language='en',beam_size=4,condition_on_previous_text=False)
               print('Speech:', ' '.join(s.text for s in segments))
           PY

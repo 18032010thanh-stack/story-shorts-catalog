@@ -11,10 +11,19 @@ def read(f,mono=True):
 def normalize(x,db):
  rms=np.sqrt(np.mean(x*x))
  return x*(10**(db/20))/max(.00001,rms)
-def sound(name,d,dialog):
+def trim(name,dialog):
  x=read('takes/'+name+'.mp3')
  mask=np.flatnonzero(abs(x)>abs(x).max()*(.022 if dialog else .045))
  x=x[max(0,mask[0]-550):mask[-1]+1550]
+ if dialog:
+  gaps=np.where(np.diff(mask)>6000)[0]
+  for j in reversed(gaps):
+   i=mask[j]-max(0,mask[0]-550)
+   x=np.concatenate((x[:i+2100],x[i+mask[j+1]-mask[j]-2100:]))
+ return x
+def sound(name,d,dialog):
+ options=[name,name+'2',name+'3'] if name in ['chance','cold'] else [name]
+ x=min([trim(k,dialog) for k in options],key=lambda a:abs(len(a)-d*R*.93))
  factor=len(x)/(d*R)
  if factor>1:
   x=np.frombuffer(sp.run(['ffmpeg','-v','error','-f','f32le','-ar','48000','-ac','1','-i','-','-af',f'atempo={factor:.5f}','-f','f32le','-'],input=x.tobytes(),stdout=sp.PIPE,check=True).stdout,np.float32)
@@ -28,6 +37,8 @@ def sound(name,d,dialog):
 voice=np.zeros((24*R,2));effects=np.zeros_like(voice);duck=np.ones(len(voice))
 lines=[('snatch',.035,1.12),('mine',1.18,2.53),('bud',2.55,3.72),('take',4.12,5.22),('tree',5.24,6.44),('syrup',8.28,9.22),('sure',9.24,9.88),('angry',9.99,10.95),('chance',11.21,12.015),('deny',13.73,14.59),('wait',14.66,15.41),('shot',15.53,16.58),('mercy',16.64,17.91),('cold',18.07,18.91),('time',19.31,20.66),('sorry',21.05,22.13),('cakes',22.18,23.4)]
 for name,start,stop in lines:
+ if name=='chance':start=11.115
+ if name=='cold':stop=19.015
  i=round(start*R);x=sound(name,stop-start,True);n=len(x)
  loud=name in ['angry','chance','shot','deny','wait','mercy']
  x=.74*np.tanh(normalize(x,-10.6 if loud else -12.8))
