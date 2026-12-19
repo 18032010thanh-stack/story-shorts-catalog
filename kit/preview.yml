@@ -1,7 +1,7 @@
-name: Countryballs Studio 3.3.0 • Night Desk • EP01 PREVIEW
+name: Countryballs Studio 3.4.0 • Night Desk • EP01 PREVIEW
 on:
   push:
-    branches: [preview/night-desk-330]
+    branches: [preview/night-desk-340]
     paths: ['NightDesk/**', 'voice/**', '.agents/**', .github/workflows/desk.yml]
 permissions:
   contents: read
@@ -46,7 +46,7 @@ jobs:
       - run: |
           export RUNNER_ENVIRONMENT="${{ runner.environment }}"
           cp -r .agents/skills/countryballs-github/assets/studio studio
-          cp -r NightDesk/{scenes,production.py,smoke.py,desk_film.py} timed/score.json studio/
+          cp -r NightDesk/{scenes,*.py} timed/score.json studio/
           python -m pip install -q -r studio/requirements.txt
           cd studio
           python smoke.py
@@ -77,20 +77,24 @@ jobs:
           path: |
             build/
             checks/
-          key: cb330-${{ matrix.part }}-${{ hashFiles('timed/score.json', '.agents/skills/countryballs-github/assets/studio/**', 'NightDesk/*.py', '.github/workflows/desk.yml', format('NightDesk/scenes/{0}.json', matrix.part)) }}
-      - if: steps.chapter.outputs.cache-hit != 'true'
+          key: cb340-${{ matrix.part }}-${{ hashFiles('timed/score.json', '.agents/skills/countryballs-github/assets/studio/**', 'NightDesk/*.py', '.github/workflows/desk.yml', format('NightDesk/scenes/{0}.json', matrix.part)) }}
+      - name: Render chapter
+        if: steps.chapter.outputs.cache-hit != 'true'
         run: |
           export RUNNER_ENVIRONMENT="${{ runner.environment }}"
           cp -r .agents/skills/countryballs-github/assets/studio studio
           cp NightDesk/desk_film.py .
-          cp -r NightDesk/scenes NightDesk/production.py studio/
+          cp -r NightDesk/scenes NightDesk/*.py studio/
           python -m pip install -q -r studio/requirements.txt
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg libegl1 libgl1 fonts-dejavu-core
+          if ! command -v ffmpeg || ! ldconfig -p | grep libEGL.so.1; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg libegl1 libgl1 fonts-dejavu-core; fi
           mkdir -p checks build
           cp desk_film.py timed/score.json studio/
           cd studio
           python -u desk_film.py "${{ matrix.part }}"
+      - name: Record chapter provenance
+        run: |
+          sha256sum build/part${{ matrix.part }}.mp4 > checks/part${{ matrix.part }}.sha256
+          echo "${{ steps.chapter.outputs.cache-hit == 'true' && 'hit' || 'render' }}" > checks/part${{ matrix.part }}.status
       - uses: actions/upload-artifact@v4
         with:
           name: desk-part-${{ matrix.part }}
@@ -115,9 +119,10 @@ jobs:
           pattern: desk-part-*
           merge-multiple: true
       - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
+          if ! command -v ffmpeg; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          sha256sum -c checks/*.sha256
           cp NightDesk/desk_join.py NightDesk/EP01.md .
+          python3 NightDesk/director340.py
           python3 desk_join.py
       - uses: actions/upload-artifact@v4
         with:

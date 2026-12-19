@@ -20,3 +20,8 @@
 3. Xem preview liền mạch, kiểm tra cả tai nghe và loa nhỏ. Ghi mốc lỗi, mức ảnh hưởng và cách kiểm chứng. Lưu commit, mã run, mã băm score, mix, SRT và cấu hình hình ảnh của bản duyệt. Thay đổi ảnh hưởng nội dung phải cho xem lại. Chờ duyệt FINAL riêng cho từng tập.
 4. FINAL dùng chung mã hình với preview, chỉ nâng độ phân giải và chất lượng nén. Kiểm tra đúng thứ tự cảnh, số khung, thời lượng sai dưới một khung, giải mã toàn phim, xem hai phía mọi điểm ghép, tìm đen hình bất thường, rà phụ đề và đối chiếu âm thanh. Mục tiêu mix khoảng −16 LUFS, true peak tối đa −1 dBTP. Ghi rõ đoạn tối chủ ý. Phân biệt kiểm tra tự động với xem và nghe thủ công.
 5. Chỉ giao MP4, SRT và báo cáo sau kiểm tra. Không tạo Shorts, đăng kênh hoặc phát hành nếu chưa được yêu cầu. Lưu bản gốc trước khi artifact hết hạn. Ghi số cảnh dựng lại, phút máy và lỗi lọt qua preview để so sánh các tập.
+
+## 3.4.0 • Rà đạo diễn
+- Chạy new_episode.py trước khi chia việc cho tập mới. Giữ mã câu ổn định sau khi đã gắn đạo cụ. Gán vai theo cast340 và ghi mọi ngoại lệ trong direction.csv.
+- Rà repeated_camera khi ba câu liền có cùng bố cục mẫu. Rà static_pose khi chuyển động thân và nét mặt hầu như không đổi từ 2,4 giây. Rà missing_reaction khi vai nghe xuất hiện ít nhất 0,8 giây mà không đổi tư thế hoặc biểu cảm. Rà same_prop khi hai câu liền có cùng biến thể đạo cụ. Giữ các khoảng lặng hài có chủ ý.
+- Khi chỉ đổi một vật, sửa JSON chương và kiểm tra đúng số chương dựng lại. Chỉ so sánh các lượt cùng nguồn thoại, kích thước, số khung và cấu hình. Tách thời gian chờ thực tế khỏi tổng số giây các job chạy song song.

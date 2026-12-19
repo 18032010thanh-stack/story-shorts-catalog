@@ -1,0 +1,22 @@
+COUNTRYBALLS STUDIO 3.4.0 • PREVIEW
+Giải nén vào thư mục mới. Dùng python -B Cong-cu/du_an.py check trên GitHub Actions công khai. Xem QUY-TAC.md. Giữ bản 3.3.0 để phục hồi.
+
+1. Tạo dự án
+Từ gốc thư viện dùng python NightDesk/new_episode.py Script.md EP02 với thư mục đích chưa tồn tại. Cú pháp mẫu
+# Tên tập
+## Cảnh mở đầu
+Canada: [quietly] Did you sign this?
+USA: What is it?
+## Hồi đáp
+France: A receipt.
+
+Mỗi lời thoại một dòng. Dùng đúng tên trong NightDesk/cast340.py. Xem project.json, cast.json, lines.json, direction.csv, available-props.json, scenes và kế hoạch ở voice. Kiểm tra lại chữ và gán giọng trước khi thu. Đây là khung tiền kỳ. Dựng tập khác vẫn cần nối sự kiện, bản đồ, giọng, nhạc và ma trận chương riêng. Không dùng trực tiếp EP01 để xuất tập mới.
+
+2. Đạo cụ
+Trong NightDesk/scenes/7.json, {"95":{"model":"shirt/striped","scale":0.9,"tilt":-8}} điều chỉnh áo sọc ở chương 8. Chọn tên trong catalog.inventory(), lọc theo country hoặc department. Dùng art340.draw_model(name,t,p) trong môi trường vẽ Studio. t là giây và p là tiến độ 0–1. Cấu hình EP01 chỉ sửa các câu có sẵn đạo cụ. Cảnh mới có thể gọi mẫu trực tiếp. Chọn mẫu hợp thoại và tránh lặp vô cớ.
+
+3. Diễn xuất
+cast340.py đặt biểu cảm nền, động tác nhấn, phản ứng và độ trễ cho 13 vai. Chỉ dẫn tình huống, dấu câu và cú sốc có thể thay thế mặc định. Hệ số hình học tiếp tục lấy từ presets.json.
+
+4. Duyệt
+Làm theo phần chuẩn bị voice của UPDATE-3.2.1.txt. Dùng NightDesk/preview.yml làm .github/workflows/desk.yml trong kho đã giải nén, nhánh preview/night-desk-340. Dùng [listen] để nghe trước. Sau khi dựng, xem checks/director.json và review/readability.json kèm ảnh và MP4. Bộ giám sát đọc dữ liệu dàn cảnh, không nhận diện hình qua AI. Cảnh báo là gợi ý biên tập. Chỉ duyệt FINAL sau khi xem preview.

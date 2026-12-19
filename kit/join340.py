@@ -20,3 +20,14 @@ for f in ['timed/readability.json','EP01.md','timed/EP01.en.srt']:shutil.copy(f,
 r=dict(frames=book['frames'],audio=a['duration'],video=v['duration'],resolution=[v['width'],v['height']],captions=len(ids),lines=len(book['lines']),chapters=book['chapters'])
 print(r)
 Path('checks/report.json').write_text(json.dumps(r,indent=2))
+import hashlib
+def digest(path):
+    with open(path,'rb') as f:return hashlib.sha256(f.read()).hexdigest()
+def audio(path):
+    return sp.check_output(['ffmpeg','-v','error','-i',path,'-map','0:a:0','-c','copy','-f','hash','-hash','sha256','-']).decode().strip()
+assert audio(dst)==audio('timed/dialogue.m4a')
+assert (v['width'],v['height'],v['avg_frame_rate'])==(960,540,'30/1')
+r.update(audioHash=audio(dst),score=digest('timed/score.json'),srt=digest('timed/EP01.en.srt'),videoHash=digest(dst))
+r['parts']=[dict(index=i,status=Path(f'checks/part{i}.status').read_text().strip(),sha=digest(f'build/part{i}.mp4')) for i in range(len(bounds)-1)]
+Path('checks/report.json').write_text(json.dumps(r,indent=2))
+print('Preview verified:',r['videoHash'],[x['status'] for x in r['parts']])

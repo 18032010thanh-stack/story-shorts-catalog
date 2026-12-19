@@ -34,8 +34,10 @@ def adjustments(path):
     obj=json.loads(path.read_text())
     if not isinstance(obj,dict):raise ValueError(path)
     for key,opts in obj.items():
-        if not key.isdecimal() or not isinstance(opts,dict) or set(opts)-{'scale','tilt','hide'}:
+        if not key.isdecimal() or not isinstance(opts,dict) or set(opts)-{'scale','tilt','hide','model'}:
             raise ValueError(f'{path} line {key}')
+        from catalog import ART
+        if 'model' in opts and opts['model'] not in ART:raise ValueError('Unknown prop '+str(opts['model']))
         if not (.65<=opts.get('scale',1)<=1.25 and -20<=opts.get('tilt',0)<=20 and type(opts.get('hide',False)) is bool):
             raise ValueError(f'Unsafe prop adjustment {path} line {key}')
     return obj
