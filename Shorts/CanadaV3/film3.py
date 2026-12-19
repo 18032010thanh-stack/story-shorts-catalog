@@ -172,7 +172,7 @@ def sport():
   if t<U-.22:ice(cx,cy,.77*h)
   if t>Z+.38:streak(cx,cy,r,1 if t<B else -1)
   # Both hands follow the shaft. Stick never follows the free puck.
-  rot=keys([(L,-9),(L+.53,3),(shot-.69,4),(shot-.32,61),(shot,0),(shot+.075,0),(shot+.32,-71),(shot+.61,0)])
+  rot=keys([(L,-9),(L+.53,3),(shot-.69,4),(shot-.32,61),(shot,0),(shot+.075,0),(shot+.32,-71),(shot+.61,0)])[0]
   sx=cx+facing*(68+44*(1-wave(L+.37,L+.81)));sy=cy+32-218*(1-wave(L+.08,L+.42))
   # Keep the raised grip outside the helmet and follow through above the puck.
   if rot<0:asset('stick',sx,sy,1,rot*facing,facing)
