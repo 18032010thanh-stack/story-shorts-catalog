@@ -308,15 +308,16 @@ def audio():
  y=np.tanh(.83*music+1.06*snd.foley)*.72
  y[:600]*=np.linspace(0,1,600)[:,None];y[-3100:]*=np.linspace(1,0,3100)[:,None]
  snd.sf.write(str(here/'bed.wav'),y,48000)
-audio();bg=atlas()
-proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r','30','-i','-','-i',str(here/'bed.wav'),'-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out/'Canada-Preview.mp4')],stdin=subprocess.PIPE)
-ids=[0,15,54,106,150,184,221,263,310,343,389,406,424,464,506,556,598,642,693,719]
-sheet=Image.new('RGB',(5*216,4*408),'#0d1320')
-for i in range(720):
- pic=frame(i);proc.stdin.write(pic.tobytes())
- if i in ids:
-  k=ids.index(i);x=k%5*216;y=k//5*408
-  sheet.paste(Image.fromarray(pic).convert('RGB').resize((216,384),Image.Resampling.LANCZOS),(x,y))
-  ImageDraw.Draw(sheet).text((x+8,y+388),'%05.2f s'%(i/30),fill='white')
-proc.stdin.close();assert proc.wait()==0
-sheet.save(out/'Canada-Review.jpg',quality=92)
+if __name__=='__main__':
+ audio();bg=atlas()
+ proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r','30','-i','-','-i',str(here/'bed.wav'),'-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out/'Canada-Preview.mp4')],stdin=subprocess.PIPE)
+ ids=[0,15,54,106,150,184,221,263,310,343,389,406,424,464,506,556,598,642,693,719]
+ sheet=Image.new('RGB',(5*216,4*408),'#0d1320')
+ for i in range(720):
+  pic=frame(i);proc.stdin.write(pic.tobytes())
+  if i in ids:
+   k=ids.index(i);x=k%5*216;y=k//5*408
+   sheet.paste(Image.fromarray(pic).convert('RGB').resize((216,384),Image.Resampling.LANCZOS),(x,y))
+   ImageDraw.Draw(sheet).text((x+8,y+388),'%05.2f s'%(i/30),fill='white')
+ proc.stdin.close();assert proc.wait()==0
+ sheet.save(out/'Canada-Review.jpg',quality=92)

@@ -1,0 +1,58 @@
+name: Canada V2 A-B previews
+on:
+  push:
+    branches: [shorts/canada-v2]
+    paths: ['Shorts/Canada/**', '.github/workflows/canada-v2.yml']
+permissions:
+  contents: read
+jobs:
+  previews:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Countryballs/.agents/skills/countryballs-github/assets/studio
+            Shorts/Canada
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Studio and speech tools
+        run: |
+          sudo apt-get update -qq &
+          pid=$!
+          python -m pip install -q -r Countryballs/.agents/skills/countryballs-github/assets/studio/requirements.txt piper-tts==1.3.0
+          wait "$pid"
+          sudo apt-get install -qq -y ffmpeg fonts-dejavu-core libegl1 libgl1 libfontconfig1 espeak-ng >/dev/null
+      - name: Original comic voice
+        working-directory: Shorts/Canada
+        run: |
+          if python -m piper.download_voices en_US-lessac-medium && python -m piper -m en_US-lessac-medium -f no.wav -- 'No!'; then
+            echo "Piper voice"
+          else
+            espeak-ng -v en-us -s 147 -p 66 -w no.wav 'No!'
+            echo "Backup voice"
+          fi
+      - name: Unlock only the requested segments
+        working-directory: Shorts/Canada
+        env:
+          KEY: ${{ secrets.CB_CANADA2_MIX_1219 }}
+        run: |
+          for tag in A B; do
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 120000 -pass env:KEY -in "v2$tag.enc" -out "v2$tag.mp3"
+          done
+      - name: Render once, mix twice and compare picture hashes
+        working-directory: Shorts/Canada
+        run: |
+          python -u v2.py
+          for f in review/*.mp4; do
+            ffmpeg -hide_banner -i "$f" -af volumedetect -vf blackdetect=d=0.1:pix_th=0.05 -f null - 2>&1 | grep -E 'mean_volume:|max_volume:|black_start:'
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Canada-V2-review
+          path: Shorts/Canada/review/
+          retention-days: 10
+          if-no-files-found: error
