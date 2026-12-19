@@ -1,7 +1,7 @@
-name: Canada V3 full voiced preview
+name: Canada V4 full voiced preview
 on:
   push:
-    branches: [shorts/canada-v3]
+    branches: [shorts/canada-v4]
     paths: ['Shorts/CanadaV3/**','.github/workflows/canada-v3.yml']
 permissions:
   contents: read
@@ -29,7 +29,7 @@ jobs:
           sudo apt-get install -qq -y ffmpeg fonts-dejavu-core libegl1 libgl1 libfontconfig1 libcairo2 >/dev/null
       - name: Restore audio session
         env:
-          MUSIC: ${{ secrets.CBV3_CANADA_1219 }}
+          MUSIC: ${{ secrets.CBV4_CANADA_1219 }}
         working-directory: Shorts/CanadaV3
         run: |
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 120000 -pass env:MUSIC -in session.enc -out session.zip
@@ -38,10 +38,10 @@ jobs:
         working-directory: Shorts/CanadaV3
         run: |
           python -u film3.py
-          ffmpeg -hide_banner -i review/Canada-V3-Royalty-Preview.mp4 -af volumedetect -vf blackdetect=d=0.1:pix_th=0.05 -f null - 2>&1 | grep -E 'mean_volume:|max_volume:|black_start:'
+          ffmpeg -hide_banner -i review/Canada-V4-Royalty-Preview.mp4 -af volumedetect -vf blackdetect=d=0.1:pix_th=0.05 -f null - 2>&1 | grep -E 'mean_volume:|max_volume:|black_start:'
       - uses: actions/upload-artifact@v4
         with:
-          name: Canada-V3-preview
+          name: Canada-V4-preview
           path: Shorts/CanadaV3/review/
           retention-days: 10
           if-no-files-found: error
@@ -53,7 +53,7 @@ jobs:
           python - <<'PY'
           from faster_whisper import WhisperModel
           import numpy as np,subprocess as sp
-          audio=sp.check_output(['ffmpeg','-v','error','-i','review/Canada-V3-Royalty-Preview.mp4','-ac','1','-ar','16000','-f','f32le','-'])
+          audio=sp.check_output(['ffmpeg','-v','error','-i','review/Canada-V4-Royalty-Preview.mp4','-ac','1','-ar','16000','-f','f32le','-'])
           segments,_=WhisperModel('base.en',device='cpu',compute_type='int8').transcribe(np.frombuffer(audio,np.float32).copy(),language='en',beam_size=4,condition_on_previous_text=False)
           print('Speech:', ' '.join(s.text for s in segments))
           PY

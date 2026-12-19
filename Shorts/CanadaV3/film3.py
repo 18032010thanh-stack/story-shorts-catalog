@@ -1,4 +1,4 @@
-"""Maple Minor • Canada V3 • staging and photography."""
+"""Maple Minor • Canada V4 • staging and photography."""
 from pathlib import Path
 import sys,os
 from mix import build,D
@@ -85,15 +85,15 @@ def lens():
  if t<J+1.81:
   x,y,r=journey();return x-48*pulse(J+.28,1.38)-94*wave(J+1.4,J+1.81),y-72*wave(J+1.23,J+1.81),lerp(J+.27,J+1.35,3.88,1.17)
  if t<A:return keys([(J+1.81,408,516,1.51),(A,415,512,1.87)])
- if t<T['hockey']:return keys([(A,192,431,1.67),(A+1.22,192,424,1.88),(A+2.55,192,421,2.07),(A+4.76,193,421,2.45),(T['flare'],193,419,2.88),(T['hockey'],193,419,2.14)])
- if t<L:return keys([(T['hockey'],193,419,2.14),(L-1.23,284,504,1.03),(L-.39,263,483,1.16),(L,201,422,1.44)])
- if t<O:return keys([(L,201,422,1.44),(L+.36,252,462,1.06),(O,269,500,.99)])
- if t<U-.53:return keys([(O,315,689,1.10),(U-.53,313,671,1.19)])
+ if t<T['hockey']:return keys([(A,192,431,1.67),(A+1.32,192,424,1.88),(T['charge'],192,421,2.12),(T['flare'],193,419,2.7),(T['hockey'],193,419,2.16)])
+ if t<L:return keys([(T['hockey'],193,419,2.16),(L-.29,210,428,1.36),(L,201,422,1.49)])
+ if t<L+1.2:return keys([(L,201,422,1.49),(L+.36,211,385,1.32),(L+1.2,216,389,1.28)])
+ if t<U-.58:return keys([(L+1.2,317,640,1.1),(L+2.82,315,640,1.13),(U-.58,313,666,1.16)])
  if t<U+.13:return keys([(U-.53,241,470,1.11),(U-.22,253,473,1.25),(U+.13,292,511,1.49)])
  if t<Z+.64:return keys([(U+.13,292,511,1.49),(Z,401,513,1.69),(Z+.64,328,551,1.1)])
- if t<B+.65:return keys([(Z+.64,328,551,1.1),(B-1.94,183,687,1.47),(B-.77,136,710,1.52),(B,111,698,1.59),(B+.65,83,660,1.16)])
- if t<F+.24:return keys([(B+.65,83,660,1.16),(B+1.04,442,642,1.38),(F-.39,458,655,1.45),(F+.24,433,599,1.09)])
- if t<Q:return keys([(F+.24,433,599,1.09),(Q,270,518,.96)])
+ if t<B+.25:return keys([(Z+.64,328,551,1.1),(B-1.74,172,668,1.40),(B-.76,156,666,1.36),(B-.44,230,593,1.05),(B,180,635,1.24),(B+.25,139,662,1.25)])
+ if t<F+.14:return keys([(B+.25,139,662,1.25),(B+.61,434,618,1.27),(F-.76,427,625,1.32),(F-.43,317,552,1.02),(F,412,610,1.15),(F+.14,426,607,1.18)])
+ if t<Q:return keys([(F+.14,426,607,1.18),(Q,270,518,.96)])
  if t<X:return (270,511,1+.04*pulse(Q,X-Q))
  return keys([(X,254,528,1.05),(X+1.43,248,524,1.22),(E-.53,231,564,1.23),(E-.04,241,525,1.51)])
 def morning():
@@ -156,22 +156,30 @@ def sport():
  woods(4*bump(L)+2*bump(Z))
  # Puck rests on the ice. Contact is blade tip (98,99) on its left side.
  h=wave(L,L+.32)
- cx,cy,r,ang=keys([(L,192,417,79,0),(L+.27,187,393,92,-4),(O,193,408,80,2),
+ # Three slapshots. Each rebound stops at the blade before the next wind-up.
+ left=Z+.72<=t<B+.53
+ pivot=300 if left else 157
+ shot=U if not left and t<B else B-.375 if left else F-.375
+ facing=-1 if left else 1
+ cx,cy,r,ang=keys([(L,192,417,79,0),(L+.29,187,395,90,-4),(O,193,408,80,2),
   (U-.63,183,407,76,5),(U-.34,140,423,69,-19),(U,157,404,70,12),(U+.08,157,404,70,12),
-  (U+.37,161,381,68,19),(Z+.36,207,393,68,9),(B-1,177,363,55,-22),(B-.33,122,364,54,-15),
-  (B+.26,174,384,50,13),(F-.38,337,382,63,21),(F,362,407,71,14),(Q,239,381,66,-4)])
+  (Z+.06,160,381,68,19),(Z+.28,157,404,70,1),(Z+.61,157,404,70,0),
+  (Z+1.14,300,404,70,-3),(B-1.05,300,404,70,-3),(B-.69,320,420,69,19),(B-.375,300,404,70,-12),
+  (B-.29,300,404,70,-12),(B+.08,297,386,70,-16),(B+.42,300,404,70,0),
+  (B+.97,157,404,70,0),(F-.67,138,421,70,-20),(F-.375,157,404,70,12),(F-.29,157,404,70,12),(F+.1,164,394,70,17),(Q,239,381,66,-4)])
  if t<Q:
   frost(cx,cy+r,100+79*pulse(L,.89),7)
   if t<U-.22:ice(cx,cy,.77*h)
   if t>Z+.38:streak(cx,cy,r,1 if t<B else -1)
   # Both hands follow the shaft. Stick never follows the free puck.
-  rot=keys([(L,-8),(U-.64,12),(U-.33,68),(U,0),(U+.075,0),(U+.31,-79),(Z+.38,-44),(B-1,18),(B+.5,-15),(F,14)])[0]
-  sx=cx+68+54*(1-wave(L+.4,L+.8));sy=cy+32-238*(1-wave(L+.12,L+.54))
-  if rot<0:asset('stick',sx,sy,1,rot)
-  emote('C',cx,cy,r,'cold',ang,1+.17*bump(L)-.09*pulse(U-.56,.49)+.1*bump(U),h)
-  if rot>=0:asset('stick',sx,sy,1,rot)
-  if t>L+.35:
-   push(sx,sy,1,rot)
+  rot=keys([(L,-9),(L+.53,3),(shot-.69,4),(shot-.32,61),(shot,0),(shot+.075,0),(shot+.32,-71),(shot+.61,0)])
+  sx=cx+facing*(68+44*(1-wave(L+.37,L+.81)));sy=cy+32-218*(1-wave(L+.08,L+.42))
+  # Keep the raised grip outside the helmet and follow through above the puck.
+  if rot<0:asset('stick',sx,sy,1,rot*facing,facing)
+  emote('C',cx,cy,r,'cold',ang,1+.13*bump(L)-.09*pulse(shot-.56,.49)+.10*bump(shot),h)
+  if rot>=0:asset('stick',sx,sy,1,rot*facing,facing)
+  if t>L+.31:
+   push(sx,sy,1,rot*facing)
    for y in (-31,24):hand(0,y,13,'dd253d')
    end()
   hit(192,419,L,2.37);debris(192,419,L,1.32)
@@ -181,21 +189,27 @@ def sport():
   hit(416,484,Z,1);debris(416,484,Z,.86)
  x,y=keys([(L,201,648),(L+.55,180,655),(Z+.66,182,648),(B-1.12,146,650),(B-.4,87,667),(B,87,667),(B+.10,87,667),(B+.48,1,543),(B+1.13,43,744),(F,44,719),(Q,178,611)])
  bx,by=keys([(L,449,592),(O,448,652),(Z+.04,448,649),(Z+.39,498,674),(F-.79,434,638),(F,473,643),(F+.07,473,643),(Q,353,606)])
- if t<B: x+=2.8*sin(58*t);y-=27*pulse(L,.51)+14*pulse(O+.47,.39)
- if t<F:bx+=2.4*cos(58*t);by-=26*pulse(L+.04,.51)
- emote('U',x,y,61,'ko' if t>B else 'fear',-8+5*sin(22*t)-355*wave(B+.08,B+.57),1+.23*bump(B))
- emote('B',bx,by,54,'ko' if t>=F else 'fear',7-5*sin(18*t)+39*wave(F,Q),1+.21*bump(F))
+ if t<B:
+  x+=2.8*sin(58*t)*wave(L+1.63,L+2.06);y-=14*pulse(O+.47,.39)
+ if t<F:bx+=2.4*cos(58*t)*wave(L+1.65,L+2.04)
+ emote('U',x,y,61,'ko' if t>B else 'fear' if t>L+1.57 else 'cool',-6+4*sin(22*t)*wave(L+1.8,O)-355*wave(B+.08,B+.57),1+.18*bump(L+1.57)+.23*bump(B))
+ emote('B',bx,by,54,'ko' if t>=F else 'fear' if t>L+1.65 else 'curious',5+4*sin(18*t)*wave(L+1.65,O)+39*wave(F,Q),1+.19*bump(L+1.65)+.21*bump(F))
  if T['wait']<t<B:
   for k in (-1,1):hand(x+k*54,y-36+8*cos(t*22),11,'32539c')
  if M<t<F:
   for k in (-1,1):hand(bx+k*42,by-40+10*sin(t*22),12,'374499')
  if t<Z+.56:
-  dx,dy=fly(L+.06,L+.91,(196,644),(87,767),132)
-  push(dx,dy,.62,-332*wave(L+.06,L+.91));glasses();end()
-  hx,hy=fly(L+.03,L+.93,(443,551),(468,748),155);top(hx,hy,.55,340*wave(L+.03,L+.93))
-  asset('syrup',*fly(L+.08,L+.84,(264,591),(248,736),109),.76,lerp(L+.08,L+.84,-18,82))
- # A single bank shot. The first bounce knocks the saw away and sends the puck to the US.
- route=[(U+.075,341,535),(Z,415,484),(Z+.085,415,484),(Z+.58,340,593),(B-.48,183,681),(B,146,664),(B+.1,146,664),(B+.53,213,728),(F-.51,346,712),(F,423,647),(F+.1,423,647),(Q+.2,649,397)]
+  if t>L+1.57:
+   w=wave(L+1.57,L+2.58)
+   push(x-4-82*w,y-2+109*w-18*sin(pi*w),.61,-6-116*w);glasses();end()
+  w=wave(L+1.82,L+2.81)
+  top(bx-3+28*w,by-44+143*w-96*sin(pi*w),.50,-3+212*w)
+  asset('syrup',*fly(L+1.72,L+2.53,(264,591),(248,736),91),.76,lerp(L+1.72,L+2.53,-18,82))
+ # Lock the puck between shots. Each free flight lasts 0.30 seconds.
+ route=[(U+.075,341,535),(Z,415,484),(Z+.08,415,484),(Z+.38,116,535),
+  (B-.30,116,535),(B,146,664),
+  (B+.08,146,664),(B+.38,341,535),
+  (F-.30,341,535),(F,423,647),(F+.08,423,647),(F+.38,703,372),(Q+.1,703,372)]
  px,py=341,535
  for (a,x0,y0),(b,x1,y1) in zip(route,route[1:]):
   if a<=t<b:
@@ -206,13 +220,13 @@ def sport():
    break
  if t<=U:
   assert px==341 and py==535
- if abs(t-U)<.017:
+ if abs(t-shot)<.017:
   a=rot*pi/180
-  tip=(sx+98*cos(a)-99*sin(a),sy+98*sin(a)+99*cos(a))
-  assert abs(px-.60*30-tip[0])<2 and abs(py-tip[1])<2 and abs(rot)<3
+  tip=(sx+facing*(98*cos(a)-99*sin(a)),sy+98*sin(a)+99*cos(a))
+  assert abs(px-facing*.60*30-tip[0])<2 and abs(py-tip[1])<3 and abs(rot)<3
   print('Puck contact at',t,tip,flush=True)
  shadow(px,py+12,16);asset('puck',px,py,.60,0 if t<=U else t*627)
- for a,x0,y0 in [(U,323,535),(B,146,664),(F,423,647)]:
+ for a,x0,y0 in [(U,323,535),(B-.375,134,535),(F-.375,323,535),(B,146,664),(F,423,647)]:
   hit(x0,y0,a,1.04);debris(x0,y0,a,.87)
 def bench():
  woods()
@@ -251,7 +265,7 @@ def frame(i):
  rec(0,0,540,960,0,lin((0,0),(0,960),'54213950','00172958','00172958','42102346'))
  for start,stop,msg,c,name in captions:
   if start<=t<stop:
-   y0={'panic':329,'wait':218,'beg':190,'hockey':142,'warning':162,'saw':158,'call':181,'end':182}.get(name,176)
+   y0={'panic':217,'wait':230,'beg':214,'hockey':142,'warning':162,'saw':158,'call':181,'end':182}.get(name,176)
    hue={'U':YELLOW,'C':W,'N':'ffecaf','B':SKY}[c]
    if name=='warning' and t>=T['charge']:hue='ffbe41'
    push(261,y0,.91+.09*zoom(t,start,start+.055)+.045*pulse(start+.035,.12),-2 if c!='N' else 0)
@@ -261,10 +275,10 @@ def frame(i):
  return surf.makeImageSnapshot().toarray(colorType=s.ColorType.kRGBA_8888_ColorType)
 bg=v.world();uk=v.UK
 out=D/'review';out.mkdir(exist_ok=True)
-dst=out/'Canada-V3-Royalty-Preview.mp4'
+dst=out/'Canada-V4-Royalty-Preview.mp4'
 proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r','30','-i','-','-i',str(D/'mix.wav'),'-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(dst)],stdin=subprocess.PIPE)
-ids=[round(a*30) for a in [0,.46,1.44,S+.82,H+1.3,J+.56,J+1.93,J+2.35,A+.42,A+2.14,T['charge']+.5,T['flare']+.4,L-.54,L+.29,O+.38,O+1.32,U-.30,U-.055,U+.16,Z+.14,B-1.51,B-.08,B+.29,M+.58,F-.1,Q+.61,X+.46,X+1.68,E-.28,E-.035]]
-sheet=Image.new('RGB',(6*207,5*386),'#142034')
+ids=[round(a*30) for a in [0,.46,1.44,S+.82,H+1.3,J+.56,J+1.93,J+2.35,A+.42,A+2.14,T['charge']+.5,T['flare']+.4,L-.34,L+.47,L+1.05,L+1.44,L+1.77,L+2.10,L+2.48,L+2.82,O+.48,U-.33,U,U+.19,Z+.09,B-1.45,B-.375,B+.12,M+.68,F-.375,F+.05,Q+.61,X+1.68,E-.28,E-.035]]
+sheet=Image.new('RGB',(6*207,6*386),'#142034')
 for i in range(N):
  pix=frame(i);proc.stdin.write(pix.tobytes())
  if i in ids:
@@ -272,7 +286,7 @@ for i in range(N):
   sheet.paste(Image.fromarray(pix).convert('RGB').resize((207,368),Image.Resampling.LANCZOS),(x,y))
   ImageDraw.Draw(sheet).text((x+6,y+370),'%05.2f s'%(i/30),fill='white')
 proc.stdin.close();assert proc.wait()==0
-sheet.save(out/'Canada-V3.jpg',quality=92)
+sheet.save(out/'Canada-V4.jpg',quality=92)
 vv,aa=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(dst)]))['streams']
 assert int(vv['nb_frames'])==N and abs(float(aa['duration'])-E)<.05
 print('Verified',vv['nb_frames'],aa['duration'])
