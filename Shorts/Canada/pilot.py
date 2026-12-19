@@ -180,7 +180,7 @@ def penalty():
  box(-218,98,218,153,9,'b9f3ff',5);box(-82,90,82,161,9,I,3);label('2:00' if t<19.14 else '1:59',0,125,46,G,147,0);end()
 def camera():
  if t<1.28:return 262,464,1.32-.33*zoom(t,.17,.81)
- if t<2.9:return 182,570,1.32+.15*zoom(t,1.28,2.9)
+ if t<2.9:return 178,646,1.64+.12*zoom(t,1.28,2.9)
  if t<4.45:return 185,388,1.43+.13*zoom(t,2.9,4.45)
  if t<6.65:return 290,471,.97+.08*zoom(t,4.45,6.65)
  if t<8.45:return 387,446,1.55+.20*zoom(t,6.65,8.45)
@@ -188,8 +188,8 @@ def camera():
  if t<12.52:return 245,403,1.38-.38*zoom(t,11.1,11.49)
  if t<13.8:return 274,442,1.02+.12*zoom(t,12.52,13.8)
  if t<14.94:return 386,456,1.42+.13*zoom(t,13.8,14.94)
- if t<16.27:return 161,609,1.44-.23*zoom(t,14.94,16.27)
- if t<17.65:return 371,580,1.36-.16*zoom(t,16.27,17.65)
+ if t<16.27:return 167,636,1.55-.13*zoom(t,14.94,16.27)
+ if t<17.65:return 359,626,1.50-.13*zoom(t,16.27,17.65)
  if t<20.4:return 267,464,.94+.05*zoom(t,17.65,20.4)
  if t<22.6:return 244,429,1.19+.06*zoom(t,20.4,22.6)
  return 262,464,1+.32*zoom(t,22.6,23.94)
@@ -197,13 +197,16 @@ def stage():
  a=t-24 if t>=22.6 else t
  if a<4.45:
   u=zoom(a,-.06,.58)
-  ball('C',183,378+3*sin(a*6),93,'happy' if a<0 else 'shock' if a<.64 else 'calm' if a<3.62 else 'happy',-4+7*bump(.2),1+.07*bump(.19))
-  tree(a=1.1*sin(a*4));cakes(178,491,.84)
+  if not 1.28<=a<2.9:
+   ball('C',183,378+3*sin(a*6),93,'happy' if a<0 else 'shock' if a<.64 else 'calm' if a<3.62 else 'happy',-4+7*bump(.2),1+.07*bump(.19))
+   cakes(178,491,.84)
+  tree(a=1.1*sin(a*4))
   ball('U',141,640+5*sin(6*a)-36*pulse(.03,.8),83,'cool',-12+16*u,1-.09*pulse(0,.58))
   ball('B',396,647+4*cos(6*a),65,'curious' if a<1.35 else 'smug',9)
   x=286-61*u+25*zoom(a,1.28,1.72);y=469+108*u-48*sin(pi*u)-30*zoom(a,1.28,1.72)
   bottle(x,y,1.20,-12-26*u+10*sin(a*9)*u)
-  v=zoom(a,-.31,-.04);hand(x-28-(1-v)*70,y+19+(1-v)*74,17,'275092')
+  v=zoom(a,-.31,-.04)
+  if a>-.31:hand(x-28-(1-v)*70,y+19+(1-v)*74,17*(.5+.5*v),'275092')
   hit(274,470,.02,.8)
   if 2.9<=a<4.45:hand(269,392+sin(a*13)*14)
  elif t<11.1:
@@ -235,13 +238,15 @@ def stage():
   ball('B',414+30*b,618-69*pulse(16.66,.74),67,'stun' if b else 'shock',19*b,1+.3*bump(16.66))
   if t<16.27:
    x,y=fly(15.27,16.12,(209,588),(270,295),128);bottle(x,y,1,20+515*zoom(t,15.27,16.12))
-  v=zoom(t,12.3,13.27);h=zoom(t,13.27,13.55)
+  v=zoom(t,12.3,13.21);h=zoom(t,13.21,13.60)
   x=186+40*h-18*v;y=391+15*v-25*h
-  ball('C',x,y,102+11*bump(11.1),'rage',-8*v+17*h,1+.12*bump(11.1)+.1*v-.12*h)
-  ang=8+63*v-124*h
-  stick(x+92,y+37,1,ang);hand(x+90,y+36,18)
+  ang=8+39*v-93*h
+  if t<14.94:
+   stick(x+92,y+43,1,ang)
+   ball('C',x,y,102+11*bump(11.1),'rage',-8*v+17*h,1+.12*bump(11.1)+.1*v-.12*h)
+   hand(x+90,y+42,18)
   hit(185,390,11.1,1.55)
-  route=[(11.1,228,523),(13.46,228,523),(14,395,446),(14.23,395,446),(15.27,191,612),(15.46,191,612),(16.66,374,591),(16.85,374,591),(17.66,225,281)]
+  route=[(11.1,246,538),(13.46,246,538),(14,395,446),(14.23,395,446),(15.27,191,612),(15.46,191,612),(16.66,374,591),(16.85,374,591),(17.66,225,281)]
   for (ta,xa,ya),(tb,xb,yb) in zip(route,route[1:]):
    if ta<=t<tb:
     u=(t-ta)/(tb-ta);px=xa+(xb-xa)*u;py=ya+(yb-ya)*u
@@ -249,7 +254,7 @@ def stage():
      for j in range(7):
       q=max(0,u-.055*(7-j));disk(xa+(xb-xa)*q,ya+(yb-ya)*q,5+j*2,'8895ecff')
     puck(px,py,1+.22*sin(pi*u),0 if t<13.46 else t*580)
-  for j,k,l in [(228,523,13.46),(395,446,14),(191,612,15.27),(374,591,16.66)]:hit(j,k,l)
+  for j,k,l in [(246,538,13.46),(395,446,14),(191,612,15.27),(374,591,16.66)]:hit(j,k,l)
  elif t<20.4:
   tree(461,382,.6);ball('C',224,312,78,'rage' if t<18.68 else 'calm',6*sin(4*t));penalty();hit(260,679,18.14,1.7)
  else:
@@ -258,13 +263,13 @@ def stage():
   ball('U',132,670,80,'surprise' if t<21.38 else 'happy',-8);ball('B',383,677,69,'happy',4)
   for j in range(5):fx(185+cos(j*2.5)*108,373+sin(j*2.5)*83,.24+.2*sin(10*t+j),18)
 captions=[
- (0,1.22,'YOINK!',G,65,185),(1.28,2.84,'MY SYRUP NOW.',G,48,203),
+ (0,1.22,'YOINK!',G,65,185),(1.28,2.84,'MY SYRUP NOW.',G,48,164),
  (2.90,4.36,'GO AHEAD, BUD.',W,47,195),(4.45,5.49,"I'LL TAKE...",C,46,193),
  (5.49,6.63,'THE TREE.',C,58,185),(6.73,8.30,'*SAWING*',G,39,226),
  (8.47,9.62,'THE SYRUP?',W,50,185),(9.62,10.12,'SURE.',W,60,185),
  (10.12,11.07,'THE TREE?!','ffca39',57,174),(11.12,12.42,'NO CHANCE!',G,55,168),
  (12.55,13.37,'SLAPSHOT!',C,53,180),(14.02,14.87,'DENIED!',G,61,189),
- (15.28,16.15,'BANK SHOT!',C,54,193),(16.66,17.55,'DOUBLE HIT!',G,50,198),
+ (15.28,16.15,'BANK SHOT!',C,54,210),(16.66,17.55,'DOUBLE HIT!',G,50,198),
  (18.1,20.28,'TWO MINUTES.',W,44,157),(20.46,21.27,'SORRY, EH.',W,48,174),
  (21.28,22.54,'PANCAKES?',G,54,184)]
 def frame(i):
@@ -300,7 +305,7 @@ def audio():
  for a in (17.72,17.88):snd.pitch(a,1620,1850,.14,.08)
  music=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(here/'mix.mp3'),'-ss','0.42','-t','24','-ar','48000','-ac','2','-f','f32le','-']),dtype='<f4').reshape(-1,2)
  assert music.shape==snd.foley.shape
- y=np.tanh(.83*music+1.06*snd.foley)*.94
+ y=np.tanh(.83*music+1.06*snd.foley)*.72
  y[:600]*=np.linspace(0,1,600)[:,None];y[-3100:]*=np.linspace(1,0,3100)[:,None]
  snd.sf.write(str(here/'bed.wav'),y,48000)
 audio();bg=atlas()
