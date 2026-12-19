@@ -164,7 +164,7 @@ def actor(c,t,pos,pose_data,look,emotion,amp,scale=1,hand='',minimal=False,blink
     end();end()
     if not minimal:
         for i in (-1,1):
-            push(96*i,25+8*sin(5*t+i)+lag-(amp*31+19*up if i==side else 8*up))
+            push((99+7*amp)*i,43+6*sin(5*t+i)+lag-(amp*20+11*up if i==side else 8*up))
             if i==side and hand in ('rifle','lowergun'):
                 push(0,0,.82,-18 if hand=='rifle' else 32);m.g.scale(i,1);m.rifle();end()
             disk(0,1,20,m.rad(-6,-7,30,W,'f5f6ff','a0b5d6'));disk(0,1,20,K,4)
@@ -199,4 +199,3 @@ def texas(t,x,y,mag):
             a=(t*1.6+j*.27)%1
             xx=x-390+720*a;yy=y-98+j*72+22*sin(6*a)
             path(P().moveTo(xx,yy).quadTo(xx+105,yy-25,xx+176,yy+4),'d2ffffff',9)
-

@@ -25,6 +25,9 @@ def make_bg(tag,pair,area,phase):
     return name
 @lru_cache(96)
 def asset(tag,phase):
+    if tag in D.get('stages',{}):
+        layout=D['stages'][tag]
+        return make_bg(tag,layout['pair'],tuple(layout['zone']),phase)
     if tag=='North':return make_bg(tag,'UC',(-102,40.5,13.22,''),phase)
     if tag=='France':return make_bg(tag,'FG',(2.6,46.5,72,''),phase)
     if tag=='Texas':return make_bg(tag,'UM',(-99.95,31.6,41,''),phase)
@@ -95,7 +98,7 @@ def north(t,who,amp,level):
         motion=track(c,t)
         if c=='U':
             look=(-.29+.19*mix,-1+2*mix)
-            if 75.18<t<76.15:look=(0,.004)
+            if 75.18<t<76.15:look=(0,0)
             face='smile' if t<74.76 else 'stern' if t<79.52 else 'doubt'
         elif c=='C':
             look=(.28,1)
@@ -114,7 +117,7 @@ def north(t,who,amp,level):
         burst(166,390,t,77.06);burst(103,-628,t,84.72)
     end()
 def border(t,who,amp,level):
-    after=t>=443.37
+    after=t>=443.36
     left='U' if after and t<449.49 else 'C'
     z,shake,roll=focus(t,level)
     aim=0
@@ -139,7 +142,7 @@ def border(t,who,amp,level):
         if level==3 and c=='M':
             act=state(t)[0]
             if act in ['measure','lever','hide']:
-                u=(beat(t,300.32,301.14,306.34) if t<380 else beat(t,383.94,384.93,385.68) if t<400 else 1-zoom(t,447.35,448.16))
+                u=(zoom(t,300.32,301.14)*(1-zoom(t,305.27,306.34)) if t<380 else beat(t,383.94,384.93,385.68) if t<400 else 1-zoom(t,447.35,448.16))
                 ruler(spot[0]-60-199*u,spot[1]-64-135*u,1.06+.50*u,-70+55*u)
         actor(c,t,spot,track(c,t),target,reaction,only(c,who,amp),.92,minimal=True)
     if level>=2:burst(108,-191,t,385.6);burst(-245,-156,t,445.56)
@@ -157,6 +160,43 @@ def general(t,row,who,amp,level):
     if level>=2 and row['lens']=='drift':pan=36*(p-.45)
     if level>=2 and row['id'] in (4,22,36,49,55,64,79,84,96,125,150,159,170,184):
         pan+=154*(1-zoom(d,0,.17))
+    # Keep regional casts on one axis. The two speakers drive the frame,
+    # the other players are silent witnesses with their own reaction delay.
+    if usa and v=='pair' and set(row['pair']) in ({'U','C'},{'U','M'}):
+        canada='C' in row['pair']
+        places={'U':(32,36,193),'M':(-18,525,146),'C':(-114,-495,168)}
+        cx,cy=(-42,-220) if canada else (4,286)
+        camera(cx,cy,.765*z,dx,roll)
+        background('North',0,0,0,22.8/13.22)
+        for c,partner in ((a,b),(b,a)):
+            x,y,r=places[c]
+            tx,ty,_=places[partner]
+            gesture=motion if c==speak else pose(c,t,[(peak+.19,'nod',1 if tx>x else -1)])
+            face=('panic' if row['mood']=='!' else 'smile' if c==speak else 'doubt' if c=='U' else 'nervous')
+            actor(c,t,places[c],gesture,(tx-x,ty-y),face,only(c,who,amp),.72,minimal=True)
+        end();return
+    stage=next((key for key,block in D.get('stages',{}).items() if row['id'] in block['shots']),None) if usa else None
+    if stage:
+        layout=D['stages'][stage]
+        places=layout['cast']
+        assert speak in places and mate in places
+        x,y,r=places[speak];tx,ty,_=places[mate]
+        lead=.23+.15*zoom(d,.09,.5)
+        camera(x*lead+pan*.35,y*.68-58,z*1.04,dx,roll)
+        background(stage,phase,0,0,1)
+        for c in sorted(places,key=lambda c:c==speak):
+            xx,yy,rr=places[c]
+            if (phase>=1 and c in 'RY') or (phase>=3 and c=='F') or (phase>=2 and c=='K'):continue
+            leadrole=c==speak
+            gaze=(tx-x,ty-y) if leadrole else (x-xx,y-yy)
+            sign=1 if gaze[0]>0 else -1
+            face={'+':'smile','-':'dry','?':'nervous','!':'stern'}[row['mood']] if leadrole else ('panic' if d>.18 and row['mood']=='!' else 'nervous')
+            if not leadrole and c=='P' and phase>0:face='knowing'
+            wait=.17 if c==mate else .36
+            gesture=motion if leadrole else pose(c,t,[(peak+wait,'recoil' if c==mate and row['mood']=='!' else 'nod',sign)])
+            actor(c,t,(xx,yy,rr*(1.17 if leadrole else .94)),gesture,gaze,face,only(c,who,amp),.82 if leadrole else .64,hand if leadrole else '')
+            if c==mate and level>=2 and row['mood']=='!':burst(xx-sign*rr,yy-rr,t,peak+.14)
+        end();return
     camera(960+pan,540,z,dx,roll)
     def perform(c,x,y,r,side):
         islead=c==speak
@@ -201,9 +241,9 @@ def draw(frame,level,width):
     canvas=s.Surface(width,width*9//16);m.g=canvas.getCanvas()
     m.g.clear(m.col('15a3ed'));m.g.scale(width/1920,width/1920)
     if not usa:general(t,q,who,amp,level)
-    elif 67.4<=t<85.2:north(t,who,amp,level)
+    elif 67.4<=t<85.3:north(t,who,amp,level)
     elif 12.9<=t<17.4:france(t,who,amp,level)
-    elif 298.1<=t<310.4 or 379.5<=t<387.4 or 443.4<=t<452.4:border(t,who,amp,level)
+    elif 109<=q['id']<=114 or 140<=q['id']<=142 or 165<=q['id']<=167:border(t,who,amp,level)
     else:general(t,q,who,amp,level)
     if level>=2:
         m.rec(0,0,1920,1080,0,m.rad(960,500,1200,'00071728','00071728','33071728'))
@@ -243,4 +283,3 @@ def run(part):
         frames=[round((r['start']*.55+r['stop']*.45)*fps) for r in section]
         movie('part%d'%part,round(section[0]['start']*fps),round(section[-1]['stop']*fps),960,3,frames)
 if __name__=='__main__':run(sys.argv[1])
-

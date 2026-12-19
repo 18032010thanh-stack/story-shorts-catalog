@@ -9,6 +9,7 @@ Dùng Cong-cu/du_an.py để khôi phục 10 phim cũ và kiểm tra bảng tho�
 
 03   Tệp chỉnh sửa
 Huong-dan/Cinematic chứa shots.txt, lines.json, times.json, words.json và north.json. Thư mục .agents/skills/countryballs-github/assets/studio chứa direction.json, presets.json và mã dựng.
+Có thể khóa từng mốc chuyển cụm trong project.json, mục phraseStarts. Khóa là số cảnh tính từ 1. Giá trị là danh sách giây tuyệt đối bắt đầu từ cụm thứ hai. Nếu đổi cách chia cụm, cần cập nhật danh sách này.
 Tệp words.json lưu mốc bắt đầu và từ nhận dạng, trường giữa là giá trị giữ chỗ. Không dùng tệp này thay lời đã biên tập trong lines.json. Bản thu do chủ dự án cung cấp riêng. Không kèm video hay âm thanh nguồn trong ZIP.
 
 04   Xem trước

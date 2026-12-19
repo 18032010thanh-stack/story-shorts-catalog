@@ -22,8 +22,8 @@ Bản mở rộng cho phim ngang. Gói này không kèm âm thanh hay phim. Thư
 Viết rõ điều mỗi nhân vật muốn người khác tin, điều họ đang giấu và hành động khiến bí mật lộ ra. Dùng các câu ngắn với điểm nhấn khác nhau. Cho nhân vật còn lại thời gian phản ứng. Ví dụ trong mẫu, Mỹ dặn đừng xê dịch biên giới. Canada vờ ngây thơ. Mexico cam đoan giữ im lặng. Đến chữ “Totally!”, khán giả thấy mặt Canada biến sắc. Dùng lại chi tiết biên giới khi Mỹ phát hiện Texas bị lệch để khép trò đùa.
 
 - Đánh dấu người nói, người nghe và mục tiêu ánh mắt riêng. Cho mắt và miệng dịch cùng nhau. Giữ bóng dưới chân nhân vật khi nhấn âm. Tránh lặp lại một cú nhảy mỗi lần sang câu.
-- Dùng chung một bản đồ để thấy quan hệ trên dưới. Giữ cỡ cảnh trong lời qua lại. Chờ hướng nhìn đổi rồi mới lia. Cắt cận khi phản ứng mang thông tin mới. Trong mẫu, máy quay đứng yên suốt “Who, ME?!”.
+- Dùng chung một bản đồ để thấy quan hệ trên dưới. Giữ cỡ cảnh trong lời qua lại. Chờ hướng nhìn đổi rồi mới lia. Cắt cận khi phản ứng mang thông tin mới. Bản North1 giữ ống kính ổn định ở “Who, ME?!”. North2 và North3 nhấn nhẹ vào chữ “ME”.
 - Chia chữ theo cụm nghĩa ngắn, thường 1–3 từ. Màu theo người nói ngay cả khi hình chuyển sang người nghe. Giữ từ gây cười đến đúng nhịp, hạn chế viết hoa cả đoạn. Đừng dựa vào thời điểm kết thúc của phụ đề tự động bị chồng lấn.
-- Xem lại trên GitHub Actions ở cỡ nhỏ. Chữ phải rõ trên cả đất lẫn biển, không đè lên mắt hay miệng. Kiểm tra đoạn chuyển người nói, lần chớp mắt và đầu cuối âm thanh. Với MP4 đã có chữ, tệp SRT rời để chỉnh sửa, không bật thêm lần nữa.
+- Xem lại trên GitHub Actions ở cỡ nhỏ. Chữ phải rõ trên cả đất lẫn biển, ưu tiên giữ nét mặt ở nhịp chính, cho phép che thoáng qua. Kiểm tra đoạn chuyển người nói, lần chớp mắt và đầu cuối âm thanh. Với MP4 đã có chữ, tệp SRT rời để chỉnh sửa, không bật thêm lần nữa.
 
 Chỉ dùng quy trình preview trên GitHub Actions cho đến khi có yêu cầu tiếp theo. Lệnh submit nguyên bản tạo bản phát hành, không dùng lệnh này để thử cảnh.

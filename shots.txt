@@ -42,8 +42,8 @@
 49 UG G! pair sos
 51 FG F+ duo crown
 53 FG G! pair vote
-54 UG U- pair coins
-56 UC U+ duo airplane
+54 FG G! pair coins
+56-1.14 UC U+ duo airplane
 57 UC U+ pair trip
 # Hour one
 58 BG B? duo hour0

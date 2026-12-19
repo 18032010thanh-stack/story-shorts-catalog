@@ -55,18 +55,24 @@ def compile_score(folder,audio,fps=30):
         row['state']=state(t) if usa else []
         groups=line.split('|')
         weights=np.array([sum(2+len(w)**.65 for w in g.split()) for g in groups])
+        locks=project.get('phraseStarts',{}).get(str(i+1))
+        fixed=manual and manual[0]<=t<manual[1]
+        if locks is not None:
+            assert len(locks)==len(groups)-1 and all(t<v<end for v in locks)
         edges=[t]
         for j,g in enumerate(groups):
             if j:
                 nominal=t+(end-t)*sum(weights[:j])/sum(weights)
                 aligned=alignment.get(cursor,-10)
-                if abs(aligned-nominal)>.43:
+                if locks is not None:
+                    aligned=locks[j-1]
+                elif abs(aligned-nominal)>.43:
                     aligned=nominal
-                    review.append([i+1,g,round(nominal,3)])
+                    if not fixed:review.append([i+1,g,round(nominal,3)])
                 edges.append(round(max(edges[-1]+.22,min(end-.22*(len(groups)-j),aligned)),3))
             cursor+=len(g.split())
         edges.append(end)
-        if not manual or not manual[0]<=t<manual[1]:
+        if not fixed:
             for a,b,g in zip(edges,edges[1:],groups):
                 if manual and a<manual[0]:b=min(b,manual[0])
                 if a>=b:continue
@@ -99,4 +105,3 @@ def compile_score(folder,audio,fps=30):
     return score
 if __name__=='__main__':
     compile_score(sys.argv[1],sys.argv[2],int(os.getenv('CB_FPS','30')))
-

@@ -32,6 +32,11 @@ from dialogue import read
 import numpy as np
 score=compile_score(str(example),str(src),30)
 assert len(score['shots'])==184 and score['duration']>480 and len(score['captions'])>400
+for block in D['stages'].values():
+    for idx in block['shots']:
+        cue=score['shots'][idx-1]
+        assert set(cue['pair'])<=block['cast'].keys()
+assert [line[3] for line in score['captions'] if 487.89<=line[0]<489.89]==['Enjoy Emperor','POLAAAND,','IDIOTS!']
 assert state(305.5)[1]=='lifting' and state(385.79)[1]=='crooked'
 assert state(447.4)[0]=='hide'
 assert lens(13.21,D['accents'],1)==(1,0,0)
@@ -68,4 +73,3 @@ for row in (root/'SHA256SUMS.txt').read_text().splitlines():
     digest,rel=row.split('  ',1)
     assert hashlib.file_digest((root/rel).open('rb'),'sha256').hexdigest()==digest
 print('3.1.1 + A2 B3 C3. Source clock, archive checks, motion, camera and props OK')
-
