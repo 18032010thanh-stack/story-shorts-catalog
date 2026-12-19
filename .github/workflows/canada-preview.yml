@@ -25,7 +25,7 @@ jobs:
           pid=$!
           python -m pip install --quiet -r Countryballs/.agents/skills/countryballs-github/assets/studio/requirements.txt
           wait "$pid"
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1 libfontconfig1 >/dev/null
       - name: Load user music excerpt
         env:
           SONG_KEY: ${{ secrets.CB_CANADA_01_MIX_6219 }}
