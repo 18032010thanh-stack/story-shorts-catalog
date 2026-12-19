@@ -1,0 +1,60 @@
+name: Canada dialogue preview
+on:
+  push:
+    branches: [shorts/canada-v2-voices]
+    paths: ['Shorts/Canada/voices.py','Shorts/Canada/takes.enc','.github/workflows/canada-voice.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Shorts/Canada
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Shorts/Canada
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50469887932
+          name: Canada-V2-review
+          github-token: ${{ github.token }}
+          path: Shorts/Canada/prior
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tools
+        run: |
+          sudo apt-get update -qq &
+          pid=$!
+          pip install -q numpy scipy soundfile
+          wait "$pid"
+          sudo apt-get install -qq -y ffmpeg >/dev/null
+      - name: Unpack audio
+        env:
+          TAKES: ${{ secrets.CB_TAKES_1219_V2 }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 120000 -pass env:TAKES -in takes.enc -out takes.zip
+          unzip -qq takes.zip -d takes
+      - name: Voice mix and verify
+        run: python -u voices.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Canada-voice-review
+          path: Shorts/Canada/review/*.mp4
+          retention-days: 10
+      - name: Check speech
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          model=WhisperModel('base.en',device='cpu',compute_type='int8')
+          for f in ['dialog.wav','review/Canada-V2-Voice-A-Fearless-Funk.mp4']:
+              segments,_=model.transcribe(f,language='en',beam_size=4,condition_on_previous_text=False)
+              print('Speech:', ' '.join(s.text for s in segments))
+          PY
