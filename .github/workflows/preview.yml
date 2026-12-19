@@ -1,18 +1,13 @@
-name: Countryballs Studio 3.1.1 • USA takes a day off • PREVIEW
+name: Countryballs Studio 3.1.1 • North America acting preview
 on:
   push:
-    branches: [preview/usa-day-off-311]
+    branches: [preview/usa-gaze-311]
 permissions:
   contents: read
 jobs:
-  animate:
+  acting:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      max-parallel: 6
-      matrix:
-        part: [0, 1, 2, 3, 4, 5]
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,42 +18,27 @@ jobs:
           cache: pip
           cache-dependency-path: setup.sh
       - run: bash setup.sh
-      - name: Render 540p review copy
+      - name: Stage the conversation in the 3.1.1 atlas and animate the eye lines
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
-        run: cp animate.py studio && cd studio && python -u animate.py ${{ matrix.part }}
+        run: |
+          mkdir review checks
+          cp acting.py studio/
+          cd studio
+          python -u acting.py
+      - name: Copy the original AAC and verify picture and sound
+        run: |
+          ffmpeg -v error -i acting.mp4 -ss 67.4 -t 17.8 -i source.m4a -map 0:v -map 1:a -c copy -movflags +faststart review/North-America-PREVIEW.mp4
+          ffmpeg -xerror -v error -i review/North-America-PREVIEW.mp4 -f null -
+          python verify_preview.py
       - uses: actions/upload-artifact@v4
         with:
-          name: review-part-${{ matrix.part }}
-          path: build/
-          compression-level: 0
-          retention-days: 3
-  preview:
-    runs-on: ubuntu-24.04
-    needs: animate
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: review-part-*
-          merge-multiple: true
-          path: build
-      - name: Copy original AAC, decode and compare audio hashes
-        run: bash merge.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: USA-Day-Off-PREVIEW
-          path: review/
+          name: North-America-PREVIEW
+          path: review/*.mp4
           compression-level: 0
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: Shot-review
-          path: |
-            build/*.jpg
-            report.json
-            audio-check.txt
+          name: Acting-checks
+          path: checks/
           retention-days: 14
