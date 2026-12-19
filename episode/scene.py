@@ -72,9 +72,9 @@ def draw(canvas,t,cues,assets):
   x,y=arc(t,trip,arr,a,z,122)
   ball(t,'U',x,y-28,29,'cool');plane(x,y,27*(2*p-1))
  else:
-  if t<q['quiet']['start']:cx,cy,z=327,423,1.55
+  if t<q['quiet']['start']:cx,cy,z=290,445,1.26
   elif t<q['fix']['start']:cx,cy,z=218,578,1.32
-  elif t<dream:cx,cy,z=207,398,1.31
+  elif t<dream:cx,cy,z=247,423,1.28
   elif t<paper:cx,cy,z=333,394,1.68+.14*zoom(t,dream,paper)
   elif t<pop-.3:cx,cy,z=270,497,1.1+.19*zoom(t,paper,pop)
   elif t<rent:cx,cy,z=270,478,1.34
@@ -96,12 +96,12 @@ def draw(canvas,t,cues,assets):
    for j in range(5):fx(bx+86*sin(j*2.4),by+88*cos(j*2.4),.28+.23*sin(t*7+j),16)
    hand(bx-22,by+49,13,'f1b340');hand(bx+5,by+49,13,'f1b340')
   h=zoom(t,take,take+.58)-zoom(t,back-.46,back)
-  ball(t,'F',fx0-92*h,fy+47*h,68,'calm' if h>.5 else 'happy' if t>back else 'fear',-9*h,1,9)
+  ball(t,'F',fx0-62*h,fy+83-36*h,68,'calm' if h>.5 else 'happy' if t>back else 'fear',-9*h,1,9)
   shadow(393,708,66);fries(393,647,1.13,-7)
   if t<paper or t>back-.45:
-   x=262-296*h;y=558+72*h
+   x=262-415*h;y=551+75*h
    panel(x,y,.91,-11*h)
-   if take-.13<t<fix or t>back-.45:hand(x-86,y+29,14,'4167be')
+   if take-.13<t<fix or t>back-.45:hand(x-83,y+36,14,'4167be')
   if paper<=t<pay:
    p=zoom(t,paper,pop-.3)
    if t<pop-.3:
