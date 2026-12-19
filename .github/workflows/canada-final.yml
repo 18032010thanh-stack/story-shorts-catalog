@@ -1,0 +1,52 @@
+name: Canada V4 approved 1080p master
+on:
+  push:
+    branches: [shorts/canada-v4-final]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 50475901071
+          name: Canada-V4-preview
+          github-token: ${{ github.token }}
+          path: source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare
+        run: |
+          sudo apt-get update -qq &
+          pid=$!
+          pip install -q -r Countryballs/.agents/skills/countryballs-github/assets/studio/requirements.txt cairosvg
+          wait "$pid"
+          sudo apt-get install -qq -y ffmpeg fonts-dejavu-core libegl1 libgl1 libfontconfig1 libcairo2 >/dev/null
+          cp source/Canada-V4-Royalty-Preview.mp4 Shorts/CanadaV3/approved.mp4
+      - name: Render and compare
+        working-directory: Shorts/CanadaV3
+        run: |
+          python -u film3.py
+          file=review/Canada-V4-Royalty-FINAL.mp4
+          for f in approved.mp4 "$file"; do
+            ffmpeg -v error -i "$f" -map 0:a -c copy -f hash - > "$f.hash"
+            ffprobe -v error -select_streams v -show_entries frame=best_effort_timestamp_time -of csv=p=0 "$f" | cut -d, -f1 | grep '[0-9]' > "$f.pts"
+          done
+          cmp approved.mp4.hash "$file.hash"
+          cmp approved.mp4.pts "$file.pts"
+          ffprobe -v error -select_streams v -show_entries stream=width,height,nb_frames,r_frame_rate -of csv=p=0 "$file" | grep '^1080,1920,30/1,913$'
+          ffmpeg -v error -i "$file" -i approved.mp4 -filter_complex '[0:v]scale=720:1280:flags=lanczos[a];[a][1:v]ssim=stats_file=frames.log' -an -f null -
+          python -c "import re; a=list(map(float,re.findall(r'All:([0-9.]+)',open('frames.log').read()))); print('SSIM',len(a),min(a),sum(a)/len(a)); assert len(a)==913 and min(a)>.90"
+          sha256sum "$file"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Canada-V4-FINAL
+          path: Shorts/CanadaV3/review/*FINAL.mp4
+          compression-level: 0

@@ -244,7 +244,7 @@ def bench():
 def frame(i):
  global t,g
  t=i/30;old.t=v.t=t
- surf=s.Surface(720,1280);v.canvas(surf);g=v.g;g.scale(4/3,4/3)
+ surf=s.Surface(1080,1920);v.canvas(surf);g=v.g;g.scale(2,2)
  x,y,z=lens()
  k=sum(bump(a) for a in [.04,J+1.68,J+2.07,J+2.46,T['charge'],T['flare'],L,U,Z,B,F,Q+.23])
  strength=max(pulse(H,.79),pulse(J+.26,1.46),pulse(L-.17,.77),pulse(U-.32,.64),pulse(Z+.32,.77),pulse(B+.44,.64),pulse(F-.47,.67))
@@ -275,8 +275,8 @@ def frame(i):
  return surf.makeImageSnapshot().toarray(colorType=s.ColorType.kRGBA_8888_ColorType)
 bg=v.world();uk=v.UK
 out=D/'review';out.mkdir(exist_ok=True)
-dst=out/'Canada-V4-Royalty-Preview.mp4'
-proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','720x1280','-r','30','-i','-','-i',str(D/'mix.wav'),'-map','0:v','-map','1:a','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',str(dst)],stdin=subprocess.PIPE)
+dst=out/'Canada-V4-Royalty-FINAL.mp4'
+proc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-i',str(D/'approved.mp4'),'-map','0:v','-map','1:a:0','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',str(dst)],stdin=subprocess.PIPE)
 ids=[round(a*30) for a in [0,.46,1.44,S+.82,H+1.3,J+.56,J+1.93,J+2.35,A+.42,A+2.14,T['charge']+.5,T['flare']+.4,L-.34,L+.47,L+1.05,L+1.44,L+1.77,L+2.10,L+2.48,L+2.82,O+.48,U-.33,U,U+.19,Z+.09,B-1.45,B-.375,B+.12,M+.68,F-.375,F+.05,Q+.61,X+1.68,E-.28,E-.035]]
 sheet=Image.new('RGB',(6*207,6*386),'#142034')
 for i in range(N):
