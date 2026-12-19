@@ -23,6 +23,7 @@ def trim(name,dialog):
  return x
 def sound(name,d,dialog):
  options=[name,name+'2',name+'3'] if name in ['chance','cold'] else [name]
+ if name in ['shot','deny']:options=[name+'4']
  x=min([trim(k,dialog) for k in options],key=lambda a:abs(len(a)-d*R*.93))
  factor=len(x)/(d*R)
  if factor>1:
@@ -39,12 +40,15 @@ lines=[('snatch',.035,1.12),('mine',1.18,2.53),('bud',2.55,3.72),('take',4.12,5.
 for name,start,stop in lines:
  if name=='chance':start=11.115
  if name=='cold':stop=19.015
+ if name=='deny':start,stop=13.66,14.635
+ if name=='shot':start,stop=15.50,16.62
  i=round(start*R);x=sound(name,stop-start,True);n=len(x)
  loud=name in ['angry','chance','shot','deny','wait','mercy']
  x=.74*np.tanh(normalize(x,-10.6 if loud else -12.8))
  voice[i:i+n]=x[:,None]
  lo=max(0,i-3300);hi=min(len(duck),i+n+6400)
  duck[lo:hi]=np.minimum(duck[lo:hi],np.interp(np.arange(lo,hi),[lo,i,i+n,hi],[1,.47,.47,1]))
+ if name in ('shot','deny'):duck[i:i+n]*=.70
 for name,start,d,db in [('saw',6.63,1.62,-18),('ice',10.98,1.58,-19),('skate',13.17,.63,-21),('smack',13.65,.5,-18),('skate',14.51,.71,-22),('smack',15.45,.59,-17),('skate',16.33,.55,-23),('smack',17.96,.62,-18),('ding',19.06,.61,-24)]:
  x=sound(name,d,False);i=round(start*R);effects[i:i+len(x)]+=normalize(x,db)[:,None]
 sf.write('dialog.wav',voice[:,0],R)
