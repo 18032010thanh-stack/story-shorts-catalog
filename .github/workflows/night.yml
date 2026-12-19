@@ -1,0 +1,29 @@
+name: Studio 3.2.0 • Night Desk • screenplay and original music preview
+on:
+  push:
+    branches: [preview/world-320-night-shift]
+    paths: [EP01.md, night_score.py, .github/workflows/night.yml]
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy
+          /usr/bin/python3 night_score.py
+          cat desk/cues.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-Script-and-Music-PREVIEW
+          path: desk/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mix-reference-stats
+          path: reference-levels.json
