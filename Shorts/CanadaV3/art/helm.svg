@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="229" viewBox="-180 -196 360 229">
+<defs>
+<linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#99c1d3"/><stop offset=".23" stop-color="#425672"/><stop offset=".52" stop-color="#1c2b43"/><stop offset="1" stop-color="#080f20"/></linearGradient>
+<linearGradient id="ice" x2=".2" y2="1"><stop stop-color="white"/><stop offset=".33" stop-color="#c3feff"/><stop offset=".72" stop-color="#3fbfe4"/><stop offset="1" stop-color="#185395"/></linearGradient>
+<linearGradient id="ruby" x2=".8" y2="1"><stop stop-color="#ff9474"/><stop offset=".35" stop-color="#ff2c3e"/><stop offset=".75" stop-color="#a7092c"/><stop offset="1" stop-color="#530c2b"/></linearGradient>
+<g id="antler" stroke-linejoin="round">
+<path d="M55-73 Q91-99 91-128 L86-166 Q107-156 113-125 Q130-143 124-184 Q146-172 141-128 Q160-136 166-162 Q178-128 148-102 L163-106 Q152-82 119-77 L87-49Z" fill="url(#ice)" stroke="#0b1933" stroke-width="5"/>
+<path d="M80-75 Q117-96 131-158 L118-104 151-122 122-93 95-79Z" fill="#3085bf"/><path d="M91-156 L100-123 96-106 106-124Z M129-174 L134-141 137-159Z M121-85 L143-95 148-92Z" fill="white"/>
+</g>
+<g id="side" stroke="#0b1427" stroke-width="4" stroke-linejoin="round">
+<path d="M47-108 Q97-92 104-41 L101 7 85 22 76-20 54-48Z" fill="url(#metal)"/>
+<path d="M87-43 L108-52 104 6 91 16Z" fill="url(#ice)"/>
+<path d="M24-95 L65-90 88-58 47-66Z" fill="url(#ruby)"/>
+<path d="M41-86 63-81M49-75 70-70" stroke="#651836" stroke-linecap="round"/>
+<circle cx="91" cy="-19" r="7" fill="#81ebff"/>
+</g></defs>
+<use xlink:href="#antler"/><use xlink:href="#antler" transform="scale(-1 1)"/>
+<path d="M-102-28 Q-99-124 0-126 Q94-123 103-28 L62-38 0-14-62-38Z" fill="url(#metal)" stroke="#08142a" stroke-width="6"/>
+<use xlink:href="#side"/><use xlink:href="#side" transform="scale(-1 1)"/>
+<path d="M-81-74 Q-61-111-19-115 L-29-107Q-59-101-81-74" fill="#ddfbff"/>
+<path d="M-99-59 -48-54 0-30 48-54 99-59 86-36 47-32 0-8-47-32-86-36Z" fill="url(#ice)" stroke="#091329" stroke-width="4"/>
+<path d="M-81-45-48-42 0-19 48-42 81-45" fill="none" stroke="#0ceaff" stroke-width="4"/>
+<path d="M-30-117 0-143 30-117 19-64 0-25-19-64Z" fill="url(#ruby)" stroke="#0a172e" stroke-width="5"/>
+<path d="M0-127 16-107 0-57-16-107Z" fill="url(#ice)" stroke="#5a1434" stroke-width="3"/><path d="M0-127 0-57-16-107Z" fill="white"/>
+</svg>
