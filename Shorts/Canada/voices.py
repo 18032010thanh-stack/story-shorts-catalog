@@ -55,11 +55,11 @@ for name,start,d,db in [('saw',6.63,1.62,-18),('ice',10.98,1.58,-19),('skate',13
 sf.write('dialog.wav',voice[:,0],R)
 hashes=[]
 for f in sorted(P('prior').glob('*.mp4')):
- music=read(f,False)[:24*R]
+ music=read(f,False)[:24*R].copy()
  assert music.shape==voice.shape
  # Restore the underlying beat instead of the old synthesized voice.
  tag='A' if '-A-' in f.name else 'B'
- song=read('takes/'+tag+'.mp3',False)
+ song=read('takes/'+tag+'.mp3',False).copy()
  offset=round((8.11 if tag=='A' else 8.13)*R)
  start=round(11.1*R)-offset
  song*=min(1.3,.244/max(.001,np.sqrt(np.mean(song[12*R-start:18*R-start]**2))))
