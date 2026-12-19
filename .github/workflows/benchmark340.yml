@@ -1,0 +1,155 @@
+name: Studio 3.4.0 • EP01 preview measurement
+on:
+  push:
+    branches: [library/studio-3.4.0]
+    paths: ['bench/7.json', '.github/workflows/benchmark340.yml']
+permissions:
+  actions: read
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543548729
+          name: Countryballs-Studio-3.4.0
+          path: unpacked
+      - run: |
+          mv unpacked/NightDesk .
+          mkdir -p .agents/skills
+          cp -r unpacked/.agents/skills/countryballs-github .agents/skills/
+          cp bench/7.json NightDesk/scenes/7.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543548729
+          name: EP01-locked-340
+          path: timed/
+      - run: |
+          export RUNNER_ENVIRONMENT="${{ runner.environment }}"
+          cp -r .agents/skills/countryballs-github/assets/studio studio
+          cp -r NightDesk/{scenes,*.py} timed/score.json studio/
+          python -m pip install -q -r studio/requirements.txt
+          cd studio
+          python smoke.py
+  film:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543548729
+          name: Countryballs-Studio-3.4.0
+          path: unpacked
+      - run: |
+          mv unpacked/NightDesk .
+          mkdir -p .agents/skills
+          cp -r unpacked/.agents/skills/countryballs-github .agents/skills/
+          cp bench/7.json NightDesk/scenes/7.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543548729
+          name: EP01-locked-340
+          path: timed/
+      - uses: actions/cache@v4
+        id: chapter
+        with:
+          path: |
+            build/
+            checks/
+          key: cb340-${{ matrix.part }}-${{ hashFiles('timed/score.json', '.agents/skills/countryballs-github/assets/studio/**', 'NightDesk/*.py', '.github/workflows/benchmark340.yml', format('NightDesk/scenes/{0}.json', matrix.part)) }}
+      - name: Render chapter
+        if: steps.chapter.outputs.cache-hit != 'true'
+        run: |
+          export RUNNER_ENVIRONMENT="${{ runner.environment }}"
+          cp -r .agents/skills/countryballs-github/assets/studio studio
+          cp NightDesk/desk_film.py .
+          cp -r NightDesk/scenes NightDesk/*.py studio/
+          python -m pip install -q -r studio/requirements.txt
+          if ! command -v ffmpeg || ! ldconfig -p | grep libEGL.so.1; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg libegl1 libgl1 fonts-dejavu-core; fi
+          mkdir -p checks build
+          cp desk_film.py timed/score.json studio/
+          cd studio
+          python -u desk_film.py "${{ matrix.part }}"
+      - name: Record chapter provenance
+        run: |
+          sha256sum build/part${{ matrix.part }}.mp4 > checks/part${{ matrix.part }}.sha256
+          echo "${{ steps.chapter.outputs.cache-hit == 'true' && 'hit' || 'render' }}" > checks/part${{ matrix.part }}.status
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desk-part-${{ matrix.part }}
+          path: |
+            build/
+            checks/
+          retention-days: 3
+          compression-level: 0
+  preview:
+    runs-on: ubuntu-24.04
+    needs: film
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543548729
+          name: Countryballs-Studio-3.4.0
+          path: unpacked
+      - run: |
+          mv unpacked/NightDesk .
+          mkdir -p .agents/skills
+          cp -r unpacked/.agents/skills/countryballs-github .agents/skills/
+          cp bench/7.json NightDesk/scenes/7.json
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50543548729
+          name: EP01-locked-340
+          path: timed/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desk-part-*
+          merge-multiple: true
+      - run: |
+          if ! command -v ffmpeg; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          sha256sum -c checks/*.sha256
+          cp NightDesk/desk_join.py NightDesk/EP01.md .
+          python3 NightDesk/director340.py
+          python3 desk_join.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-Who-Signed-for-Texas-PREVIEW
+          path: |
+            review/
+            checks/
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-review-boards
+          path: checks/
+          retention-days: 30
