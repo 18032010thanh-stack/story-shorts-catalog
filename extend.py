@@ -42,6 +42,7 @@ edit(f,' z=1+.054*sm(p if k%3!=1 else 1-p)',""" captions=load_track()
  if captions and captions.style.get('camera')=='hold':p=.5
  z=1. if captions else 1+.054*sm(p if k%3!=1 else 1-p)""")
 edit(f," wob=sin(d*72)*exp(-8*d)*10 if mood=='!' else 0"," wob=sin(d*72)*exp(-8*d)*10 if not captions and mood=='!' else 0")
+edit(f,'show(960,904,1.43)','show(960,745 if captions else 904,1.26 if captions else 1.43)')
 edit(f,' return surface\ndef frames',' if captions:captions.draw(g,t)\n return surface\ndef frames')
 edit(f,"acc='',phase=0):","acc='',phase=0,target=None):")
 edit(f,' push(side*17+3*sin(t*2),-7+3*cos(t*3))',""" if target is None:push(side*17+3*sin(t*2),-7+3*cos(t*3))

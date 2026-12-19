@@ -194,14 +194,22 @@ def frame(t,v):
     m.g.drawImage(bg,-1500,-950,s.SamplingOptions(s.FilterMode.kLinear))
     end()
     for c in track['cast'][idx]:
-        if idx==0 and c=='M' and t<71.08:continue
-        if idx==3 and c=='M' and t<82.70:continue
+        # The incoming actor becomes visible only above the dialogue band.
+        # The outgoing listener dissolves before crossing the upper edge.
+        cy=540+(pos[c][1]-y)*z
+        alpha=1.
+        if idx in (0,3):
+            if c=='M':alpha=zoom(860-cy,0,105)
+            if c=='C':alpha=zoom(cy,40,132)
+        if alpha<=0:continue
+        if alpha<1:m.g.saveLayerAlpha(None,round(255*alpha))
         perform(c,t,v if any(a<=t<b and c==who for a,b,who in voices) else 0.)
+        if alpha<1:m.g.restore()
     end()
     captions.draw(m.g,t)
     return surface.makeImageSnapshot()
-checks=[67.86,68.67,69.85,70.65,71.36,71.77,73.65,74.81,75.56,76.53,77.16,78.32,
-        79.12,79.91,80.30,81.43,82.48,82.6,82.87,83.85,84.37,84.61,84.81,85.1]
+checks=[67.86,68.67,69.85,70.65,71.36,71.47,73.65,74.81,75.56,76.53,77.16,78.32,
+        79.12,79.91,80.30,81.43,82.48,82.6,82.87,83.12,84.37,84.61,84.81,85.1]
 samples=[round((t-start)*fps) for t in checks]
 sheet=Image.new('RGB',(4*416,6*234))
 cmd='ffmpeg -y -v error -f rawvideo -pix_fmt bgra -s 1280x720 -r 30 -i - -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -threads 3 -preset veryfast -crf 16 -g 30 ../acting.mp4'.split()

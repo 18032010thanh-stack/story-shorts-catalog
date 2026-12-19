@@ -26,6 +26,18 @@ jobs:
           cp Countryballs/Huong-dan/Dialogue/{acting.py,north.json} studio/
           cd studio
           python -u acting.py
+          python atlas.py 0
+          python - <<'PYTEST'
+          import json,film,dialogue
+          from pathlib import Path
+          q=next(s for s in film.scenes[0]['shots'] if s['view']=='pair')
+          f=(q['start']+q['stop'])//2
+          a=film.render(f,q).makeImageSnapshot().tobytes()
+          Path('captions.json').write_text(json.dumps(dict(captions=[[0,40,q['actor'],'Hold on!',1]])))
+          dialogue.load_track.cache_clear()
+          b=film.render(f,q).makeImageSnapshot().tobytes()
+          assert len(a)==len(b) and dialogue.load_track().seen=={0} and a[-1920*4*160:]!=b[-1920*4*160:]
+          PYTEST
       - name: Copy the original AAC and verify picture and sound
         run: |
           ffmpeg -v error -i acting.mp4 -ss 67.4 -t 17.8 -i source.m4a -map 0:v -map 1:a -c copy -movflags +faststart review/North-America-PREVIEW.mp4
