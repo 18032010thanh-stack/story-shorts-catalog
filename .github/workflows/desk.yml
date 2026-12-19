@@ -1,0 +1,28 @@
+name: Countryballs Studio 3.2.0 • Night Desk • EP01 PREVIEW
+on:
+  push:
+    branches: [preview/world-320-night-shift]
+    paths: [desk_audio.py, original_music.py, 'voice/**', desk_film.py, .github/workflows/desk.yml]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    env:
+      RUNNER_ENVIRONMENT: ${{ runner.environment }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy
+          /usr/bin/python3 desk_audio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-Mix-v4-PREVIEW
+          path: timed/
+          retention-days: 30
