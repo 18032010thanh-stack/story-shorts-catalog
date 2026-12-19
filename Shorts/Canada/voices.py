@@ -37,13 +37,14 @@ def sound(name,d,dialog):
  return x
 voice=np.zeros((24*R,2));effects=np.zeros_like(voice);duck=np.ones(len(voice))
 lines=[('snatch',.035,1.12),('mine',1.18,2.53),('bud',2.55,3.72),('take',4.12,5.22),('tree',5.24,6.44),('syrup',8.28,9.22),('sure',9.24,9.88),('angry',9.99,10.95),('chance',11.21,12.015),('deny',13.73,14.59),('wait',14.66,15.41),('shot',15.53,16.58),('mercy',16.64,17.91),('cold',18.07,18.91),('time',19.31,20.66),('sorry',21.05,22.13),('cakes',22.18,23.4)]
+lines.append(('panic',12.06,13.17))
 for name,start,stop in lines:
  if name=='chance':start=11.115
  if name=='cold':stop=19.015
  if name=='deny':start,stop=13.66,14.635
  if name=='shot':start,stop=15.50,16.62
  i=round(start*R);x=sound(name,stop-start,True);n=len(x)
- loud=name in ['angry','chance','shot','deny','wait','mercy']
+ loud=name in ['angry','chance','shot','deny','wait','mercy','panic']
  x=.74*np.tanh(normalize(x,-10.6 if loud else -12.8))
  voice[i:i+n]=x[:,None]
  lo=max(0,i-3300);hi=min(len(duck),i+n+6400)
@@ -56,8 +57,17 @@ hashes=[]
 for f in sorted(P('prior').glob('*.mp4')):
  music=read(f,False)[:24*R]
  assert music.shape==voice.shape
- # Preserve original triple No! between the new dialogue cues.
- gain=duck*1.13;gain[round(12.05*R):round(13.15*R)]=1.15
+ # Restore the underlying beat instead of the old synthesized voice.
+ tag='A' if '-A-' in f.name else 'B'
+ song=read('takes/'+tag+'.mp3',False)
+ offset=round((8.11 if tag=='A' else 8.13)*R)
+ start=round(11.1*R)-offset
+ song*=min(1.3,.244/max(.001,np.sqrt(np.mean(song[12*R-start:18*R-start]**2))))
+ lo,hi=round(12.015*R),round(13.24*R)
+ ticks=np.arange(lo,hi)/R
+ fade=np.interp(ticks,[12.015,12.055,13.16,13.24],[0,1,1,0])[:,None]
+ music[lo:hi]=music[lo:hi]*(1-fade)+fade*.72*np.tanh(song[lo-start:hi-start]*.41)
+ gain=duck*1.13
  mix=voice+effects+music*gain[:,None]
  sf.write('mix.wav',.86*np.tanh(mix*1.25),R)
  dst=out/f.name.replace('V2-','V2-Voice-')
