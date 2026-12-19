@@ -86,19 +86,19 @@ def save(name,w,h,a):
     im.save(png,optimize=True)
     assert png.stat().st_size<6000000
     return im
-logo=save('01-Avatar',1024,1024,field(1024,1024)+star(125,274,55,mint)+star(826,831,44,yellow)+mascot(495,533,1.93))
-save('04-Transparent',1024,1024,mascot(484,567,1.88))
+logo=save('01-Avatar',1024,1024,field(1024,1024)+star(125,274,55,mint)+star(826,831,44,yellow)+mascot(492,556,1.62))
+save('04-Transparent',1024,1024,mascot(487,564,1.74))
 a=field(2560,1440)
 for x,y,r in [(496,585,42),(1936,555,35),(860,887,36),(1732,859,29),(249,1052,61),(2199,368,49),(900,252,51),(1597,1130,44)]:a+=star(x,y,r,yellow if x%3 else mint)
 a+=ball(211,653,2.05,'US',13)+ball(2348,781,1.98,'MX',-16)+ball(458,1036,1.13,'CA',-18)+ball(1997,334,1.19,'FR',19)
-a+=mascot(749,732,.84)+group(1370,731,1,-3)+title(0,7,'MAP PANIC',171,'white',24)
+a+=mascot(735,744,.730)+group(1342,731,1,-3)+title(0,7,'MAP PANIC',155,'white',24)
 a+=path('M-414 80 H-214 M214 80 H414','none',mint,12)+title(0,132,'CLUB',131,yellow,20)+'</g>'
-a+=ball(1860,713,1.03,'PL',-12)+ball(1963,793,.73,'JP',14)
+a+=ball(1852,712,.91,'PL',-12)+ball(1952,795,.66,'JP',14)
 banner=save('02-Banner',2560,1440,a)
 a=field(1280,720)
-a+=title(640,177,'WHO TOOK TEXAS?',142,yellow,21,-2)
-a+=ball(234,492,2.13,'US',-14)+ball(1052,514,1.98,'MX',10)
-a+=group(661,457,1.52,13)+path('M-83 -124 H-4 V-76 L75 -53 104 -61 118 25 86 55 51 69 61 131 18 111 -23 38 -62 27 -87 48 -158 -19 -83 -19Z',yellow,navy,11)+star(-34,-23,38,'white')+title(36,19,'TX',60,navy)+'</g>'
+a+=title(640,177,'WHO TOOK TEXAS?',135,yellow,21,-2)
+a+=ball(234,482,2.03,'US',-14)+ball(1040,509,1.88,'MX',10)
+a+=group(661,457,1.40,13)+path('M-83 -124 H-4 V-76 L75 -53 104 -61 118 25 86 55 51 69 61 131 18 111 -23 38 -62 27 -87 48 -158 -19 -83 -19Z',yellow,navy,11)+star(-34,-23,38,'white')+title(36,19,'TX',60,navy)+'</g>'
 a+=path('M417 374 L460 346 M380 345 L414 304 M434 425 L476 417','none','white',15)
 a+=box(48,627,178,61,navy,16)+title(137,674,'EP 01',48,mint)
 thumb=save('03-Thumbnail-EP01',1280,720,a)
