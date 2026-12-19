@@ -1,4 +1,4 @@
-name: Countryballs Studio 3.1.1 • A2 B3 C3 • PREVIEW ONLY
+name: Countryballs Studio 3.2.0 • A2 B3 C3 • PREVIEW ONLY
 on:
   push:
     branches: [preview/usa-gaze-311]
@@ -25,7 +25,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: setup.sh
-      - name: Install verified Countryballs Studio 3.1.1 and check the ten archived titles
+      - name: Build World 3.2.0 from verified 3.1.1 and check the ten archived titles
         run: bash setup.sh
       - name: Compile source-clock timeline, direct and render
         env:
@@ -89,7 +89,7 @@ jobs:
           cp build/score.json checks/
       - uses: actions/upload-artifact@v4
         with:
-          name: USA-A2-B3-C3-Long-PREVIEW
+          name: USA-World-3.2.0-Long-PREVIEW
           path: review/
           compression-level: 0
           retention-days: 30
@@ -117,7 +117,7 @@ jobs:
         run: python -u pack.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Countryballs-Studio-3.1.1-Cinematic-A2-B3-C3
+          name: Countryballs-Studio-3.2.0-Cinematic-A2-B3-C3
           path: Countryballs/
           include-hidden-files: true
           retention-days: 60

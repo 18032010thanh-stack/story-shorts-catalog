@@ -1,4 +1,4 @@
-name: Countryballs Studio 3.1.1 • A2 B3 C3 • PREVIEW ONLY
+name: Countryballs Studio 3.2.0 • A2 B3 C3 • PREVIEW ONLY
 on:
   push:
     branches: [preview/usa-gaze-311]
@@ -24,7 +24,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: .agents/skills/countryballs-github/assets/studio/requirements.txt
-      - name: Prepare the portable 3.1.1 kit
+      - name: Prepare the portable 3.2.0 kit
         run: |
           python Cong-cu/du_an.py check
           cp -r .agents/skills/countryballs-github/assets/studio studio

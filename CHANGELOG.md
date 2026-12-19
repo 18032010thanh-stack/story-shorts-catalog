@@ -1,4 +1,6 @@
-# 3.1.1 • Phần mở rộng phim ngang A2, B3, C3
+# 3.2.0 • Phần mở rộng phim ngang A2, B3, C3
+ 
+Bản 3.2.0 kế thừa 3.1.1, thêm tọa độ thế giới chung, hợp nhất đa giác theo thời gian, hai tay độc lập với mũ, đường chuyển nhanh đến Nhật, rung ngang, bụi và sóng xung kích. Xem UPDATE-3.2.0.txt.
 
 - Nền gốc được khóa bằng SHA-256. Giữ nguyên mã phục hồi của 10 phim và 1.349 lượt thoại. Tích hợp Hàn Quốc, Triều Tiên, Belarus và nhóm đạo cụ của phim USA.
 - Thêm score.py để đọc thời lượng âm thanh, nhận mốc từ, chia lời, lập thứ tự cảnh, đánh dấu trọng âm và xuất SRT. Dùng 30 hình/giây cho dự án này. Giữ timeline 24 hình/giây riêng cho các tập cũ.

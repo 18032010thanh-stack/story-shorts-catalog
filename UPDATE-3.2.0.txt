@@ -1,0 +1,23 @@
+COUNTRYBALLS STUDIO 3.2.0    /    A2 • B3 • C3
+Phim ngang • Gói mở rộng thử nghiệm • Chỉ chạy PREVIEW
+
+01   Cài đặt
+Giải nén vào thư mục riêng, giữ cả .agents. Bản này đã kèm mã nguồn và tài nguyên nâng cấp từ 3.1.1. Giữ ZIP gốc nếu cần hoàn tác. Xem CHANGELOG.md, MIGRATION.md và DIRECTOR-GUIDE.md trước khi làm tập mới.
+
+02   Hai cách dựng
+Dùng Cong-cu/du_an.py để khôi phục 10 phim cũ và kiểm tra bảng thoại. Dùng bộ dựng cinema.py cho tập có âm thanh riêng. Cấu hình 12 × 40 giây được giữ trong trình dựng lịch sử. Bộ mới lấy độ dài thật từ audio. Không chạy submit. Chỉ dùng runner GitHub-hosted, kho công khai và artifacts.
+
+03   Tệp chỉnh sửa
+Huong-dan/Cinematic chứa shots.txt, lines.json, times.json, words.json và north.json. Thư mục .agents/skills/countryballs-github/assets/studio chứa direction.json, presets.json và mã dựng.
+Có thể khóa từng mốc chuyển cụm trong project.json, mục phraseStarts. Khóa là số cảnh tính từ 1. Giá trị là danh sách giây tuyệt đối bắt đầu từ cụm thứ hai. Nếu đổi cách chia cụm, cần cập nhật danh sách này.
+Tệp words.json lưu mốc bắt đầu và từ nhận dạng, trường giữa là giá trị giữ chỗ. Không dùng tệp này thay lời đã biên tập trong lines.json. Bản thu do chủ dự án cung cấp riêng. Không kèm video hay âm thanh nguồn trong ZIP.
+
+04   Xem trước
+Ví dụ đã kiểm tra dùng USA-Day-Off và âm thanh gốc 495,700 giây. Chép nội dung gói vào gốc một nhánh chuyên cho preview, bảo toàn .agents. Đặt đúng source.m4a của dự án ở gốc. Dùng mẫu Huong-dan/Cinematic/preview.yml làm .github/workflows/preview.yml trên nhánh preview/usa-gaze-311 khi được phép. Dự án hiện tại đã có runner riêng và không cần cài lại.
+Các đoạn thử dùng 1280 × 720, bản dài 960 × 540. Cả hai là bản duyệt. Đợi phê duyệt trước FINAL. Đăng video là quyết định riêng.
+
+05   Kiểm tra
+Đọc timing-review.json để soát những cụm còn căn theo tỷ lệ. Kiểm tra hướng nhìn, độ cao, nhịp và câu chốt ở tốc độ bình thường. Đối chiếu QUALITY-CHECKLIST.md. Nếu bản MP4 đã có phụ đề vẽ trực tiếp, không bật thêm SRT ở trình phát.
+
+06   World 3.2.0
+world.py dùng HOME cho kinh độ và vĩ độ của 21 nhân vật, với tỷ lệ chiếu cố định 1,45. frame_plan chọn vùng nhìn và các nhân vật cần xuất hiện. Bản đồ dùng chung dữ liệu Natural Earth. Mốc mapChanges trong direction.json điều khiển việc hợp nhất các đa giác theo câu chuyện hư cấu. Texas là mảnh đạo cụ riêng neo theo tọa độ. Các cận cảnh không thay đổi tọa độ. Cả hai tay hoạt động độc lập với mũ. Xem North3 ở 01:09 và Pacific3 ở 03:47, theo giờ phim dài.

@@ -1,4 +1,4 @@
-# Countryballs Studio 3.1.1 · Đối thoại có phụ đề
+# Countryballs Studio 3.2.0 · Đối thoại có phụ đề
 
 Bản mở rộng cho phim ngang. Gói này không kèm âm thanh hay phim. Thư viện mới ở `.agents/skills/countryballs-github/assets/studio/`, gồm mục `dialogue` trong `library.json` và mô-đun `dialogue.py`. Bản phục hồi 10 phim cũ vẫn dùng mã lưu trữ.
 

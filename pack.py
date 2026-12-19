@@ -32,6 +32,10 @@ from dialogue import read
 import numpy as np
 score=compile_score(str(example),str(src),30)
 assert len(score['shots'])==184 and score['duration']>480 and len(score['captions'])>400
+from world import HOME,alive,shock,frame_plan
+assert len(HOME)==21 and not alive('F',356) and not alive('K',259) and not alive('R',163)
+assert shock(227.18)>0 and shock(227.24)<0
+assert all(row['speaker'] in HOME and row['reaction'] in HOME for row in score['shots'])
 for block in D['stages'].values():
     for idx in block['shots']:
         cue=score['shots'][idx-1]
@@ -50,7 +54,7 @@ from PIL import Image
 def picture(t):
     return Image.fromarray(cinema.draw(int(round(t*30)),3,640).toarray(colorType=m.s.ColorType.kRGBA_8888_ColorType))
 # The first frame on a fresh map must match a second draw from cache.
-for at in (12.90,67.40,298.1,23.30,211.1):
+for at in (12.90,67.40,298.1,23.30,211.1,227.29,258.28,355.97):
     fresh=picture(at)
     assert fresh.tobytes()==picture(at).tobytes(), ('new map',at)
 from PIL import ImageDraw,ImageFont
@@ -72,8 +76,8 @@ with sp.Popen(cmd,stdin=sp.PIPE) as proc:
     for i in range(178):proc.stdin.write(picture(67.4+i*.1).convert('RGB').tobytes())
     proc.stdin.close();assert proc.wait()==0
 sp.run(['ffmpeg','-v','error','-xerror','-i',report/'North-animatic-PREVIEW.mp4','-f','null','-'],check=True)
-for key in ('UPDATE-3.1.1.txt','CHANGELOG.md','MIGRATION.md','DIRECTOR-GUIDE.md'):assert (root/key).stat().st_size>300
+for key in ('UPDATE-3.2.0.txt','CHANGELOG.md','MIGRATION.md','DIRECTOR-GUIDE.md'):assert (root/key).stat().st_size>300
 for row in (root/'SHA256SUMS.txt').read_text().splitlines():
     digest,rel=row.split('  ',1)
     assert hashlib.file_digest((root/rel).open('rb'),'sha256').hexdigest()==digest
-print('3.1.1 + A2 B3 C3. Source clock, archive checks, motion, camera and props OK')
+print('3.2.0 + A2 B3 C3. Source clock, archive checks, motion, camera and props OK')

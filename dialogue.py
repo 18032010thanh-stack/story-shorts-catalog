@@ -1,4 +1,4 @@
-"""Studio 3.1.1 dialogue tools. Draw in screen space on a 1920 x 1080 canvas."""
+"""Studio 3.2.0 dialogue tools. Draw in screen space on a 1920 x 1080 canvas."""
 from bisect import bisect_right
 from pathlib import Path
 from functools import lru_cache
@@ -6,10 +6,10 @@ from math import sin,pi
 import json
 
 STYLE = {
- 'colors': {'U':'FF5347','C':'FF6B59','M':'40DE91','B':'66DDFE','F':'79D6FF','G':'FFD853',
-            'P':'FF96AA','R':'B5B4FF','X':'FF8954','J':'FFADB0','D':'8FD2FF','K':'FF745A',
+ 'colors': {'U':'FF5347','C':'FF4D45','M':'40DE91','B':'66DDFE','F':'79D6FF','G':'FFD853',
+            'P':'FF5252','R':'B5B4FF','X':'FF8954','J':'FF5149','D':'FFDD26','K':'FFD728',
             'Y':'FFDB67','A':'89E6FF','S':'FF8779','N':'BEB7FF','I':'FFAD48','V':'FFDE57','E':'FFB739','T':'68EC97','H':'FF9151'},
- 'fallback':'FFF7CE','baseline':985,'size':78,'accent':88,'edge':11,
+ 'fallback':'FFF7CE','baseline':974,'size':74,'accent':82,'edge':13,
  'family':'DejaVu Sans','language':'en'
 }
 
@@ -77,7 +77,7 @@ class Captions:
         jolt=accent and ('!' in words or '?' in words)
         age=t-a
         g.translate(960+(5*sin(65*age)*(1-min(1,age/.22)) if jolt else 0),style['baseline']-8*min(1,age/.09))
-        g.scale(pop,pop*(1+.095*sin(pi*min(1,age/.2)) if jolt else 1))
+        g.scale(1.055*pop,pop*(1+.095*sin(pi*min(1,age/.2)) if jolt else 1))
         for color,stroke,dy in [(0x880b0a18,style['edge']+3,5),
                                (0xff130f18,style['edge'],0),(ink,1.5,0)]:
             paint=s.Paint(AntiAlias=True,Color=color)

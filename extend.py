@@ -20,13 +20,14 @@ shutil.copy('Doi-thoai.md',root/'Huong-dan')
 shutil.copy('dialogue.py',studio)
 lib=studio/'library.json'
 data=json.loads(lib.read_text())
+data['version']='3.2.0'
 data['dialogue']=STYLE
 lib.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
 note(skill/'public-files.txt','assets/studio/dialogue.py')
 note(skill/'SKILL.md',"""
-Dialogue extension for 3.1.1. For narrated movies check for the matching .captions.json beside the script. When captions are requested, align short phrases to the recording, verify speaker assignments and use the dialogue library. Use source-clock cinema.py for the new acting tracks. For the portable example see Huong-dan/Doi-thoai.md. Keep preview and publication separate.""")
+Dialogue extension for 3.2.0. For narrated movies check for the matching .captions.json beside the script. When captions are requested, align short phrases to the recording, verify speaker assignments and use the dialogue library. Use source-clock cinema.py for the new acting tracks. For the portable example see Huong-dan/Doi-thoai.md. Keep preview and publication separate.""")
 note(skill/'references/lessons.md','North America | The voice sets caption color while the shot may show a different listener. Hold the two-shot through the denial. Move the glasses first, pan second. Reserve a reaction cut for the last word.')
-edit(root/'00-BAT-DAU.md','**Cập nhật từ 3.1.**','**Bổ sung cho 3.1.1** · [Phụ đề theo vai, hướng nhìn và nhịp kể](Huong-dan/Doi-thoai.md). Bản thử trong Huong-dan/Dialogue dùng âm thanh ngoài. Mở [UPDATE-3.1.1.txt](UPDATE-3.1.1.txt) để dùng A2, B3 và C3 với phim dài.\n\n**Cập nhật từ 3.1.**')
+edit(root/'00-BAT-DAU.md','**Cập nhật từ 3.1.**','**Bản đồ chung 3.2.0** · [Phụ đề theo vai, hướng nhìn và nhịp kể](Huong-dan/Doi-thoai.md). Bản thử trong Huong-dan/Dialogue dùng âm thanh ngoài. Mở [UPDATE-3.2.0.txt](UPDATE-3.2.0.txt) để dùng A2, B3 và C3 với phim dài.\n\n**Cập nhật từ 3.1.**')
 edit(skill/'scripts/studio.py',' props={v for group',""" cue=src.with_suffix('.captions.json')
  if cue.is_file():
   import runpy
@@ -106,14 +107,14 @@ edit(a,'   path(p,color);push();m.g.clipPath(p,doAntiAlias=True)',"""   phase=gl
    path(p,'ff6c91' if annexed else color);push();m.g.clipPath(p,doAntiAlias=True)
    if annexed:
     for sy in range(-420,1500,96):rec(-550,sy,2470,sy+24,0,'55ffffff')""")
-for name in 'cinema.py stage.py score.py presets.json direction.json'.split():
+for name in 'world.py cinema.py stage.py score.py presets.json direction.json'.split():
     shutil.copy(name,studio)
     note(skill/'public-files.txt','assets/studio/'+name)
 sample2=root/'Huong-dan'/'Cinematic'
 sample2.mkdir()
 for name in 'project.json north.json shots.txt times.json lines.json words.json'.split():
     shutil.copy(name,sample2)
-for name in 'UPDATE-3.1.1.txt DIRECTOR-GUIDE.md CHANGELOG.md MIGRATION.md'.split():
+for name in 'UPDATE-3.2.0.txt DIRECTOR-GUIDE.md CHANGELOG.md MIGRATION.md'.split():
     shutil.copy(name,root)
 for name in 'ACTING-GUIDE.md CAMERA-GUIDE.md COMEDY-GUIDE.md QUALITY-CHECKLIST.md'.split():
     shutil.copy(name,sample2)
@@ -121,11 +122,27 @@ shutil.copy('assemble.py',sample2)
 shutil.copy('portable.yml',sample2/'preview.yml')
 for title,key in [('CHARACTER-PROFILES','profiles'),('CAMERA-PRESETS','camera'),('MOTION-PRESETS','motion')]:
     (sample2/(title+'.json')).write_text(json.dumps(json.loads((studio/'presets.json').read_text())[key],indent=2))
-note(skill/'SKILL.md','For A2, B3 and C3 use UPDATE-3.1.1.txt first. The current kit is preview-only. Use the supplied read-only workflow and do not call submit or a release command.')
+note(skill/'SKILL.md','For A2, B3 and C3 use UPDATE-3.2.0.txt first. The current kit is preview-only. Use the supplied read-only workflow and do not call submit or a release command.')
 # A portable kit cannot inadvertently publish a video via submit.
-edit(skill/'scripts/studio.py',"if __name__=='__main__':","if __name__=='__main__' and 'submit' in sys.argv:raise SystemExit('Preview only. Read UPDATE-3.1.1.txt')\nif __name__=='__main__':")
+edit(skill/'scripts/studio.py',"if __name__=='__main__':","if __name__=='__main__' and 'submit' in sys.argv:raise SystemExit('Preview only. Read UPDATE-3.2.0.txt')\nif __name__=='__main__':")
 wf=skill/'assets/studio.yml'
 wf.write_text(wf.read_text().split('      - name: Release verified files')[0].replace('contents: write','contents: read'))
+(root/'VERSION').write_text('3.2.0\n')
+for doc in (root/'00-BAT-DAU.md',skill/'SKILL.md'):
+    doc.write_text(doc.read_text().replace('3.1.1','3.2.0').replace('Use a shared atlas when both neighbors fit, otherwise use a separate map per side ordered west to east.', 'Use world.HOME on a shared atlas and cut directly between distant speakers.'))
+edit(a,'  dy=k/cos(y*pi/180)',"  dy=k*1.45 if 'cinema_zone' in globals() else k/cos(y*pi/180)")
+edit(a,'[j%6]', '[sum(map(ord,n))%6]')
+edit(a,'  coast=geom(unary_union',"""  if 'cinema_zone' in globals():
+   phase=globals().get('story_phase',0)
+   if phase:
+    ownership={'RUS':'POL','BLR':'POL'}
+    if phase>=2:ownership['PRK']='CHN'
+    if phase>=3:ownership['FRA']='POL'
+    groups={}
+    for code,h in data:groups.setdefault(ownership.get(code,code),[]).append(h)
+    data=[(code,unary_union(parts) if len(parts)>1 else parts[0]) for code,parts in groups.items()]
+  coast=geom(unary_union""")
+edit(a,"annexed=(phase>=1 and n in ('RUS','BLR')) or (phase>=3 and n=='FRA')","annexed=phase>=1 and n=='POL'")
 manifest=root/'SHA256SUMS.txt'
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()

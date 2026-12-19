@@ -144,7 +144,7 @@ def actor(c,t,pos,pose_data,look,emotion,amp,scale=1,hand='',minimal=False,blink
                 for a in [-6,8]:line((a+5*k,-20),(a-5*k,19),'80e2faff',8 if a<0 else 3)
                 end();path(shape,K,4.5);end()
         else:glasses()
-        if any(0<t-mark<.26 for mark in [10.2,75.21,78.1,387.84,444.83]):
+        if any(0<t-mark<.26 for mark in [10.2,75.34,78.1,387.84,444.19]):
             fx(55,-16,.54*abs(sin(12*t)),t*180)
         end()
     else:
@@ -162,13 +162,12 @@ def actor(c,t,pos,pose_data,look,emotion,amp,scale=1,hand='',minimal=False,blink
     push(0,43 if c!='M' else 47,.94)
     lips(emotion,amp,amp>.22 and (sin(16*t)>.62 or emotion=='panic'))
     end();end()
-    if not minimal:
-        for i in (-1,1):
-            push((99+7*amp)*i,43+6*sin(5*t+i)+lag-(amp*20+11*up if i==side else 8*up))
-            if i==side and hand in ('rifle','lowergun'):
-                push(0,0,.82,-18 if hand=='rifle' else 32);m.g.scale(i,1);m.rifle();end()
-            disk(0,1,20,m.rad(-6,-7,30,W,'f5f6ff','a0b5d6'));disk(0,1,20,K,4)
-            end()
+    for i in (-1,1):
+        push((93+6*amp)*i,43+8*sin(5*t+i)+lag-(amp*37+18*up if i==side else 10*up))
+        if i==side and hand in ('rifle','lowergun'):
+            push(0,0,.82,-18 if hand=='rifle' else 32);m.g.scale(i,1);m.rifle();end()
+        disk(0,1,20,m.rad(-6,-7,30,W,'f5f6ff','a0b5d6'));disk(0,1,20,K,4)
+        end()
     end()
     return (sx,sy,r)
 
