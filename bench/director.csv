@@ -1,0 +1,32 @@
+﻿Đầu câu,Câu,Cảnh báo,Vai hoặc vật,Gợi ý
+00:05.17,2,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+00:22.00,7,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+00:35.23,10,same_prop,sandwich/lunch,Đổi trạng thái vật nếu câu thoại chưa tạo thêm ý mới
+00:39.10,11,static_pose,G,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+00:53.20,17,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+01:01.47,19,static_pose,M,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+01:05.80,20,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+01:13.17,22,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+02:38.30,52,static_pose,B,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+02:38.30,52,static_pose,F,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+02:38.30,52,static_pose,G,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+02:46.30,54,static_pose,J,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+03:25.80,68,missing_reaction,D,Kiểm tra phản ứng và hướng nhìn của vai nghe
+03:29.10,69,static_pose,X,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+03:29.10,69,static_pose,J,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+04:16.13,84,static_pose,C,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+04:31.67,89,static_pose,F,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+04:37.37,90,static_pose,B,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+04:37.37,90,static_pose,F,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+04:37.37,90,static_pose,G,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+04:37.37,90,static_pose,P,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+04:50.80,96,missing_reaction,G,Kiểm tra phản ứng và hướng nhìn của vai nghe
+05:07.10,103,static_pose,C,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+05:28.03,110,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+06:02.43,122,static_pose,P,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+06:07.43,123,static_pose,B,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+06:07.43,123,static_pose,P,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+06:19.23,127,static_pose,C,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+06:19.23,127,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+06:38.83,132,static_pose,M,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
+06:43.80,133,static_pose,U,Xác định khoảng dừng có chủ ý hay cần thêm chuyển động
