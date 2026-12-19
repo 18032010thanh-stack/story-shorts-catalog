@@ -7,8 +7,6 @@ permissions:
 jobs:
   maps:
     runs-on: ubuntu-24.04
-    env:
-      RUNNER_ENVIRONMENT: ${{ runner.environment }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +17,8 @@ jobs:
           python-version: '3.12'
       - run: bash setup.sh
       - run: cp poses.py studio && cd studio && python poses.py
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
       - uses: actions/upload-artifact@v4
         with:
           name: poses-311
