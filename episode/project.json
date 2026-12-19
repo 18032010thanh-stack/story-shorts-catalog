@@ -1,0 +1,135 @@
+{
+  "voices": {
+    "A": "CwhRBWXzGAHq8TQ4Fs17",
+    "Z": "JBFqnCBsd6RMkjVDRZzb"
+  },
+  "lines": [
+    {
+      "id": "gift",
+      "speaker": "A",
+      "text": "[cheerful] Hey, New Zealand! Catch!",
+      "captions": [
+        "Hey, New Zealand!",
+        "Catch!"
+      ],
+      "gap": 0.12
+    },
+    {
+      "id": "post",
+      "speaker": "Z",
+      "text": "[alarmed] Don't throw it! Use the mail!",
+      "captions": [
+        "Don't throw it!",
+        "Use the mail!"
+      ],
+      "gap": 0.12
+    },
+    {
+      "id": "box",
+      "speaker": "N",
+      "text": "[playfully] So Australia posted a boomerang.",
+      "captions": [
+        "So Australia",
+        "posted a boomerang."
+      ],
+      "gap": 0.54
+    },
+    {
+      "id": "back",
+      "speaker": "A",
+      "text": "[surprised] It's back already!",
+      "captions": [
+        "It's back",
+        "already!"
+      ],
+      "gap": 0.15
+    },
+    {
+      "id": "address",
+      "speaker": "Z",
+      "text": "[dryly] Mate. You forgot the address.",
+      "captions": [
+        "Mate.",
+        "You forgot",
+        "the address."
+      ],
+      "gap": 0.08
+    },
+    {
+      "id": "marker",
+      "speaker": "A",
+      "text": "[confident] There. New Zealand. In permanent marker.",
+      "captions": [
+        "There.",
+        "New Zealand.",
+        "In permanent marker."
+      ],
+      "gap": 0.15
+    },
+    {
+      "id": "fly",
+      "speaker": "N",
+      "text": "[excited] This time, it made it across the sea.",
+      "captions": [
+        "This time,",
+        "it made it",
+        "across the sea."
+      ],
+      "gap": 0.38
+    },
+    {
+      "id": "ring",
+      "speaker": "A",
+      "text": "[confused] Who's that?",
+      "captions": [
+        "Who's that?"
+      ],
+      "gap": 0.35
+    },
+    {
+      "id": "sign",
+      "speaker": "Z",
+      "text": "[out of breath] Special delivery. Sign here, please.",
+      "captions": [
+        "Special delivery.",
+        "Sign here,",
+        "please."
+      ],
+      "gap": 0.2
+    },
+    {
+      "id": "keep",
+      "speaker": "A",
+      "text": "[friendly] Thanks, mate. Keep the pen.",
+      "captions": [
+        "Thanks, mate.",
+        "Keep the pen."
+      ],
+      "gap": 0.18
+    },
+    {
+      "id": "duck",
+      "speaker": "Z",
+      "text": "[panicked] Wait. Is that another boomerang?",
+      "captions": [
+        "Wait.",
+        "Is that",
+        "another boomerang?"
+      ],
+      "gap": 1.1
+    }
+  ],
+  "music": {
+    "offset": 0,
+    "envelope": [
+      [
+        0,
+        0.22
+      ],
+      [
+        60,
+        0.22
+      ]
+    ]
+  }
+}

@@ -27,17 +27,44 @@ jobs:
             jq -e '.approved == true and (.run | type=="number")' episode/run.json
             echo "run=$(jq .run episode/run.json)" >> "$GITHUB_OUTPUT"
           fi
+      - name: Generate one-time preview recipient
+        if: steps.mode.outputs.mode == 'preview'
+        run: |
+          umask 077
+          openssl genpkey -quiet -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$RUNNER_TEMP/recipient.pem"
+          openssl pkey -in "$RUNNER_TEMP/recipient.pem" -pubout -out "$RUNNER_TEMP/recipient.pub"
+      - uses: actions/upload-artifact@v4
+        if: steps.mode.outputs.mode == 'preview'
+        with:
+          name: recipient-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/recipient.pub
+          retention-days: 1
       - name: Install renderer
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core libegl1 libgl1 libcairo2 >/dev/null
           pip install -q -r .agents/skills/countryballs-shorts/assets/studio/requirements.txt cairosvg
-      - if: steps.mode.outputs.mode == 'preview'
+      - name: Open the sealed Studio session for this run only
+        if: steps.mode.outputs.mode == 'preview'
         env:
-          SESSION: ${{ secrets.COUNTRYBALLS_SHORTS_SESSION }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 120000 -pass env:SESSION -in episode/session.enc -out "$RUNNER_TEMP/audio.zip"
-          unzip -q "$RUNNER_TEMP/audio.zip" -d private
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          trap 'rm -f recipient.pem reply.enc audio.zip' EXIT
+          file="episode/key-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.enc"
+          for i in {1..22}; do
+            if gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=$GITHUB_REF_NAME" --jq .content 2>/dev/null | base64 -d >reply.enc && [[ $(stat -c%s reply.enc) == 384 ]]; then break; fi
+            sleep 30
+          done
+          [[ $(stat -c%s reply.enc) == 384 ]]
+          openssl pkeyutl -decrypt -inkey recipient.pem -in reply.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 |
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 120000 -pass stdin -in "$GITHUB_WORKSPACE/episode/session.enc" -out audio.zip
+          unzip -q audio.zip -d "$GITHUB_WORKSPACE/private"
+      - name: Score and effects
+        if: steps.mode.outputs.mode == 'preview'
+        run: python episode/score.py
       - if: steps.mode.outputs.mode == 'final'
         uses: actions/download-artifact@v4
         with:
