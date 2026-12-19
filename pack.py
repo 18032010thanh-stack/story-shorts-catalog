@@ -49,6 +49,10 @@ import cinema
 from PIL import Image
 def picture(t):
     return Image.fromarray(cinema.draw(int(round(t*30)),3,640).toarray(colorType=m.s.ColorType.kRGBA_8888_ColorType))
+# The first frame on a fresh map must match a second draw from cache.
+for at in (12.90,67.40,298.1,23.30,211.1):
+    fresh=picture(at)
+    assert fresh.tobytes()==picture(at).tobytes(), ('new map',at)
 from PIL import ImageDraw,ImageFont
 font=ImageFont.truetype('DejaVuSans-Bold.ttf',15)
 for name,lo,hi in [('France',12.9,17.4),('North',67.4,85.2),('Texas',298.1,310.4),('Restore',379.5,387.4),('Damage',443.4,452.4)]:

@@ -1,21 +1,21 @@
 # Off duty
 1 UB U- duo world
 2 UB U! solo papers
-3 UB B! pair siren
-4 UG G? pair world
+3 BG G! pair siren
+4 BG G? pair world
 5 UG U- solo clock
 6 UG U! duo coins
 7 FG F? pair safe
 8-0.32 FG F+ duo coins
 9 UF U- solo overload
 9+1.68 UC U+ duo dayoff
-12 UC C? pair world
+12 BG B? pair world
 14 UC U+ duo dead
 15+0.58 UM U- pair world
 # Famous last words
 16 PR P? solo dayoff
 17+0.65 PR P! pair radar
-19 GP G- pair peace
+19 UP U- pair peace
 21 PR R+ pair dove
 22 PR R- duo pencil
 23 XU X+ pair clear
@@ -39,15 +39,15 @@
 46 PR P- pair radar
 47 PR P! solo lens
 48 PR R+ duo hour1
-49 UG G! pair sos
+49 BG B! pair sos
 51 FG F+ duo crown
 53 FG G! pair vote
 54 FG G! pair coins
 56-1.14 UC U+ duo airplane
 57 UC U+ pair trip
 # Hour one
-58 BG B? duo hour0
-58+2.54 BG B+ pair coins
+58 BG G? duo hour0
+58+2.54 FG F+ pair coins
 60+0.43 PR R! duo hour1
 61 PR R+ duo pencil
 62 PR P! pair clock
@@ -72,17 +72,17 @@
 83+0.49 PG P- duo hour2@rifle
 84+1.58 PG G! pair peace
 85+2.42 PF F+ pair empire
-87+0.84 BP B? duo empire
-88+1.92 BG G! solo hour1
-90 GJ G? pair attack
+87+0.84 XP X? duo empire
+88+1.92 JD J! solo hour1
+90 DJ D? pair attack
 91+1.48 PJ P+ pair clear
 92+1.63 BP B- duo remaining
 # Hour eight
 94 XJ X+ pair routes
 95+1.39 XJ X+ duo hour8
 96 XU X- duo nap
-96+2.22 JD J! duo radar
-99 DK K! duo danger
+96+2.22 JX J! pair radar
+99-1.42 DK K! duo danger
 99+2.65 DK D! pair danger
 101+0.55 JX J! pair hotline
 103+0.69 KX K- solo danger
@@ -99,7 +99,7 @@
 116 XK X- duo stock@rifle
 117 XK K! pair siren
 118 XK X! duo wipe@rifle
-119 JD J! duo korea
+119 DJ D! duo korea
 121 JD J? pair clear
 122 DX D! pair korea
 123+1.55 XD X+ duo korea
@@ -171,8 +171,8 @@
 195+1.12 UX X! pair sos
 196+1.46 UX U- pair korea
 198-0.19 UX X! duo danger
-198+2.30 UD D! pair sos
-200 UJ J! duo glasses
+198+2.30 JU J! pair sos
+200+0.50 UD D! duo glasses
 201+0.87 UM U? duo crooked
 203 UM M+ pair wind
 204 UC C+ pair wind
@@ -186,7 +186,7 @@
 212+1.1 JX J! pair korea
 214+0.48 UC U- solo world
 215 UC U! duo attack
-216+0.72 CU C! pair sos
+216+0.72 GU G! pair sos
 217+0.44 UP P+ duo pencil@rifle
 218+1.88 UP U- duo year
 220 UP U! pair crown

@@ -18,10 +18,13 @@ def make_bg(tag,pair,area,phase):
     name='cb_'+tag+str(phase)
     if not Path(name+'.png').exists():
         old=sys.argv[:]
+        previous_canvas=m.g
         try:
             sys.argv=['atlas.py','0']
             runpy.run_path('atlas.py',init_globals={'cinema_zone':(name,area),'requested_pair':pair,'story_phase':phase})
-        finally:sys.argv=old
+        finally:
+            sys.argv=old
+            m.g=previous_canvas
     return name
 @lru_cache(96)
 def asset(tag,phase):
@@ -34,7 +37,10 @@ def asset(tag,phase):
     return make_bg(tag,tag+('U' if tag!='U' else 'B'),'land'+tag,phase)
 def background(tag,phase=0,x=960,y=540,z=1):
     push(x,y,z)
-    m.g.drawImage(m.load(asset(tag,phase)),-1500,-950,s.SamplingOptions(s.FilterMode.kLinear))
+    target=m.g
+    tile=m.load(asset(tag,phase))
+    assert target is m.g, "Map generation took over the scene canvas"
+    m.g.drawImage(tile,-1500,-950,s.SamplingOptions(s.FilterMode.kLinear))
     end()
 def camera(cx,cy,z,shake,angle):
     push(960+shake,540,z,angle);m.g.translate(-cx,-cy)
@@ -248,6 +254,7 @@ def draw(frame,level,width):
     if level>=2:
         m.rec(0,0,1920,1080,0,m.rad(960,500,1200,'00071728','00071728','33071728'))
     if usa:m.hour_mark(t)
+    assert m.g.getSaveCount()==1, (t,"unbalanced camera")
     text.draw(m.g,t)
     return canvas.makeImageSnapshot()
 
