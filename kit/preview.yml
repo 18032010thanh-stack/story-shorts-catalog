@@ -1,0 +1,138 @@
+name: Countryballs Studio 3.2.1 • Night Desk • EP01 PREVIEW
+on:
+  push:
+    branches: [preview/night-desk-321]
+    paths: ['NightDesk/**', 'voice/**', '.agents/**', .github/workflows/desk.yml]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          export RUNNER_ENVIRONMENT="${{ runner.environment }}"
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy
+          cp NightDesk/*py NightDesk/EP01.md .agents/skills/countryballs-github/assets/studio/dialogue.py .
+          python3 validate_v4.py
+          /usr/bin/python3 desk_audio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-Mix-v4-PREVIEW
+          path: timed/
+          retention-days: 30
+  film:
+    if: "!contains(github.event.head_commit.message, '[listen]')"
+    needs: mix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .agents/skills/countryballs-github/assets/studio/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: EP01-Mix-v4-PREVIEW
+          path: timed/
+      - run: |
+          export RUNNER_ENVIRONMENT="${{ runner.environment }}"
+          cp -r .agents/skills/countryballs-github/assets/studio studio
+          cp NightDesk/desk_film.py .
+          python -m pip install -q -r studio/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libegl1 libgl1 fonts-dejavu-core
+          mkdir -p checks build
+          cp desk_film.py timed/score.json studio/
+          cd studio
+          python -u desk_film.py "${{ matrix.part }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desk-part-${{ matrix.part }}
+          path: |
+            build/
+            checks/
+          retention-days: 3
+          compression-level: 0
+  preview:
+    runs-on: ubuntu-24.04
+    needs: film
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: EP01-Mix-v4-PREVIEW
+          path: timed/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desk-part-*
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          cp NightDesk/desk_join.py NightDesk/EP01.md .
+          python3 desk_join.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-Who-Signed-for-Texas-PREVIEW
+          path: review/
+          retention-days: 30
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP01-review-boards
+          path: checks/
+          retention-days: 30
+  speech-check:
+    needs: mix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: EP01-Mix-v4-PREVIEW
+          path: timed/
+      - run: |
+          pip -q install faster-whisper imageio-ffmpeg
+          python - <<'PY'
+          import json,re
+          from difflib import SequenceMatcher
+          from faster_whisper import WhisperModel
+          model=WhisperModel("base.en",device="cpu",compute_type="int8",cpu_threads=3)
+          import subprocess, imageio_ffmpeg, numpy as np
+          pcm=subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-i','timed/dialogue.m4a','-ac','1','-ar','16000','-f','f32le','-'])
+          audio=np.frombuffer(pcm,dtype="<f4")
+          words=[]
+          for s in model.transcribe(audio,beam_size=2,condition_on_previous_text=False)[0]:
+              words.append(s.text)
+              print(round(s.start,2),s.text,flush=True)
+          raw=' '.join(words)
+          expected=' '.join(x[3] for x in json.load(open('timed/score.json'))['captions'])
+          tokens=lambda s:re.findall('[a-z0-9]+',s.lower())
+          report=dict(match=SequenceMatcher(None,tokens(expected),tokens(raw),autojunk=False).ratio(),decoded=raw)
+          open('speech.json','w').write(json.dumps(report))
+          print(report['match'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Listening-check
+          path: speech.json

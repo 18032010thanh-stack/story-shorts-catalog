@@ -1,0 +1,11 @@
+COUNTRYBALLS STUDIO 3.2.1  •  NIGHT DESK  •  PREVIEW
+
+01 / Giải nén vào thư mục mới, giữ cả .agents. Kiểm tra gói sạch bằng python3 Cong-cu/du_an.py check trên GitHub Actions. Giữ bản cũ để hoàn tác. Không ghi đè lên dự án đang làm.
+
+02 / Đọc FIX-VA-KINH-NGHIEM.md trước khi sửa lỗi. Thư mục NightDesk chứa kịch bản EP01, bộ kiểm tra dữ liệu v4, nhạc gốc, trình dựng và quy trình mẫu. Bản 3.2.1 dùng cùng bản đồ và chuyển động 3.2.0. Gói không chứa khóa, MP3, bản thu, MP4 hoặc giọng YouTube.
+
+03 / Tái dựng EP01 bằng kho riêng cho bản thử trên GitHub Actions công khai. Chép nội dung ZIP vào gốc, giữ .agents. Khi có quyền công khai bản thu, đặt 11 cặp voice/01.mp3 và voice/01.json đến voice/11.mp3 và voice/11.json ở gốc. JSON cần alignment và voice_segments từ ElevenLabs text-to-dialogue/with-timestamps. Kiểm tra .gitignore vì MP3 bị loại mặc định. Chỉ đưa vào kho đúng tệp đã được phép. Chép NightDesk/preview.yml thành .github/workflows/desk.yml. Đẩy lên nhánh preview/night-desk-321. Dùng [listen] trong tiêu đề commit để chỉ phối và kiểm tra lời. Không có bước gọi API trả phí hoặc phát hành.
+
+04 / Làm tập mới bằng bản sao NightDesk. Thay cả kịch bản, giọng, các mốc hành động, phân đoạn, kiểm thử và nhạc. Các chỉ số dòng của EP01 gắn với tình tiết cụ thể. Không dùng nguyên chúng cho tập khác. Xem Huong-dan/Cinematic cho dự án dùng âm thanh sẵn có. Thư mục Luu-tru chỉ dùng để phục hồi.
+
+05 / Chỉ duyệt hình và tiếng ở PREVIEW. Cần phê duyệt riêng trước FINAL. Không tự đăng, phát hành hoặc tạo Shorts.
