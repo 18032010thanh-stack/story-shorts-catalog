@@ -1,0 +1,52 @@
+name: EP02 approved v4 recording
+on:
+  push:
+    branches: [production/ep02-04]
+    paths: [series/batch-3201]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate script and review code
+        run: |
+          set -eu
+          test "${{ github.event.repository.private }}" = false
+          export PYTHONPATH=kit
+          python3 -B series/preflight.py EP02
+          python3 -B series/review_code.py
+      - name: Record approved lines once
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: PYTHONPATH=kit python3 -B -S series/current_credit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: EP02-v4-voices
+          path: takes/
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Check audio and assemble continuous first 64 lines
+        run: |
+          set -eu
+          if ! command -v ffmpeg; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          cd takes/EP02
+          for f in L*.mp3; do
+            ffmpeg -v error -xerror -i "$f" -f null -
+            if [[ $f != L099* ]]; then echo "file '$f'" >> list.txt; fi
+          done
+          mkdir ../../listen
+          ffmpeg -v error -xerror -f concat -safe 0 -i list.txt -c:a copy ../../listen/EP02-L001-L064.mp3
+          cp L099-L099.mp3 ../../listen/
+          ffprobe -v error -show_entries format=duration ../../listen/EP02-L001-L064.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EP02-v4-listen
+          path: listen/
+          retention-days: 90

@@ -16,7 +16,7 @@ def api(path,payload=None):
         raise SystemExit(f'ElevenLabs {path} HTTP {ex.code}') from None
 def script(ep):
     return parse(Path(__file__).with_name(ep+'.txt'))
-def check(ep=None):
+def check(ep=None, *, batch=None):
     root=Path(__file__).parent
     digest=hashlib.sha256(b''.join((root/(code+'.txt')).read_bytes() for code in PARTS)).hexdigest()
     assert digest=='bd9f2dbea160a732aadaf027a7c16af49c131e5405435533c6ce07670bd13405'
@@ -24,6 +24,9 @@ def check(ep=None):
     need=sum(len(r['raw']) for ep in PARTS for r in script(ep)['rows'])
     assert need==13517,'Recheck budget after script edit'
     if ep:need=sum(len(r['raw']) for part in PARTS[PARTS.index(ep):] for r in script(part)['rows'])
+    if batch is not None:
+        assert batch==3201 and ep=="EP02"
+        need=batch
     x=api('user/subscription')
     model=next((m for m in api('models') if m['model_id']==MODEL),None)
     if not model or model['model_rates']['character_cost_multiplier']!=1:raise SystemExit('v4 unavailable or pricing changed')
