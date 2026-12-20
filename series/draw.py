@@ -3,7 +3,7 @@ from cinema import *
 import cinema as cam
 from cast340 import CAST,performance
 from objects import prop,navy
-from story import parse
+from speech_motion import speech_pose, startled
 ep=book['project']['name']
 part=int(sys.argv[1])
 events=book['rows']
@@ -37,7 +37,7 @@ def draw(frame,level,width):
     elif row['first']:z=1+.055*(1-zoom(t,a,a+.6))
     camera(cx,cy,z,shake,angle)
     m.g.drawImage(m.load(tile(origin,k,0)),-1500,-950,s.SamplingOptions(s.FilterMode.kLinear))
-    if ep!='EP02':
+    if ep in ('EP03','EP04'):
         from atmosphere import background
         background(ep,row,t,p,cx,cy,origin,k)
     ox=cx+side*(480 if duo else 383);oy=-54+16*sin(4*t)
@@ -61,7 +61,13 @@ def draw(frame,level,width):
         if cue=='rewind':keys=[(a+.32,'snap',-sign),(a+.94,'reply',sign)]
         if cue in ('splash','slam') and speaker:keys=[(a+.24,'panic',sign),(a+.92,'recoil',-sign)]
         tt=a+.2 if obj=='freeze' and not speaker else t
-        motion=pose(c,tt,keys);r=radius*(1 if speaker else .88)
+        if startled(cue, row['raw'], speaker):
+            if cue == 'gasp':
+                keys = [(a + min(.25, (b-a)*.45), 'panic', sign)]
+            motion = pose(c,tt,keys)
+        else:
+            motion = speech_pose(tt, a, b, sign, speaker, n)
+        r=radius*(1 if speaker else .88)
         poses[c]=(motion[0]*r,motion[1]*r,motion[3],face)
         amp=book['volume'][frame] if speaker and a<=t<b else 0
         actor(c,tt,(x,y,r),motion,look,face,amp,.84 if speaker else .71,minimal=c in 'UC' or (c=='M' and obj=='hat' and not reaction))
@@ -83,7 +89,7 @@ def draw(frame,level,width):
     if row['first'] and t<a+1.7:
         title=book['chapters'][row['chapter']-1].upper()
         if row['chapter']==1:
-            title={'EP02':'01   UNIVERSAL REMOTE','EP03':'02   WEATHER EXCHANGE','EP04':'03   WET PAINT'}[ep]
+            title={'EP02':'01   UNIVERSAL REMOTE','EP03':'02   WEATHER EXCHANGE','EP04':'03   WET PAINT'}.get(ep,title)
         rec(36,34,72+len(title)*23,105,18,'e9162848')
         m.label(title,54+len(title)*11.5,80,30,'fff09a')
     if cue=='rewind':

@@ -23,3 +23,9 @@ Kokoro giữ WAV của từng ID khi lời không đổi. Giữ phiên bản cac
 | Tốn lượt chat khi sàng nhiều log và báo cáo phụ. | Đọc hướng dẫn ngắn này và phần tóm tắt của lượt chạy. Chỉ mở tệp liên quan và log bước lỗi. Trả một đường dẫn preview khi đã kiểm tra. |
 
 Các mục trên dựa trên commit và nhật ký chạy. Chưa đo mức tiết kiệm token.
+
+## Chuyển động khi nói
+
+Khi đối thoại, giữ thân gần mặt đất. Nghiêng nhẹ theo người nghe, nén thân ít khi nhấn từ và cho người nghe gật chậm hơn. Nhảy cao dành cho hoảng hốt, phấn khích và thông báo bất ngờ. Dấu hỏi hoặc dấu chấm than đơn lẻ không điều khiển cú nhảy.
+
+Demo [The World Put Tuesday in a Parcel](../series/demo/EP05.txt) chạy bằng workflow motion-demo.yml. Bản demo 3 phút dùng phụ đề và mốc hình đặt sẵn để duyệt chuyển động. Workflow không cần tạo giọng.

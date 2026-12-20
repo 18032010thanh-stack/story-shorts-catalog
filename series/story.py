@@ -8,7 +8,7 @@ LIB=dict(mic='microphone/right',phone='phone/USA',files='clipboard/plan',paper='
     truck='truck/Texas',music='music/notes',beret='beret/France',globe='globe/world',pencil='pencil/write')
 ART=set('splitrule roller paint warning can ring butter bread crumbs hole drop tree water snow shovel hat laundry rain umbrella fog cloud jar ice skate remote mute tv sign shred rewind tea channel sea buoy fish queue fast sun toast pause freeze battery'.split())
 FX=set('zip swish whistle gust click cut gasp slam snap rewind splash fast'.split())
-def parse(file):
+def parse(file, *, chapters_expected=8, minimum_lines=75):
     lines=Path(file).read_text().splitlines()
     assert lines[0].startswith('# ')
     chapters=[];rows=[]
@@ -27,7 +27,7 @@ def parse(file):
             assert len(fx)<=1 and set(fx)<=FX and chapters
         except Exception as err:raise ValueError(f'{file}:{i} {s}') from err
         rows.append(dict(id=len(rows)+1,chapter=len(chapters),cast=who,prop=obj,fx=next(iter(fx),''),text=clean,raw=raw))
-    assert len(chapters)==8 and len(rows)>=75 and {r['chapter'] for r in rows}==set(range(1,9))
+    assert len(chapters) == chapters_expected and len(rows) >= minimum_lines and {r['chapter'] for r in rows} == set(range(1, chapters_expected+1))
     return dict(title=lines[0][2:],chapters=chapters,rows=rows)
 def summary(src):
     data=parse(src);rows=data['rows']

@@ -1,0 +1,59 @@
+name: Map Panic Club • three-minute motion demo
+on:
+  push:
+    branches: [production/ep02-04]
+    paths: [series/demo/start]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check demo code and story
+        run: |
+          test "${{ github.event.repository.private }}" = false
+          bash series/check-preview.sh
+          PYTHONPATH=series:kit python3 series/demo/score.py series/demo/EP05.txt --check
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50634967587
+          name: Countryballs-Studio-3.5.0
+          path: unpacked
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render silent three-minute demo
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$(cat unpacked/VERSION)" = 3.5.0
+          (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
+          cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
+          cp unpacked/NightDesk/{art340,catalog,cast340}.py studio/
+          cp series/{story,objects,speech_motion,draw}.py series/demo/{score.py,EP05.txt} studio/
+          mkdir -p checks build demo
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core
+          python -m pip install -q -r studio/requirements.txt
+          (cd studio && python score.py EP05.txt && python -u draw.py 0)
+          cd build
+          ffmpeg -v error -xerror -i part0.mp4 -vf "subtitles=Map-Panic-Club-demo.en.srt:force_style='FontName=DejaVu Sans,FontSize=18,Bold=1,Outline=2,MarginV=24'" -an -c:v libx264 -preset veryfast -crf 17 -movflags +faststart ../demo/Map-Panic-Club-demo.mp4
+          ffmpeg -v error -xerror -i ../demo/Map-Panic-Club-demo.mp4 -f null -
+          test "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ../demo/Map-Panic-Club-demo.mp4)" = 180.000000
+          test "$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 ../demo/Map-Panic-Club-demo.mp4)" = ""
+          cp Map-Panic-Club-demo.en.srt ../demo/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Map-Panic-Club-3-minute-demo
+          path: demo/
+          if-no-files-found: error
+          retention-days: 60

@@ -1,0 +1,36 @@
+# The World Put Tuesday in a Parcel
+## One parcel
+J parcel | Delivery for Canada. Sign here, here, and somewhere in the future.
+C parcel | Why does the label say Tuesday?
+J scanner click | The scanner says Tuesday is already inside.
+C phone | Mexico, could you check what day you have?
+M clock | Monday. It has been Monday for three breakfasts.
+C parcel | I guess we should open it.
+C parcel gasp | [shocked] It just knocked from the inside!
+## The wrong address
+G paper | Please read the delivery address exactly as written.
+C parcel | 14 Tuesday Street, Apartment Wednesday.
+G files | They have addressed a day to the day after it.
+PG parcel | Can we just open Wednesday and put Tuesday back in?
+G paper | That would be an unauthorized long weekend.
+B tea | Mine has been Monday for four cups of tea.
+BF tea | You always have four cups of tea.
+B clock | Yes, but I usually remember making the first three.
+## Keep upright
+J scanner | I found the warning. Keep upright. Do not shake.
+MU parcel | Good news, I found a very quick way to shake it.
+M parcel gasp | [shocked] Something fell out. Is that my lunch from yesterday?
+U sandwich | Close. It has a note from tomorrow.
+MU card | What does it say?
+U card | Dear me, the meeting could have been a sandwich.
+M sandwich | That's unusually good advice from you.
+U mic | I haven't sent it yet.
+## Return to sender
+G manual | We need a return label with today's date.
+C paper | If today is inside the box, can I leave that line blank?
+G paper | Yes. But put a comma after it.
+J scanner click | Accepted. Tuesday is back on the calendar.
+M clock | Finally. I can stop reheating Monday's breakfast.
+C parcel | Hold on. There's a second parcel.
+J parcel | That one is marked Friday. Delivery attempted yesterday.
+C sign | Leave it at the door. We'll pretend we're out.

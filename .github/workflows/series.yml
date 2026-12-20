@@ -42,7 +42,7 @@ jobs:
           (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340,director340,motion350}.py studio/
-          cp series/{story,objects,atmosphere,paint,scoreboard,draw}.py series/EP0?.txt studio/
+          cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion}.py series/EP0?.txt studio/
           mkdir -p checks build
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core espeak-ng
