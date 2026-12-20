@@ -30,7 +30,7 @@ def draw(frame,level,width):
     if duo:side=1 if xy(HOME[lead],origin,k)[0]>0 else -1
     reaction=not duo and not cue and (n%5==0 or (i>0 and events[i-1]['prop']==obj and n%2==0))
     cx=side*(272 if duo else 318);cy=-23 if duo else -63
-    if obj in ('splitrule','tree','globe','warning','water'):reaction=False
+    if obj in ('hat','splitrule','tree','globe','warning','water'):reaction=False
     if reaction:cx=0;cy=-38;radius=283
     z=1.;shake=angle=0.
     if cue in ('gasp','slam','snap','splash'):

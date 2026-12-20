@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(contains(github.event.head_commit.message, '[finish04]') && '[3]' || '[0,1,2,3]') }}
+        part: [0,1,2,3]
     env:
       EP: ${{ needs.check.outputs.episode }}
       PART: ${{ matrix.part }}
@@ -100,13 +100,6 @@ jobs:
           run-id: ${{ github.run_id }}
           pattern: storyboard-*
           merge-multiple: true
-      - uses: actions/download-artifact@v4
-        if: needs.check.outputs.episode == 'EP04' && contains(github.event.head_commit.message, '[finish04]')
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50639630016
-          pattern: storyboard-*
-          merge-multiple: true
       - name: Check timing, subtitles and full MP4 decode
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
@@ -128,3 +121,17 @@ jobs:
           name: ${{ needs.check.outputs.episode }}-QA
           path: checks/
           retention-days: 30
+
+      - name: Check loudness and prepare listening samples
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          mkdir source
+          ln -s ../review source/review
+          ln -s ../checks source/checks
+          python3 series/listen.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.check.outputs.episode }}-sound-check
+          path: listen/
+          retention-days: 7
