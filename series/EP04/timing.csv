@@ -1,0 +1,93 @@
+﻿Câu,Chương,Bắt đầu (s),Kết thúc (s),Đạo cụ dự kiến,Thoại thử
+1,1,0.55,2.982,roller,One more little stripe and there. Good as new.
+2,1,3.582,5.911,ruler,France. Why is the border following you?
+3,1,6.511,8.793,paint,Oh. I thought my scarf felt a little long.
+4,1,9.393,10.916,warning,Did you see the sign?
+5,1,11.516,14.119,warning,Of course I saw the sign. I painted the sign.
+6,1,14.489,16.173,warning,What does the sign say?
+7,1,16.773,17.772,warning,Wet paint.
+8,1,18.142,21.161,ruler,And what did you do immediately after painting the sign?
+9,1,21.761,23.51,roller,I stepped back to admire it.
+10,1,23.88,27.55,ruler,Would you mind stepping forward again? You're taking Strasbourg with you.
+11,2,28.31,31.019,paint,Relax. I'll put it back exactly where I found it.
+12,2,31.389,33.64,ruler,Hold still. I'm getting my ruler.
+13,2,34.01,37.443,phone,Germany? There's a very thin piece of France sticking into my kitchen.
+14,2,37.813,38.92,paper,How thin?
+15,2,39.52,41.244,butter,I just used it to slice the butter.
+16,2,41.614,44.622,roller,All right. I've rolled back to the little tree. How does it look?
+17,2,45.222,47.549,splitrule,You've drawn the border through my ruler.
+18,2,48.149,49.919,splitrule,"Well, at least we know it's straight."
+19,2,50.289,54.789,splitrule,The first eleven centimeters belong to me. The last nineteen belong to you.
+20,2,55.159,58.316,splitrule,I've always wanted a summer place on the other side of twelve.
+21,2,58.687,61.642,splitrule,Fine. Just give me back the bit with my name on it.
+22,3,62.75,66.867,tea,"I don't wish to alarm anyone, but I'm looking at a French bakery."
+23,3,67.237,68.257,bread,You're welcome.
+24,3,68.627,72.979,tea,Through my bedroom window. It wasn't there when I closed the curtains.
+25,3,73.349,75.568,paint,Ah. The line must have caught on the ferry.
+26,3,75.938,80.46,bread,The baker wants to know whether he's still allowed to open on Sundays.
+27,3,80.83,83.774,bread,Ask him if he has any little almond croissants left.
+28,3,84.144,84.925,bread,No.
+29,3,85.295,86.502,bread,You didn't ask him.
+30,3,86.872,88.366,crumbs,I know the answer.
+31,3,88.736,92.137,phone,Don't move the ferry. Don't move the bakery. Don't move anything.
+32,3,92.507,93.617,butter,Does the butter count?
+33,3,94.217,95.898,paint,Especially the butter!
+34,4,96.888,102.285,scanner,I had a look at the paint can. Did anybody read the instructions?
+35,4,102.885,106.618,can,Yes. It said covers the whole world in one coat. Very good value.
+36,4,106.988,108.39,can,Turn the can around.
+37,4,108.76,110.744,can,For use on souvenir maps only.
+38,4,111.114,113.533,globe,You painted Europe with souvenir paint?
+39,4,114.133,116.693,globe,It was the only size of Europe they had at the shop.
+40,4,117.063,120.315,clock,Good news. It washes off with water.
+41,4,120.685,124.269,tea,Perfect. I'll pop outside and squeeze out a newspaper.
+42,4,124.639,128.288,warning,"Bad news. Once it dries, it's permanent."
+43,4,128.658,130.587,clock,How long until it's dry?
+44,4,131.187,135.197,clock,According to the label? About as long as we've been having this conversation.
+45,5,136.317,138.531,water,I've got a glass of water. Where do you want it?
+46,5,139.131,141.619,ruler,One drop. On the very end of the line.
+47,5,141.989,142.736,drop,Like that?
+48,5,143.336,145.882,paint,Exactly. The line's gone. Now we can...
+49,5,146.482,148.395,butter,Germany? I think the butter's gone too.
+50,5,148.765,151.069,hole,That's not a clean map. That's a hole.
+51,5,151.669,157.045,paper,You washed off the entire top layer. What can you see underneath?
+52,5,157.645,161.364,hole,A table. Two enormous hands. Someone's putting down a cup of coffee.
+53,5,161.734,163.376,tea,How big is the cup?
+54,5,163.976,165.547,ring,Big enough to give us a new lake.
+55,5,166.147,168.025,ring,It's a rather beautiful circle.
+56,5,168.395,170.467,ruler,Don't even think about tracing it.
+57,6,171.227,173.279,pencil,What if you draw the missing bit from memory?
+58,6,173.879,177.836,files,I have maps. Hundreds of maps. I'll just check my filing cabinet.
+59,6,178.206,180.756,hole,"Poland, have you seen my filing cabinet?"
+60,6,181.356,183.58,files,Is that the little gray thing floating in the coffee?
+61,6,184.18,188.745,pencil,Okay. Start with something you remember. What's the first thing you see when you cross?
+62,6,189.345,193.164,tree,An old tree with a bench under it. The one where we meet on Thursdays.
+63,6,193.534,195.703,tree,There's a bakery across the street.
+64,6,196.073,197.626,crumbs,I can confirm that.
+65,6,197.996,201.177,butter,And a little yellow house with an absolutely terrible kitchen.
+66,6,201.547,202.853,ruler,That's your house.
+67,6,203.223,204.668,butter,"Yes. I'd like it back, please."
+68,7,205.783,209.005,pencil,"Here. A tree, a bench and a bakery. Does that look right?"
+69,7,209.605,212.091,tree,Almost. The bench faces the other way.
+70,7,212.461,214.744,tree,Are you sure? We sit on it every Thursday.
+71,7,215.114,218.983,bread,I know. I turn it around before you arrive so you can see the sunrise.
+72,7,219.353,220.352,tree,You do that?
+73,7,220.952,224.179,ruler,It's a very small bench. It takes about six seconds.
+74,7,224.549,226.81,paint,"Well, now I don't know where to put the border."
+75,7,227.18,228.432,ruler,What do you mean?
+76,7,229.032,232.723,tree,"If I put it where it used to be, it goes right down the middle of our bench."
+77,7,233.093,234.513,tree,It always has.
+78,7,234.883,236.931,bread,Then which half do I usually sit on?
+79,7,237.531,240.257,bread,Whichever half has the bag of croissants.
+80,8,241.017,245.59,clock,Two minutes left. Has everybody got their own country back?
+81,8,246.19,249.945,butter,"My kitchen is back. The butter's in two countries, but that's manageable."
+82,8,250.315,254.369,crumbs,I've returned the bakery. I kept the paper bag for the journey.
+83,8,254.739,258.238,roller,"The line goes up to the bench, around the tree, and back to Germany."
+84,8,258.837,260.209,ruler,You left a gap.
+85,8,260.579,262.944,tree,Just wide enough for two people to sit down.
+86,8,263.314,265.177,ruler,I think I can live with that.
+87,8,265.547,267.665,warning,What about the sign? Can I take it down now?
+88,8,268.265,270.271,warning,Yes. The paint's completely dry.
+89,8,270.641,272.496,warning,Great. I'll just pull it out of the ground.
+90,8,273.096,274.748,paint,Poland. Stop pulling.
+91,8,275.118,275.663,paint,Why?
+92,8,276.263,278.378,globe,You're unzipping the planet.

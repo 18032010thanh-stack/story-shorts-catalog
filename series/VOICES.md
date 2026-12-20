@@ -27,3 +27,14 @@
 | Nhật | Laura | Cẩn thận, lịch sự, tăng nhịp khi tình huống vượt kiểm soát |
 
 Sau khi duyệt, thử một đoạn hai vai của EP02 trong phạm vi được đồng ý. Kiểm tra đúng voice ID, không đọc thẻ, lưu alignment và voice_segments. Ghi số credit thực tế. Nếu ngoài phạm vi thì dừng trước khi thu tiếp. Mỗi tập cần bản preview mới có giọng chính thức trước khi duyệt FINAL. Không đăng hoặc xuất Shorts tự động.
+
+## Mẫu Mỹ và Canada của EP02
+
+Trong [bảng thu 291 câu](takes.csv), lọc cột “Mẫu dự kiến”. Hai đoạn thử này dùng chính lời trong kịch bản. Tổng cộng 221 ký tự gồm chỉ dẫn, nằm trong dự trù 5.512 ký tự của EP02.
+
+| Câu | Lời và hành động cần nghe |
+|---|---|
+| C01L002–003 · 128 ký tự | Mỹ đang nói thì bị cắt ở “is…”. Canada hạ giọng, giữ vẻ ngạc nhiên đến chữ “sentence”. Kiểm tra tiếng click và khoảng im lặng trước khi Canada lên tiếng. |
+| C01L008–009 · 93 ký tự | Mỹ đột ngột nói tiếp ở “AND THAT’S WHY”. Canada thở dài rồi tiếc quyển sách đang đọc. Đảm bảo tiếng hét không vỡ và tiếng thở dài không lấn chữ đầu. |
+
+Nếu mẫu đạt, giữ hai cặp câu để dùng lại. Nếu cần diễn lại trong mạch cả chương, trừ phần thử vào quỹ thu lại. Không đọc tên vai, không đưa thẻ cảm xúc vào chữ trên hình. Sau khi có dữ liệu căn thời gian, đổi mốc chữ và nhịp máy theo tiếng thực tế.

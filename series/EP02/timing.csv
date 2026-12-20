@@ -1,0 +1,104 @@
+﻿Câu,Chương,Bắt đầu (s),Kết thúc (s),Đạo cụ dự kiến,Thoại thử
+1,1,0.55,2.251,remote,This should mute the TV.
+2,1,2.851,6.891,mic,And one more thing I think the entire world needs to hear is...
+3,1,7.491,10.414,mute,That's the first time I've seen him finish a sentence.
+4,1,11.014,16.522,tv,The TV is still on. Why is the news anchor waving at me?
+5,1,17.122,19.991,mute,I'm reading his lips. He wants me to call Japan.
+6,1,20.361,22.035,card,Do you have a button for meetings?
+7,1,22.635,24.357,remote,Sorry! Let me put it back.
+8,1,24.957,27.231,mic,...AND THAT'S WHY WE NEED A BIGGER MICROPHONE!
+9,1,27.831,29.428,sign,I had almost finished my book.
+10,1,29.798,36.134,manual,The box says universal remote. I think I've been using that word wrong.
+11,2,36.894,41.203,phone,"Japan, buddy, I need you to do that again. Just for five minutes."
+12,2,41.573,43.257,remote,You want me to mute you?
+13,2,43.857,47.74,clock,At eleven I have to give a speech at the opening of a library.
+14,2,48.11,52.302,sign,He wrote a speech about the importance of silence. It's forty pages.
+15,2,52.672,55.605,mic,Forty one. I added a moment of reflection.
+16,2,55.975,61.138,timer,Okay. I've set a timer. Don't press anything at your end.
+17,2,61.738,65.39,mute,Five minutes. Wow. I've never actually heard this room before.
+18,2,65.76,68.094,paper,There's a little squeak coming from under the table.
+19,2,68.464,71.384,sign,"Oh, that's your pen. Are you trying to tell me something?"
+20,2,71.984,73.991,paper,Please stop narrating my silence.
+21,2,74.361,75.192,sign,Fair enough.
+22,3,76.283,80.417,files,"Japan, I have an urgent request. I just shredded the wrong document."
+23,3,80.787,84.862,remote,Is it something I can fix by making you quieter?
+24,3,85.462,89.531,shred,It was the only copy of my instructions for reassembling the shredder.
+25,3,89.901,93.858,rewind,There's a button marked back. I'll give it one tap.
+26,3,94.458,97.291,files,Oh! There it is. I'll just put it safely on the...
+27,3,97.891,98.665,shred,Oh.
+28,3,99.265,100.382,remote,Did that work?
+29,3,100.982,105.019,files,"The document came back. Unfortunately, so did the decision to shred it."
+30,3,105.389,107.317,rewind,Ready? Catch it this time.
+31,3,107.917,109.926,files,I'll just put it safely on the...
+32,3,110.526,113.462,files,Got it! Why were you putting a perfectly good sandwich in there?
+33,3,114.062,115.944,files,"Poland, that is a folder."
+34,3,116.314,118.42,sandwich,Then why does it say confidential filling?
+35,3,119.02,121.606,paper,Filing. One L. Please put down the mustard.
+36,4,122.366,127.273,tea,Could you switch me over to the cricket? My TV's only showing the sea.
+37,4,127.643,129.926,remote,I really should take the batteries out.
+38,4,130.296,134.626,tea,Just channel two. Nothing can possibly go wrong with channel two.
+39,4,134.996,135.692,channel,Two.
+40,4,136.292,138.999,sea,"Oh, good heavens. That's very cold."
+41,4,139.599,142.329,buoy,Britain? What are you doing in the middle of the English Channel?
+42,4,142.929,146.727,tea,I asked for channel two. I seem to have got the first one.
+43,4,147.097,149.529,buoy,"Well, don't just float there. Give me your hand."
+44,4,149.899,152.987,tea,I can't. This is my last dry biscuit.
+45,4,153.357,154.771,remote,I'm switching you back.
+46,4,155.371,158.4,tea,Lovely. The sofa's back. The biscuit's back.
+47,4,158.77,161.671,fish,France? There's a very small fish in my tea.
+48,4,162.271,164.639,fish,His name is Philippe. He takes two sugars.
+49,5,165.75,169.057,sign,"Japan, your timer just went off. I heard the little bell."
+50,5,169.427,171.826,timer,Good. Is America speaking again?
+51,5,172.426,175.925,mute,"No. He's holding up a sign. It says, please check the queue."
+52,5,176.295,181.446,queue,Oh. There are eight hundred and twelve messages waiting to play.
+53,5,181.816,184.046,paper,"What did he do, write another speech?"
+54,5,184.646,187.675,files,Several. And he appears to have continued taking questions.
+55,5,188.045,194.152,queue,"When I muted him, the sound didn't disappear. It went into storage."
+56,5,194.522,196.736,clock,How much sound are we talking about?
+57,5,197.336,202.757,queue,The counter says six hours. He's been quiet for five minutes.
+58,5,203.127,204.551,sign,That sounds about right.
+59,5,204.921,207.873,fast,Maybe if I play it back at double speed...
+60,5,208.473,212.129,mic,Thank you for that excellent question. I have a question about your question.
+61,5,212.729,216.433,clock,At this rate the library will close before he gets to the opening.
+62,6,217.193,220.5,remote,There's a little red button at the top. Have you tried that one?
+63,6,221.1,223.969,remote,Power? We don't know what it's connected to.
+64,6,224.338,227.581,sun,Turn it off for one second. Count to one. Turn it back on.
+65,6,227.951,235.344,remote,"Mexico, the last time you gave me technical advice I had to buy a new toaster."
+66,6,235.714,237.036,toast,And how's the new toaster?
+67,6,237.636,238.708,remote,It's excellent.
+68,6,239.078,239.931,toast,You're welcome.
+69,6,240.301,246.893,manual,Wait. There's a tiny warning on the back. Do not remove batteries during playback.
+70,6,247.263,248.699,paper,Can you pause it?
+71,6,249.299,250.242,pause,I'll try.
+72,6,250.842,253.063,freeze,Germany? Why is that folder hanging in the air?
+73,6,253.663,256.969,sandwich,"More importantly, is anyone going to finish that sandwich?"
+74,6,257.568,260.577,pause,Sorry. Everything should be moving again.
+75,6,261.176,262.107,files,Poland!
+76,7,263.45,267.346,sign,What if we just let him say one word? Then we let somebody else talk.
+77,7,267.716,271.798,remote,There's a little round button with a picture of two arrows.
+78,7,272.168,275.837,sign,That's usually for taking turns. We have one at the ice rink.
+79,7,276.207,280.374,queue,The display says the next person has to agree to listen.
+80,7,280.744,282.618,card,Okay. I'll take the first word.
+81,7,282.988,283.755,mic,Thank...
+82,7,284.355,285.289,sign,You're welcome.
+83,7,285.659,292.277,queue,Look! The counter dropped an hour. Those were all the times he thanked the audience.
+84,7,292.647,295.601,files,It groups identical remarks. Try the next one.
+85,7,295.971,298.68,tea,Very well. I consent to one word.
+86,7,299.05,299.955,mic,Basically...
+87,7,300.555,302.175,tea,That was a mistake.
+88,7,302.545,304.814,queue,We just lost four more hours.
+89,7,305.184,306.976,clock,Give me the last one. I can take it.
+90,7,307.346,308.054,mic,Sorry.
+91,7,308.424,310.664,sign,You know what? That actually sounded like you.
+92,8,311.424,317.868,battery,The queue is empty. Nobody touch anything. I'm taking the batteries out.
+93,8,318.238,323.528,mic,Hang on. I owe Canada an apology. I didn't realize how often I interrupt.
+94,8,323.898,325.49,sign,"Well, I was going to say..."
+95,8,326.09,330.176,mic,"And the thing about interrupting is, sometimes you feel like you're helping."
+96,8,330.546,331.331,sign,Japan?
+97,8,331.931,336.495,battery,Both batteries are out. It's just a piece of plastic now.
+98,8,337.095,341.349,mic,"Anyway, I've made a short list of the things I'm going to do differently."
+99,8,341.719,344.27,sign,Could I borrow your microphone for just a second?
+100,8,344.87,345.726,mic,Oh. Sure.
+101,8,346.096,347.588,mic,I finally got a word in.
+102,8,347.958,352.333,tv,That's strange. The TV just turned itself off.
+103,8,352.703,354.793,fish,Philippe. Spit out the battery.

@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(needs.check.outputs.episode == 'EP03' && contains(github.event.head_commit.message, '[timing03]') && '[0,1]' || '[0,1,2,3]') }}
+        part: [0,1,2,3]
     env:
       EP: ${{ needs.check.outputs.episode }}
       PART: ${{ matrix.part }}
@@ -99,13 +99,6 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ github.run_id }}
           pattern: storyboard-*
-          merge-multiple: true
-      - uses: actions/download-artifact@v4
-        if: needs.check.outputs.episode == 'EP03' && contains(github.event.head_commit.message, '[timing03]')
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50640246239
-          pattern: 'storyboard-[23]'
           merge-multiple: true
       - name: Check timing, subtitles and full MP4 decode
         env:
