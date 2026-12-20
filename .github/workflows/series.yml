@@ -37,7 +37,6 @@ jobs:
       matrix:
         part: [0,1,2,3]
     env:
-      RUNNER_ENVIRONMENT: ${{ runner.environment }}
       EP: ${{ needs.check.outputs.episode }}
       PART: ${{ matrix.part }}
     steps:
@@ -71,8 +70,12 @@ jobs:
             curl -fLsS --retry 3 "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f" -o "$f"
           done
       - name: Generate draft sound and timing
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
         run: cd studio && python -u scoreboard.py "$EP" "$PART"
       - name: Test staging then draw two chapters
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
         run: cd studio && python -u draw.py "$PART"
       - uses: actions/upload-artifact@v4
         with:
