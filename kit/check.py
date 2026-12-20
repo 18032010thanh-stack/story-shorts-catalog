@@ -2,7 +2,7 @@ import json,os,sys,hashlib,subprocess,zipfile,re,shutil
 from pathlib import Path
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
 root=Path('Countryballs');core=root/'.agents/skills/countryballs-github/assets/studio'
-assert (root/'VERSION').read_text().strip()==json.load(open(core/'library.json'))['version']=='3.4.0'
+assert (root/'VERSION').read_text().strip()==json.load(open(core/'library.json'))['version']=='3.5.0'
 night=root/'NightDesk'
 subprocess.run([sys.executable,night/'test340.py'],check=True)
 for f in [*night.glob('*.py'),*core.glob('*.py')]:compile(f.read_bytes(),str(f),'exec')
@@ -10,9 +10,10 @@ for f in root.rglob('*'):
  if f.is_file():
   assert f.suffix.lower() not in ['.m4a','.mp3','.mp4','.aac','.wav','.pyc','.env']
   assert not re.search(rb'sk_[a-zA-Z0-9]{28,}',f.read_bytes())
-for f in (night/'desk_audio.py',night/'original_music.py',night/'EP01.md',core/'dialogue.py'):shutil.copy(f,'.')
+for f in (night/'audio350.py',night/'desk_audio.py',night/'original_music.py',night/'EP01.md',core/'dialogue.py'):shutil.copy(f,'.')
 subprocess.run([sys.executable,night/'validate_v4.py'],check=True)
 subprocess.run([sys.executable,'desk_audio.py'],check=True)
+subprocess.run([sys.executable,night/'test350.py'],check=True)
 b=json.load(open('timed/score.json'))
 assert len(b['captions'])==451 and len(b['lines'])==139 and b['frames']==12855
 assert all('[' not in g and ']' not in g for a,e,c,g,*_ in b['captions'])

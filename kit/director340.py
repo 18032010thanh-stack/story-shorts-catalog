@@ -69,5 +69,7 @@ if __name__=='__main__':
     for i in range(len(json.load(open('timed/score.json'))['chapters'])):
         shots.extend(json.loads(Path(f'checks/track{i}.json').read_text()))
     report=review(shots)
+    from motion350 import suggestions
+    Path('checks/motion.json').write_text(json.dumps(suggestions(shots,report),indent=2))
     Path('checks/director.json').write_text(json.dumps(report,indent=2))
     print(len(report),'direction notes')

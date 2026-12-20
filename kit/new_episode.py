@@ -34,7 +34,7 @@ def create(script,dest):
     (dest/'script.md').write_text(source)
     save('cast.json',cast)
     save('lines.json',rows)
-    save('project.json',dict(studio='3.4.0',mode='PREVIEW',matrix=list(range(len(chapters))),chapters=chapters))
+    save('project.json',dict(studio='3.5.0',mode='PREVIEW',matrix=list(range(len(chapters))),chapters=chapters))
     save('available-props.json',inventory())
     with (dest/'direction.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f)

@@ -25,3 +25,8 @@
 - Chạy new_episode.py trước khi chia việc cho tập mới. Giữ mã câu ổn định sau khi đã gắn đạo cụ. Gán vai theo cast340 và ghi mọi ngoại lệ trong direction.csv.
 - Rà repeated_camera khi ba câu liền có cùng bố cục mẫu. Rà static_pose khi chuyển động thân và nét mặt hầu như không đổi từ 2,4 giây. Rà missing_reaction khi vai nghe xuất hiện ít nhất 0,8 giây mà không đổi tư thế hoặc biểu cảm. Rà same_prop khi hai câu liền có cùng biến thể đạo cụ. Giữ các khoảng lặng hài có chủ ý.
 - Khi chỉ đổi một vật, sửa JSON chương và kiểm tra đúng số chương dựng lại. Chỉ so sánh các lượt cùng nguồn thoại, kích thước, số khung và cấu hình. Tách thời gian chờ thực tế khỏi tổng số giây các job chạy song song.
+
+## 3.5.0 • Dựng thử từng chương
+- Thay đổi riêng hình của một chương thì dùng quick350.yml với bản phối đã kiểm tra. Xem hai phía điểm ghép, thời lượng, phụ đề cục bộ và các gợi ý ở motion.json. Không dùng kết quả một chương để xác nhận chất lượng toàn tập.
+- Khi thay thoại, soát lại vai, chỉ dẫn cảm xúc, nhịp chữ và nhạc sau khi phối lại. Chỉ dùng đoạn thu còn khớp nguồn. Thay kịch bản hoặc mã ảnh hưởng nhiều chương thì chạy preview đầy đủ.
+- Đo từ lúc tạo lần chạy đến khi artifact sẵn sàng. Báo riêng phạm vi và thời lượng video. Mục tiêu 60–120 giây áp dụng cho một chương, không phải toàn phim.

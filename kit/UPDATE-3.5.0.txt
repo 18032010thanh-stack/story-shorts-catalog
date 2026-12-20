@@ -1,0 +1,17 @@
+COUNTRYBALLS STUDIO 3.5.0 • PHIM DÀI • CHỈ PREVIEW
+
+Giải nén sang thư mục mới. Giữ cả .agents. Đọc QUY-TAC.md. Các bước tạo dự án, vai, đạo cụ của 3.4.0 vẫn dùng được. NightDesk là mẫu EP01 gồm 11 chương. Không có khóa, bản thu hoặc phim trong ZIP. Chỉ dùng kho và dữ liệu đã được phép công khai.
+
+1. Chuẩn bị bản phối
+Cài các tệp từ ZIP vào gốc kho. Chuẩn bị voice/01.mp3 và 01.json đến 11.mp3 và 11.json theo UPDATE-3.2.1.txt. Chép NightDesk/preview.yml thành .github/workflows/desk.yml. Đẩy dữ liệu lên preview/night-desk-350 với [listen] trong commit để chỉ phối và kiểm tra giọng. Lưu mã lần chạy thành công. Khi cần preview đầy đủ dùng cùng nhánh và bỏ [listen].
+
+2. Thử nhanh một chương
+Đặt NightDesk/quick350.yml ở .github/workflows/quick350.yml trên nhánh mặc định của kho dùng để dựng. Chọn Run workflow, nhánh có thay đổi, chapter 1–11 và mix_run của lượt đã nghe. Số chapter tính từ 1, tên JSON tính từ 0. Ví dụ sửa scenes/7.json trong NightDesk rồi chọn chương 8. Chạy ở nhánh riêng với workflow thử nhanh để tránh đồng thời kích hoạt dựng đầy đủ.
+Chỉ dùng bản phối có lock.json do 3.5.0 tạo, chưa hết hạn. Nếu nguồn âm, kịch bản hoặc logic phối thay đổi, chạy lại bước 1. Khi chỉ chỉnh hình, hệ thống cắt âm từ bản phối theo mẫu và mã hóa AAC cho đoạn thử. Phụ đề SRT đặt lại từ đầu chương. Xem review/ và checks/cuts.jpg, report.json, motion.json. Các điểm cắt được lấy mẫu hai phía. Chương đầu và cuối chỉ có một điểm ghép nội bộ.
+
+3. Thay lời giữ nguyên vai
+Không cần tạo lại giọng cả chương. Giữ cặp tệp gốc, sửa lời trong EP01.md và đặt bản thu mới của đúng một câu ở voice/retakes/095.mp3 và 095.json cho câu 95. Cần JSON có alignment và voice_segments với đúng một mục, cùng voice_id, lời và chỉ dẫn. Không chèn hoặc xóa số dòng. Khi đổi vai hoặc chia lại chương phải cập nhật cả hồ sơ và mốc hành động. Không có bước gọi dịch vụ trả phí.
+Khi sửa câu, phối lại nhạc, tính lại phụ đề và thời gian hình. Với cache còn hiệu lực, các đoạn giọng khô còn khớp được dùng lại. Nếu cache đã hết hạn, giải mã bản thu cũ. Thay cả tệp âm thanh chương sẽ làm hết hiệu lực các đoạn của chương đó. Chỉ đưa dữ liệu được phép công khai vào cache.
+
+4. Gợi ý chuyển động
+Xem motion.json để chọn một động tác chính hoặc dự phòng theo vai, thời điểm và hướng nhìn. Không chèn tự động. Thử lại cả hai mép nếu động tác sát điểm cắt. Các khoảng dừng gây cười có thể giữ nguyên. Đoạn thử không thay thế bước xem cả tập trước khi duyệt FINAL. Không đăng kênh hay tạo Shorts.

@@ -21,4 +21,4 @@ for f in (studio/'cinema.py',studio/'world.py',studio/'dialogue.py'):
     f.write_text(f.read_text().replace('3.2.0','3.2.1'))
 manifest=root/''')
 p.write_text(s)
-p.write_text(s.replace("manifest=root/", "from kit.upgrade340 import install\ninstall(root,skill,studio,night)\nmanifest=root/"))
+p.write_text(s.replace("manifest=root/", "from kit.upgrade350 import install\ninstall(root,skill,studio,night)\nmanifest=root/"))
