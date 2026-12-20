@@ -81,11 +81,11 @@ def prop(k,t,p,r):
         for j in range(7):box(-103+30*j,32,-82+30*j,100+50*p+12*sin(j+t),3,paper,2)
         box(-145,-50,145,58,16,navy);line((-100,-18),(100,-18),K,12);dot(109,26,11,red)
     elif k=='tea':m.tea()
-    elif k in ('fish','sea','buoy'):
-        if k=='fish':
+    elif k in ('fish','fish_battery','sea','buoy'):
+        if k in ('fish','fish_battery'):
             shape([(-56,0),(-146,-68),(-146,68)],gold);oval(0,0,102,68,'f58425');oval(0,0,102,68,K,7)
             dot(54,-14,17,W);disk(60,-14,7,K)
-            if 'Philippe.' in r['text']:
+            if k=='fish_battery':
                 push(125+14*abs(sin(t*11)),26,1,-18);box(-33,-17,47,17,5,navy);rec(18,-14,42,14,2,gold);end()
             for j in range(3):disk(112+10*j,-35-36*((j+t)%3),12-2*j,'c0ffffff')
         elif k=='buoy':

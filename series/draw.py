@@ -5,6 +5,7 @@ from cast340 import CAST,performance
 from objects import prop,navy
 from speech_motion import speech_pose, startled
 from camera_plan import layout, dip_opacity
+from prop_timing import active_prop
 ep=book['project']['name']
 part=int(sys.argv[1])
 events=book['rows']
@@ -15,7 +16,9 @@ def draw(frame,level,width):
     t=frame/30
     i=max(0,bisect_right(starts,t+.00001)-1)
     row=events[i];n=row['id'];a=row['a'];b=row['b'];p=clip((t-a)/(b-a))
-    cast=row['cast'];lead=cast[0];obj=row['prop'];cue=row['fx'];say=row['text']
+    cast=row['cast'];lead=cast[0];obj=active_prop(row,t);cue=row['fx'];say=row['text']
+    managed='prop_timing' in row
+    if row.get('impact_at',a)>t:cue=''
     shot=s.Surface(width,width*9//16);m.g=shot.getCanvas();m.g.scale(width/1920,width/1920);m.g.clear(m.col('1b9afa'))
     duo=len(cast)==2
     origin=HOME[lead]
@@ -52,7 +55,7 @@ def draw(frame,level,width):
         _,cx,cy,z = cam.shot_at([track],max(a,t))
         if move == 'shock' or move is None and cue in {'gasp','slam','snap','splash'}:
             effect = 'snap' if cue == 'snap' else 'shock'
-            impact,shake,angle = lens(t,[(a+.18,effect)],level)
+            impact,shake,angle = lens(t,[(row.get('impact_at',a+.18),effect)],level)
             z *= impact
     elif cue in ('gasp','slam','snap','splash'):
         z,shake,angle=lens(t,[(a+.1,'shock' if cue!='snap' else 'snap')],3)
@@ -97,10 +100,11 @@ def draw(frame,level,width):
     close=not duo and cue=='click' and t>b-.18
     scale=1.31 if duo else 1.59
     push(ox,oy-22,scale*(.86+.14*zoom(p,0,.1))*(1.19 if close else 1),3*sin(t*3))
-    if not reaction:
+    if obj is not None and (managed or not reaction):
         prop(obj,t,p,row)
-        if cue=='zip':
-            gap=66*p
+        if cue=='zip' and obj=='globe':
+            opening=clip((t-row['prop_timing'][0])/.9)
+            gap=66*opening
             poly([(-gap,-146),(gap,-146),(0,110)],navy)
             for j in range(10):
                 for d in (-1,1):
@@ -126,5 +130,11 @@ def draw(frame,level,width):
     assert m.g.getSaveCount()==1
     return shot.makeImageSnapshot()
 cam.draw=draw
+for row in events:
+    if 'prop_timing' not in row:
+        continue
+    at, before, after = row['prop_timing']
+    for when in {max(row['a'],at-.08), min(row['b']-.04,at+.08)}:
+        draw(min(book['frames']-1,round(when*30)),3,480)
 marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
 cam.movie('part'+str(part),0,book['frames'],width,3,marks)

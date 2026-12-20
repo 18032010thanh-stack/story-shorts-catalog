@@ -3,6 +3,7 @@ import ast,sys
 from story import parse,LIB
 from catalog import ART as registry
 from camera_plan import assign_cue_ids, read_plan
+from prop_timing import validate_rows
 src=Path(__file__).parent
 for f in src.glob('*.py'):compile(f.read_text(),str(f),'exec')
 episode=sys.argv[1]
@@ -25,3 +26,4 @@ assert (src/episode/'Script.md').read_text().count('## ')==len(book['chapters'])
 
 assign_cue_ids(book["rows"])
 read_plan(src / episode / "direction.csv", book["rows"])
+validate_rows(episode, book["rows"])

@@ -1,4 +1,4 @@
-name: Countryballs Studio 3.5.0 • One long episode
+name: Countryballs Studio 3.6.0 • One long episode
 on:
   push:
     branches: [production/ep02-04]
@@ -33,8 +33,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 50634967587
-          name: Countryballs-Studio-3.5.0
+          run-id: 50651425721
+          name: Countryballs-Studio-3.6.0
           path: unpacked
       - uses: actions/setup-python@v5
         with:
@@ -42,12 +42,12 @@ jobs:
       - name: Set up Studio
         run: |
           set -euo pipefail
-          test "$(cat unpacked/VERSION)" = 3.5.0
+          test "$(cat unpacked/VERSION)" = 3.6.0
           (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340,director340,motion350}.py studio/
-          cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion}.py series/EP0?.txt studio/
-          cp kit/camera_plan.py studio/
+          cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion,prop_timing}.py series/EP0?.txt studio/
+          cp unpacked/Film/camera_plan.py studio/
           mkdir -p checks build
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core espeak-ng

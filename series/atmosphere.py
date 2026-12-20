@@ -24,6 +24,7 @@ def background(ep,r,t,p,x,y,origin,k):
         return trail(r,t,p,x,y,origin,k)
     push(x,y)
     mode=weather(r)
+    if t<r.get("impact_at",t):mode=""
     if mode=='snow':
         for j in range(96):
             u=(j*361+60*sin(t*2+j)+t*120)%2100-1050
@@ -74,9 +75,14 @@ def local_object(k,t,p,r):
             push(i*75,-83,.78,9*sin(t*4+i))
             shape([(-53,0),(-93,39),(-58,65),(-48,54),(-48,151),(48,151),(48,54),(58,65),(93,39),(53,0)],red if i==-1 else W)
             box(-16,-18,10,18,2,gold);end()
-    elif k=='jar':
+    elif k in ('jar','jar_open'):
         box(-89,-105,89,136,35,'b1c4fbff',7)
-        cloud(0,46+17*sin(t*4),.63,W);box(-96,-125,96,-81,11,red)
+        cloud(0,46+17*sin(t*4),.63,W)
+        if k=='jar_open':
+            push(82,-145,1,29);box(-96,-125,96,-81,11,red);end()
+            if r['fx']!='whistle':cloud(-22,-137-12*sin(t*5),.56,W)
+        else:
+            box(-96,-125,96,-81,11,red)
         box(-76,-50,76,1,4,paper);label('FOG',0,-12,32,navy)
     elif k=='ice':
         oval(0,27,170,103,'cbfaff');oval(0,27,170,103,navy,7);oval(0,27,44,25,red,5)

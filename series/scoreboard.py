@@ -1,6 +1,7 @@
 """Score the current part from current Kokoro WAVs. No subtitles in the picture pass."""
 from story import *
 from camera_plan import assign_cue_ids, read_plan
+from prop_timing import compile_cue
 import numpy as np,soundfile as sf
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
 ep,part=sys.argv[1:3];part=int(part)
@@ -31,7 +32,9 @@ for i in (part*2+1, part*2+2):
         weights = [max(2, len(word)) + (3 if word.endswith((',', '.', '?', '!', '…')) else 0) for word in tokens]
         starts = np.cumsum([0] + weights[:-1]) / sum(weights)
         timed = [[word, start + float(at) * (end - start)] for word, at in zip(tokens, starts)]
-        row.update(text=voice['text'], cue=voice['cue'], a=start, b=end, first=j == 0, words=timed)
+        assert row['cue']==voice['cue']
+        row.update(text=voice['text'], a=start, b=end, first=j == 0, words=timed)
+        compile_cue(ep,row)
         if j+1 < len(lines):
             changed_role = row['cast'][0] != lines[j+1]['cast'][0]
             gap = .22 if changed_role else .13
@@ -62,6 +65,7 @@ for r in rows:
     if r['first']:
         for j in range(3):tone(effects,t-.42+.11*j,330*1.26**j,.22,.059)
     if fx=='zip':
+        t=r['prop_timing'][0]
         for j in range(28):tone(effects,t+j*.038,180+j*22,.045,.115)
     elif fx=='swish':
         u=np.arange(int(.48*rate))/rate
@@ -77,7 +81,7 @@ for r in rows:
         effects[a0:a0+len(u)]+=.18*np.sin(u*5)*np.convolve(air,np.ones(31)/31,'same')
     elif fx:
         hz={'click':990,'cut':690,'gasp':220,'slam':92,'snap':1450,'rewind':1100,'splash':310,'fast':720}.get(fx,470)
-        t=r['b'] if fx in ('click','cut') else t+.09
+        t=r['b'] if fx in ('click','cut') else r.get('impact_at',t+.09)
         for j in range(4 if fx in ('rewind','splash','fast') else 2):
             tone(effects,t+j*.073,hz*(1+.18*j),.32 if fx in ('gasp','slam') else .12,.119,-1.4)
 fade=np.minimum(1,np.arange(len(bg))[::-1]/(rate*.4))

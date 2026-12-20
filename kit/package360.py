@@ -10,7 +10,7 @@ stage = root / 'Film'
 stage.mkdir()
 demo = stage / 'demo'
 demo.mkdir()
-for name in ('story.py', 'objects.py', 'atmosphere.py', 'paint.py', 'draw.py', 'speech_motion.py', 'scoreboard.py', 'finish.py'):
+for name in ('story.py', 'objects.py', 'atmosphere.py', 'paint.py', 'draw.py', 'speech_motion.py', 'prop_timing.py', 'scoreboard.py', 'finish.py'):
     shutil.copy(Path('series') / name, stage)
 for name in ('camera_plan.py', 'export_preview.py'):
     shutil.copy(Path('kit') / name, stage)

@@ -64,7 +64,7 @@ jobs:
           (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340}.py studio/
-          cp unpacked/Film/{story,objects,speech_motion,camera_plan,draw,export_preview}.py studio/
+          cp unpacked/Film/{story,objects,speech_motion,camera_plan,prop_timing,draw,export_preview}.py studio/
           cp unpacked/Film/demo/{score.py,EP05.txt,direction.csv} studio/
           mkdir -p checks build demo
           sudo apt-get update -qq

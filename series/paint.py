@@ -26,18 +26,19 @@ def trail(r,t,p,x,y,origin,k):
         for j in range(6):line((u-.67*z,v+(j-2.5)*z*.16),(u+.67*z,v+(j-2.5)*z*.16),'965337',6)
         oval(u,v,z*.61,z*.55,'30181a',18)
     path(path0,navy,26);path(path0,wet if stage<7 else dry,15)
-    if stage<4 or r['text'].startswith("You're unzipping"):
+    if stage<4 or (r["fx"]=="zip" and t>=r["prop_timing"][0]):
         cx,cy=pt(*HOME[who])
         curve=P().moveTo(ax,ay).cubicTo(ax-80,ay+146,cx-80+bob,cy+300,cx,cy+132)
         path(curve,navy,23);path(curve,wet,14)
         for j in range(5):disk(cx+72*sin(j+1)+bob,cy+155+j*14,9-j*.9,wet)
-    if r['fx']=='zip':
+    if r['fx']=='zip' and t>=r['prop_timing'][0]:
+        p=min(1,(t-r['prop_timing'][0])/.9)
         for j in range(17):
             for sign in [-1,1]:
                 u=x+sign*(23+max(0,p*18-j)*14)
                 box(u-26,y-575+65*j+sign*13,u+26,y-550+65*j+sign*13,4,gold)
         box(x-38,y-610+1200*p,x+38,y-530+1200*p,14,navy)
-    if stage==8 and who=='P':
+    if stage==8 and who=='P' and r.get('cue') not in {'C08L008','C08L010','C08L012'}:
         u,v=pt(*HOME['P'])
         for j in range(8):box(u-44+54*(j%2),v-320+32*j,u-4+54*(j%2),v-296+32*j,4,gold)
 def paint_object(k,t,p,r):
@@ -64,11 +65,15 @@ def paint_object(k,t,p,r):
         line((-120,-99),(112,-99),'ff9dc1',8)
         for j in range(5):disk(-107+j*52,-29+8*abs(sin(t*4+j)),13,wet)
         end()
-    elif k=='warning':
+    elif k in ('warning','warning_pulled'):
+        if k=='warning_pulled':
+            rise=min(1,max(0,(t-r['prop_timing'][0])/.38)) if r.get('cue')=='C08L010' else 1
+            push(0,-55*rise,1,-8*rise)
         box(-14,0,14,164,5,'b87840')
         box(-151,-116,151,58,9,gold,9)
         label('WET',0,-50,57,navy);label('PAINT',0,20,57,navy)
         for j in range(3):disk(-66+70*j,62+16*sin(t*4+j),12,wet)
+        if k=='warning_pulled':end()
     elif k=='can':
         path(P().moveTo(-96,5).cubicTo(-136,-186,136,-186,96,5),navy,11)
         box(-102,-57,102,121,12,paper,8)
@@ -101,9 +106,14 @@ def paint_object(k,t,p,r):
         push(0,135*p-80)
         d=P().moveTo(0,-110).cubicTo(12,-67,120,70,0,81).cubicTo(-120,70,-13,-67,0,-110).close()
         path(d,'3cdaff');path(d,K,7);disk(-20,12,12,W);end()
-    elif k=='tree':
+    elif k in ('tree','tree_draft','tree_complete'):
         box(-75,-36,-47,112,5,'97502b')
         for x,y in [(-111,-52),(-63,-105),(-16,-53)]:dot(x,y,54,'43cf72',6)
-        for x in (4,118):box(x,50,x+10,113,3,navy)
-        for y in (0,34,67):box(-19,y,150,y+25,6,'ffad56')
+        if k!='tree_draft' or t>=r['bench_at']:
+            for x in (4,118):box(x,50,x+10,113,3,navy)
+            for y in (0,34,67):box(-19,y,150,y+25,6,'ffad56')
+        if k=='tree_complete' or (k=='tree_draft' and t>=r['bakery_at']):
+            box(156,-143,267,-42,5,paper,6)
+            box(148,-153,276,-123,3,wet,6)
+            box(195,-98,227,-42,4,gold,4)
     else:raise ValueError(k)
