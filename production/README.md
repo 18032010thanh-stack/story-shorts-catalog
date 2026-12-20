@@ -1,8 +1,8 @@
 # Map Panic Club · Quy trình phim dài từ EP02
 
-Mỗi tập tối thiểu **8 phút**. Nếu các câu chuyện ngắn đã duyệt hợp nhau, ghép thành một tập theo thứ tự đã chọn. Tập hiện tại dùng [ba kịch bản và dàn giọng đã duyệt](../series/README.md).
+Mỗi tập tối thiểu **8 phút**. Nếu các câu chuyện ngắn đã duyệt hợp nhau, ghép thành một tập theo thứ tự đã chọn. Tập hiện tại dùng [ba kịch bản](../series/README.md).
 
-**Một lượt sản xuất.** Rà mã trước khi dựng. Dùng Countryballs Studio và máy GitHub Actions công khai cho mọi tác vụ nặng. Chỉ dùng ElevenLabs v4 với thẻ cảm xúc ngay trong lời thoại. Kiểm tra đủ credit cho cả tập trước khi gọi tạo giọng. Thu mới rồi dựng hình, nhạc và hiệu ứng theo từng phần, lần lượt. Không dựng bản đọc thử, tái sử dụng giọng cũ, xin duyệt từng phần hoặc tự đổi model.
+**Một lượt sản xuất.** Rà mã trước khi dựng. Dùng Countryballs Studio và máy GitHub Actions công khai cho mọi tác vụ nặng. Tập này dùng Kokoro ONNX INT8 trên CPU với am_puck, en-us. Đọc cột “Lời hiện chữ” trong series/takes.csv và lưu WAV theo ID để khi sửa lời chỉ tạo lại câu thay đổi. Dựng lần lượt từng phần rồi giao một preview toàn tập.
 
 **Hình và chữ.** Giữ A2, B3, C3, bản đồ thống nhất, diễn xuất có lấy đà và phản ứng, đạo cụ có vai trò trong câu chuyện. Dùng cắt thẳng khi đổi nước, hạn chế lia và zoom. Ghép xong hình và tiếng mới thêm phụ đề màu theo vai cùng SRT từ mốc giọng. Không chỉnh bố cục để né chữ che mặt.
 
