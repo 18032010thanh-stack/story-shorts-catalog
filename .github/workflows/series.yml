@@ -23,11 +23,75 @@ jobs:
         run: |
           set -euo pipefail
           test "${{ github.event.repository.private }}" = false
+          mode=$(cat series/start)
+          case "$mode" in
+            test|preview) echo "MODE=$mode" >> "$GITHUB_ENV" ;;
+            *) exit 1 ;;
+          esac
+          echo "RUNNER_ENVIRONMENT=${{ runner.environment }}" >> "$GITHUB_ENV"
           export PYTHONPATH=kit
           for part in EP02 EP03 EP04; do python3 series/preflight.py "$part"; done
           python3 series/review_code.py
       - name: Check v4 availability and quota without generating audio
+        if: env.MODE == 'preview'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
         run: PYTHONPATH=kit python3 series/eleven.py
+
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50634967587
+          name: Countryballs-Studio-3.5.0
+          path: unpacked
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Studio
+        run: |
+          set -euo pipefail
+          test "$(cat unpacked/VERSION)" = 3.5.0
+          (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
+          cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
+          cp unpacked/NightDesk/{art340,catalog,cast340,director340,motion350}.py studio/
+          cp series/{story,objects,atmosphere,paint,scoreboard,draw}.py series/EP0?.txt studio/
+          mkdir -p checks build
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core
+          python -m pip install -q -r studio/requirements.txt
+
+      - name: Record EP02 once in ElevenLabs v4
+        if: env.MODE == 'preview'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: PYTHONPATH=kit python -S -u series/eleven.py EP02
+      - name: Draw EP02 and mix its music and effects
+        run: bash series/picture.sh EP02
+
+      - name: Record EP03 once in ElevenLabs v4
+        if: env.MODE == 'preview'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: PYTHONPATH=kit python -S -u series/eleven.py EP03
+      - name: Draw EP03 and mix its music and effects
+        run: bash series/picture.sh EP03
+
+      - name: Record EP04 once in ElevenLabs v4
+        if: env.MODE == 'preview'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: PYTHONPATH=kit python -S -u series/eleven.py EP04
+      - name: Draw EP04 and mix its music and effects
+        run: bash series/picture.sh EP04
+
+      - name: Finish film before adding subtitles and verify playback
+        run: PYTHONPATH=kit:. python -u series/finish.py
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'preview'
+        with:
+          name: EP02-Three-Stories-PREVIEW
+          path: delivery/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 60

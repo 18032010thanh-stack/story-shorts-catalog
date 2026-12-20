@@ -1,57 +1,43 @@
-"""Temporary readings, cue clock, score and effects for editorial review only."""
+"""Score the current part from fresh v4 takes. No subtitles in the picture pass."""
 from story import *
-import numpy as np, soundfile as sf
-import subprocess as sp
-assert os.getenv('RUNNER_ENVIRONMENT')=='github-hosted'
+import numpy as np,soundfile as sf,subprocess as sp
+assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
 ep,part=sys.argv[1:3];part=int(part)
+test=os.environ.get('MODE')=='test'
 data=parse(ep+'.txt')
-rows=[r for r in data['rows'] if (r['chapter']-1)//2==part]
 rate=24000
-from kokoro_onnx import Kokoro
-synth=Kokoro('../kokoro-v1.0.int8.onnx','../voices-v1.0.bin')
-def read(r):
-    who=r['cast'][0];speaker=VOICES[who]
-    speed=.94 if who in 'GBC' else 1
-    if r['fx']=='fast':speed=1.29
-    if 'whisper' in r['raw']:speed=.88
-    x,sr=synth.create(r['text'],voice=speaker,speed=speed,lang='en-gb' if speaker[0]=='b' else 'en-us')
-    assert sr==rate and np.isfinite(x).all() and np.max(np.abs(x))>.01
-    idx=np.where(abs(x)>.012)[0]
-    x=x[max(0,idx[0]-1200):idx[-1]+2800].astype('f')
-    n=min(180,len(x)//3)
-    x[:n]*=np.linspace(0,1,n);x[-n:]*=np.linspace(1,0,n)
-    gain=.072 if 'whisper' in r['raw'] else .126 if 'shout' in r['raw'] else .10
-    return x*min(3,gain/max(.004,np.std(x)))
-def groups(r):
-    # Keep short questions together and delay the London reveal until its word.
-    directed={'What does it look like?':['What does it look like?'],
-              'Done. Hey, why did it suggest London?':['Done. Hey,','why did it suggest','London?']}
-    if r['text'] in directed:
-        chunks=directed[r['text']]
-        assert ' '.join(chunks)==r['text']
-        return chunks
-    words=r['text'].split();out=[]
-    for w in words:
-        if not out or len(out[-1].split())>=4 or len(out[-1]+' '+w)>21 or out[-1][-1] in '?!.,':out.append(w)
-        else:out[-1]+=' '+w
-    if len(out)>1 and len(out[-1])<=4 and len(out[-2]+' '+out[-1])<=23:
-        out[-2:]=[' '.join(out[-2:])]
-    return out
-caps=[];aud=[];pos=0
-def pause(d):
+rows=[];aud=[];pos=0
+def silence(d):
     global pos
-    aud.append(np.zeros(round(rate*d),'f'));pos+=len(aud[-1])
-for r in rows:
-    first=r==rows[0] or rows[rows.index(r)-1]['chapter']!=r['chapter']
-    r['first']=first
-    pause(.55 if first else .16)
-    x=read(r);r['a']=a=pos/rate;aud.append(x);pos+=len(x);r['b']=b=pos/rate
-    phrases=groups(r)
-    weights=np.array([max(6,len(g)**.82)+2*g.count(',') for g in phrases])
-    edges=a+np.cumsum([0,*weights])/sum(weights)*(b-a+.085)
-    for j,g in enumerate(phrases):caps.append([float(edges[j]),float(edges[j+1]),r['cast'][0],g,int('!' in g or g.isupper())])
-    pause(.44 if r['fx'] or r['text'].endswith(('?','!','...')) else .21)
-pause(1.2 if part==3 else .33)
+    n=round(d*rate);aud.append(np.zeros(n,'f'));pos+=n
+for i in (part*2+1,part*2+2):
+    lines=[r for r in data['rows'] if r['chapter']==i]
+    folder=Path('../session')/ep
+    silence(.54)
+    if test:
+        lines=lines[:1]
+        x=np.zeros(rate,'f')
+        r=lines[0]
+        r.update(a=pos/rate,b=pos/rate+1,first=True,words=[[w,round(pos/rate+k/len(r['text'].split()),4)] for k,w in enumerate(r['text'].split())])
+    else:
+        doc=json.loads((folder/f'{i}.json').read_text())
+        align=doc['alignment']
+        x=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(folder/f'{i}.mp3'),'-ar','24000','-ac','1','-f','f32le','-']),dtype='<f4')
+        assert np.isfinite(x).all() and np.std(x)>.0001 and len(doc['voice_segments'])==len(lines)
+        x=x*min(2,.107/np.std(x))
+        for j,(r,seg) in enumerate(zip(lines,doc['voice_segments'])):
+            lo,hi=seg['character_start_index'],seg['character_end_index']
+            raw=''.join(align['characters'][lo:hi])
+            start=pos/rate+seg['start_time_seconds']
+            stop=pos/rate+seg['end_time_seconds']
+            assert start<stop<=pos/rate+len(x)/rate+.12 and raw.strip()==r['raw']
+            clean=re.sub(r'\[[^\]]*\]',lambda m:' '*len(m[0]),raw)
+            words=[[m[0],pos/rate+align['character_start_times_seconds'][lo+m.start()]] for m in re.finditer(r'\S+',clean)]
+            assert ' '.join(w for w,t in words)==' '.join(r['text'].split())
+            r.update(a=start,b=stop,first=j==0,words=words)
+    rows.extend(lines)
+    aud.append(x);pos+=len(x)
+    silence(.8 if i==8 else .28)
 frames=math.ceil(pos/800);v=np.pad(np.concatenate(aud),(0,frames*800-pos))
 vol=np.clip(np.sqrt((v.reshape(-1,800)**2).mean(1))*6.5,0,1)
 bg=np.zeros(len(v),'f');effects=np.zeros_like(bg)
@@ -96,7 +82,7 @@ fade=np.minimum(1,np.arange(len(bg))[::-1]/(rate*.4))
 bg*=fade*np.repeat(1-.66*np.convolve(vol,np.ones(11)/11,'same'),800)
 mix=np.tanh(np.column_stack([v+effects+bg,v+effects+np.roll(bg,260)]))
 sf.write('../build/part%d.wav'%part,mix,rate,subtype='PCM_16')
-book=dict(fps=30,project={'name':ep},shots=[dict(start=r['a']) for r in rows],duration=frames/30,volume=vol.round(3).tolist(),frames=frames,chapters=data['chapters'],rows=rows,captions=caps)
+book=dict(fps=30,project={'name':ep},shots=[dict(start=r['a']) for r in rows],duration=frames/30,volume=vol.round(3).tolist(),frames=frames,chapters=data['chapters'],rows=rows,captions=[])
 Path('score.json').write_text(json.dumps(book))
 Path('../checks/score%d.json'%part).write_text(json.dumps({k:x for k,x in book.items() if k not in ('volume','shots')}))
-print(ep,part,frames,len(rows),len(caps))
+print(ep,part,frames,len(rows))

@@ -3,10 +3,7 @@ from cinema import *
 import cinema as cam
 from cast340 import CAST,performance
 from objects import prop,navy
-from director340 import Monitor,review
-from motion350 import suggestions
 from story import parse
-monitor=Monitor(30)
 ep=book['project']['name']
 part=int(sys.argv[1])
 events=book['rows']
@@ -85,19 +82,14 @@ def draw(frame,level,width):
     rec(0,0,1920,1080,0,m.rad(960,540,1200,'00041531','00041531','44041531'))
     if row['first'] and t<a+1.7:
         title=book['chapters'][row['chapter']-1].upper()
+        if row['chapter']==1:
+            title={'EP02':'01   UNIVERSAL REMOTE','EP03':'02   WEATHER EXCHANGE','EP04':'03   WET PAINT'}[ep]
         rec(36,34,72+len(title)*23,105,18,'e9162848')
         m.label(title,54+len(title)*11.5,80,30,'fff09a')
     if cue=='rewind':
         for q in range(3):rec(0,(t*640+q*387)%1080,1920,(t*640+q*387)%1080+11,0,'40ffffff')
-    text.draw(m.g,t)
     assert m.g.getSaveCount()==1
-    if width==960:monitor.frame(frame,n,lead,(cast,k,cx),poses,None if reaction else obj)
     return shot.makeImageSnapshot()
 cam.draw=draw
 marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
-for r in events:
-    for p in (.09,.5,.94):draw(round(30*(r['a']+(r['b']-r['a'])*p)),3,480)
-print('Frame preflight OK',len(events)*3,flush=True)
-cam.movie('part'+str(part),0,book['frames'],960,3,marks)
-notes=review(monitor.shots)
-Path(f'../checks/acting{part}.json').write_text(json.dumps(dict(notes=notes,moves=suggestions(monitor.shots,notes)),indent=2))
+cam.movie('part'+str(part),0,book['frames'],480 if os.getenv('MODE')=='test' else 1280,3,marks)

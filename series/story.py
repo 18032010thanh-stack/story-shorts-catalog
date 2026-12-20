@@ -1,7 +1,7 @@
 import json,re,sys,os,math
 from pathlib import Path
 from cast340 import CAST
-VOICES=dict(U='am_michael',C='af_heart',M='am_fenrir',B='bm_george',F='bf_emma',G='bm_daniel',P='am_puck',J='af_nicole',D='af_bella',X='am_adam')
+VOICES=dict(U='Roger',C='Will',M='Callum',B='George',G='Daniel',P='Liam',F='Lily',J='Laura')
 LIB=dict(mic='microphone/right',phone='phone/USA',files='clipboard/plan',paper='document/blank',
     clock='clock/day',timer='clock/deadline',sandwich='sandwich/lunch',card='document/flip',
     manual='clipboard/register',ruler='ruler/measure',parcel='parcel/Texas',scanner='scanner/laser',
