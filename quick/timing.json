@@ -1,0 +1,231 @@
+[
+  {
+    "run": "https://github.com/18032010thanh-stack/story-shorts-catalog/actions/runs/50635198936",
+    "commit": "42db095df61bd8815c4a7a2335208cbeb0ce300d",
+    "start": "2026-12-20T14:06:37Z",
+    "artifactFinalized": "2026-12-20T14:07:37.7481559Z",
+    "readySeconds": 60.7,
+    "completedSeconds": 62.0,
+    "runnerSeconds": 59.0,
+    "report": {
+      "version": "3.5.0",
+      "chapter": 8,
+      "fromFrame": 8135,
+      "toFrameExclusive": 9198,
+      "frames": 1063,
+      "edgeFrames": [
+        8134,
+        8135,
+        9197,
+        9198
+      ],
+      "sampled": 24,
+      "captions": 37,
+      "notes": [
+        {
+          "line": 89,
+          "seconds": 271.667,
+          "rule": "static_pose",
+          "subject": "F"
+        },
+        {
+          "line": 90,
+          "seconds": 277.367,
+          "rule": "static_pose",
+          "subject": "B"
+        },
+        {
+          "line": 90,
+          "seconds": 277.367,
+          "rule": "static_pose",
+          "subject": "F"
+        },
+        {
+          "line": 90,
+          "seconds": 277.367,
+          "rule": "static_pose",
+          "subject": "G"
+        },
+        {
+          "line": 90,
+          "seconds": 277.367,
+          "rule": "static_pose",
+          "subject": "P"
+        },
+        {
+          "line": 96,
+          "seconds": 290.8,
+          "rule": "missing_reaction",
+          "subject": "G"
+        }
+      ],
+      "suggestions": [
+        {
+          "cue": 89,
+          "role": "France",
+          "reason": "static_pose",
+          "absolute_peak": 274.916,
+          "primary": "reply",
+          "alternative": "lean",
+          "direction": "toward listener or prop",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 3.749
+        },
+        {
+          "cue": 90,
+          "role": "UK",
+          "reason": "static_pose",
+          "absolute_peak": 278.047,
+          "primary": "nod",
+          "alternative": "lean",
+          "direction": "toward speaker",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 6.88
+        },
+        {
+          "cue": 90,
+          "role": "France",
+          "reason": "static_pose",
+          "absolute_peak": 277.817,
+          "primary": "nod",
+          "alternative": "lean",
+          "direction": "toward speaker",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 6.65
+        },
+        {
+          "cue": 90,
+          "role": "Germany",
+          "reason": "static_pose",
+          "absolute_peak": 277.857,
+          "primary": "lean",
+          "alternative": "reply",
+          "direction": "toward speaker",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 6.69
+        },
+        {
+          "cue": 90,
+          "role": "Poland",
+          "reason": "static_pose",
+          "absolute_peak": 280.426,
+          "primary": "snap",
+          "alternative": "hop",
+          "direction": "toward listener or prop",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 9.259
+        },
+        {
+          "cue": 96,
+          "role": "Germany",
+          "reason": "missing_reaction",
+          "absolute_peak": 291.29,
+          "primary": "lean",
+          "alternative": "reply",
+          "direction": "toward speaker",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 20.123
+        }
+      ],
+      "video": "35.433333",
+      "audio": "35.433000",
+      "mix": "28d47841e2f322c0c91ea8960fe95e4c8b0f16784b485a1f3f6db95be923c784",
+      "sourceKeys": "9ca689171f8c4c33bbbfde30b533b1ed13fff7c10662ec4be2463222f45decf3",
+      "settings": {
+        "95": {
+          "scale": 0.9,
+          "tilt": -8
+        }
+      }
+    }
+  },
+  {
+    "run": "https://github.com/18032010thanh-stack/story-shorts-catalog/actions/runs/50635218886",
+    "commit": "3eefa9b1a2e832888a89e47466f1d14daae66f51",
+    "start": "2026-12-20T14:06:49Z",
+    "artifactFinalized": "2026-12-20T14:07:39.4002034Z",
+    "readySeconds": 50.4,
+    "completedSeconds": 52.0,
+    "runnerSeconds": 49.0,
+    "report": {
+      "version": "3.5.0",
+      "chapter": 6,
+      "fromFrame": 5748,
+      "toFrameExclusive": 6759,
+      "frames": 1011,
+      "edgeFrames": [
+        5747,
+        5748,
+        6758,
+        6759
+      ],
+      "sampled": 22,
+      "captions": 38,
+      "notes": [
+        {
+          "line": 68,
+          "seconds": 205.8,
+          "rule": "missing_reaction",
+          "subject": "D"
+        },
+        {
+          "line": 69,
+          "seconds": 209.1,
+          "rule": "static_pose",
+          "subject": "X"
+        },
+        {
+          "line": 69,
+          "seconds": 209.1,
+          "rule": "static_pose",
+          "subject": "J"
+        }
+      ],
+      "suggestions": [
+        {
+          "cue": 68,
+          "role": "South Korea",
+          "reason": "missing_reaction",
+          "absolute_peak": 206.21,
+          "primary": "nod",
+          "alternative": "lean",
+          "direction": "toward speaker",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 14.61
+        },
+        {
+          "cue": 69,
+          "role": "China",
+          "reason": "static_pose",
+          "absolute_peak": 209.69,
+          "primary": "nod",
+          "alternative": "lean",
+          "direction": "toward speaker",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 18.09
+        },
+        {
+          "cue": 69,
+          "role": "Japan",
+          "reason": "static_pose",
+          "absolute_peak": 209.48,
+          "primary": "nod",
+          "alternative": "lean",
+          "direction": "toward speaker",
+          "check": "Check visibility and comic pause before applying",
+          "preview_peak": 17.88
+        }
+      ],
+      "video": "33.700000",
+      "audio": "33.700000",
+      "mix": "28d47841e2f322c0c91ea8960fe95e4c8b0f16784b485a1f3f6db95be923c784",
+      "sourceKeys": "9ca689171f8c4c33bbbfde30b533b1ed13fff7c10662ec4be2463222f45decf3",
+      "settings": {
+        "72": {
+          "scale": 0.94,
+          "tilt": 5
+        }
+      }
+    }
+  }
+]
