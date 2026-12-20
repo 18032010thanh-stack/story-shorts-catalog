@@ -34,7 +34,7 @@ jobs:
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340}.py studio/
           cp unpacked/Film/{camera_plan,export_preview}.py studio/
-          cp series/{story,objects,speech_motion,prop_timing,draw}.py studio/
+          cp series/{story,objects,speech_motion,prop_timing,prop_registry,draw}.py studio/
           cp series/demo/{score.py,EP05.txt,direction.csv} studio/
           mkdir -p checks build demo
           sudo apt-get update -qq

@@ -1,5 +1,5 @@
 ﻿Mã câu,Vai nói,Vai nghe trong hình,Góc máy,Diễn xuất nền,Đạo cụ,Nhịp nhấn,Lời đọc thử
-C01L001,France,,Một vai,snap,roller,swish,One more little stripe and there. Good as new.
+C01L001,France,,establish+pull,snap,roller,swish,One more little stripe and there. Good as new.
 C01L002,Germany,,Một vai,reply,ruler,,France. Why is the border following you?
 C01L003,France,Germany,Hai vai,snap,paint,gasp,Oh. I thought my scarf felt a little long.
 C01L004,Germany,France,Hai vai,reply,warning,,Did you see the sign?
@@ -9,18 +9,18 @@ C01L007,France,,Một vai,snap,warning,,Wet paint.
 C01L008,Germany,France,Hai vai,reply,ruler,,And what did you do immediately after painting the sign?
 C01L009,France,,Một vai,snap,roller,,I stepped back to admire it.
 C01L010,Germany,,Một vai,reply,ruler,,Would you mind stepping forward again? You're taking Strasbourg with you.
-C02L001,France,,Một vai,snap,paint,,Relax. I'll put it back exactly where I found it.
+C02L001,France,,establish,snap,paint,,Relax. I'll put it back exactly where I found it.
 C02L002,Germany,,Một vai,reply,ruler,,Hold still. I'm getting my ruler.
 C02L003,Poland,,Một vai,hop,phone,,Germany? There's a very thin piece of France sticking into my kitchen.
 C02L004,Germany,Poland,Hai vai,reply,paper,,How thin?
 C02L005,Poland,,Một vai,hop,butter,,I just used it to slice the butter.
 C02L006,France,,Một vai,snap,roller,,All right. I've rolled back to the little tree. How does it look?
-C02L007,Germany,France,Hai vai,reply,splitrule,snap,You've drawn the border through my ruler.
+C02L007,Germany,France,two,reply,splitrule,snap,You've drawn the border through my ruler.
 C02L008,France,,Một vai,snap,splitrule,,"Well, at least we know it's straight."
 C02L009,Germany,,Một vai,reply,splitrule,,The first eleven centimeters belong to me. The last nineteen belong to you.
 C02L010,France,Germany,Hai vai,snap,splitrule,,I've always wanted a summer place on the other side of twelve.
 C02L011,Germany,,Một vai,reply,splitrule,,Fine. Just give me back the bit with my name on it.
-C03L001,UK,,Một vai,nod,tea,,"I don't wish to alarm anyone, but I'm looking at a French bakery."
+C03L001,UK,,establish,nod,tea,,"I don't wish to alarm anyone, but I'm looking at a French bakery."
 C03L002,France,,Một vai,snap,bread,,You're welcome.
 C03L003,UK,,Một vai,nod,tea,,Through my bedroom window. It wasn't there when I closed the curtains.
 C03L004,France,UK,Hai vai,snap,paint,,Ah. The line must have caught on the ferry.
@@ -32,7 +32,7 @@ C03L009,UK,,Một vai,nod,crumbs,,I know the answer.
 C03L010,Germany,,Một vai,reply,phone,,Don't move the ferry. Don't move the bakery. Don't move anything.
 C03L011,Poland,,Một vai,hop,butter,,Does the butter count?
 C03L012,Germany,Poland,Hai vai,reply,paint,slam,Especially the butter!
-C04L001,Japan,,Một vai,reply,scanner,,I had a look at the paint can. Did anybody read the instructions?
+C04L001,Japan,,establish+dip,reply,scanner,,I had a look at the paint can. Did anybody read the instructions?
 C04L002,France,,Một vai,snap,can,,Yes. It said covers the whole world in one coat. Very good value.
 C04L003,Japan,,Một vai,reply,can,,Turn the can around.
 C04L004,France,,Một vai,snap,can,,For use on souvenir maps only.
@@ -43,7 +43,7 @@ C04L008,UK,,Một vai,nod,tea,,Perfect. I'll pop outside and squeeze out a newsp
 C04L009,Japan,,Một vai,reply,warning,,"Bad news. Once it dries, it's permanent."
 C04L010,Germany,,Một vai,reply,clock,,How long until it's dry?
 C04L011,France,,Một vai,snap,clock,,According to the label? About as long as we've been having this conversation.
-C05L001,Poland,,Một vai,hop,water,,I've got a glass of water. Where do you want it?
+C05L001,Poland,,establish,hop,water,,I've got a glass of water. Where do you want it?
 C05L002,Germany,,Một vai,reply,ruler,,One drop. On the very end of the line.
 C05L003,Poland,Germany,Hai vai,hop,drop,splash,Like that?
 C05L004,Germany,,Một vai,reply,paint,,Exactly. The line's gone. Now we can...
@@ -55,7 +55,7 @@ C05L009,UK,,Một vai,nod,tea,,How big is the cup?
 C05L010,Poland,,Một vai,hop,ring,slam,Big enough to give us a new lake.
 C05L011,France,,Một vai,snap,ring,,It's a rather beautiful circle.
 C05L012,Germany,,Một vai,reply,ruler,,Don't even think about tracing it.
-C06L001,Canada,,Một vai,bounce,pencil,,What if you draw the missing bit from memory?
+C06L001,Canada,,establish,bounce,pencil,,What if you draw the missing bit from memory?
 C06L002,Germany,,Một vai,reply,files,,I have maps. Hundreds of maps. I'll just check my filing cabinet.
 C06L003,Germany,Poland,Hai vai,reply,hole,,"Poland, have you seen my filing cabinet?"
 C06L004,Poland,,Một vai,hop,files,,Is that the little gray thing floating in the coffee?
@@ -66,9 +66,9 @@ C06L008,UK,,Một vai,nod,crumbs,,I can confirm that.
 C06L009,Poland,,Một vai,hop,butter,,And a little yellow house with an absolutely terrible kitchen.
 C06L010,Germany,,Một vai,reply,ruler,,That's your house.
 C06L011,Poland,,Một vai,hop,butter,,"Yes. I'd like it back, please."
-C07L001,France,,Một vai,snap,pencil,swish,"Here. A tree, a bench and a bakery. Does that look right?"
+C07L001,France,,medium+push,snap,pencil,swish,"Here. A tree, a bench and a bakery. Does that look right?"
 C07L002,Germany,,Một vai,reply,tree,,Almost. The bench faces the other way.
-C07L003,France,,Một vai,snap,tree,,Are you sure? We sit on it every Thursday.
+C07L003,France,,close,snap,tree,,Are you sure? We sit on it every Thursday.
 C07L004,Germany,,Một vai,reply,bread,,I know. I turn it around before you arrive so you can see the sunrise.
 C07L005,France,Germany,Hai vai,snap,tree,,You do that?
 C07L006,Germany,,Một vai,reply,ruler,,It's a very small bench. It takes about six seconds.
@@ -78,7 +78,7 @@ C07L009,France,,Một vai,snap,tree,,"If I put it where it used to be, it goes r
 C07L010,Germany,France,Hai vai,reply,tree,,It always has.
 C07L011,France,,Một vai,snap,bread,,Then which half do I usually sit on?
 C07L012,Germany,,Một vai,reply,bread,,Whichever half has the bag of croissants.
-C08L001,Japan,,Một vai,reply,clock,,Two minutes left. Has everybody got their own country back?
+C08L001,Japan,,establish,reply,clock,,Two minutes left. Has everybody got their own country back?
 C08L002,Poland,,Một vai,hop,butter,,"My kitchen is back. The butter's in two countries, but that's manageable."
 C08L003,UK,,Một vai,nod,crumbs,,I've returned the bakery. I kept the paper bag for the journey.
 C08L004,France,,Một vai,snap,roller,swish,"The line goes up to the bench, around the tree, and back to Germany."
@@ -87,7 +87,7 @@ C08L006,France,Germany,Hai vai,snap,tree,,Just wide enough for two people to sit
 C08L007,Germany,,Một vai,reply,ruler,,I think I can live with that.
 C08L008,Poland,,Một vai,hop,warning,,What about the sign? Can I take it down now?
 C08L009,France,,Một vai,snap,warning,,Yes. The paint's completely dry.
-C08L010,Poland,Germany,Hai vai,hop,warning,snap,Great. I'll just pull it out of the ground.
-C08L011,Germany,,Một vai,reply,paint,,Poland. Stop pulling.
-C08L012,Poland,,Một vai,hop,paint,,Why?
-C08L013,Germany,,Một vai,reply,globe,zip,You're unzipping the planet.
+C08L010,Poland,Germany,two,hop,warning,snap,Great. I'll just pull it out of the ground.
+C08L011,Germany,,medium,reply,paint,,Poland. Stop pulling.
+C08L012,Poland,,close,hop,paint,,Why?
+C08L013,Germany,,medium,reply,globe,zip,You're unzipping the planet.

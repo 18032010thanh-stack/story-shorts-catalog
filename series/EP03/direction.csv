@@ -1,5 +1,5 @@
 ﻿Mã câu,Vai nói,Vai nghe trong hình,Góc máy,Diễn xuất nền,Đạo cụ,Nhịp nhấn,Lời đọc thử
-C01L001,Mexico,,Một vai,hop,snow,gust,Canada? How do you turn it off?
+C01L001,Mexico,,establish,hop,snow,gust,Canada? How do you turn it off?
 C01L002,Canada,,Một vai,bounce,phone,,Turn what off?
 C01L003,Mexico,,Một vai,hop,shovel,,The sky. It's been dropping little pieces of your country into my breakfast.
 C01L004,Canada,,Một vai,bounce,snow,,You got my snow day! Happy birthday!
@@ -10,7 +10,7 @@ C01L008,Canada,Mexico,Hai vai,bounce,hat,,You're holding it upside down.
 C01L009,Mexico,,Một vai,hop,hat,,Exactly. It's the biggest shovel I own.
 C01L010,Canada,,Một vai,bounce,clock,,Relax. It's only one day. It'll all be gone by tomorrow morning.
 C01L011,Mexico,,Một vai,hop,snow,gust,That's what you said yesterday morning.
-C02L001,Canada,,Một vai,bounce,paper,,Oh dear. I checked the little box that says annual plan.
+C02L001,Canada,,establish+dip,bounce,paper,,Oh dear. I checked the little box that says annual plan.
 C02L002,Mexico,,Một vai,hop,snow,,Once a year would be fine. Read the line underneath it.
 C02L003,Canada,,Một vai,bounce,paper,,Every day. For a year.
 C02L004,Mexico,,Một vai,hop,sun,,You know what? I'll send you my sunshine. You can use it to melt this stuff.
@@ -22,7 +22,7 @@ C02L009,France,,Một vai,snap,phone,,Is it making a noise?
 C02L010,UK,,Một vai,nod,tea,,No. But my shadow is back. I haven't seen the little fellow since May.
 C02L011,France,UK,Hai vai,snap,sun,,"Britain, that's the sun."
 C02L012,UK,,Một vai,nod,tea,,Are you absolutely certain? It's standing exactly where the rain should be.
-C03L001,Japan,,Một vai,reply,rain,splash,My apologies. I believe I have your rain.
+C03L001,Japan,,establish,reply,rain,splash,My apologies. I believe I have your rain.
 C03L002,UK,,Một vai,nod,phone,,Can you describe it?
 C03L003,Japan,,Một vai,reply,umbrella,,It's very fine. It comes in sideways. And every time I put my umbrella away...
 C03L004,Japan,,Một vai,reply,rain,splash,There it is.
@@ -35,7 +35,7 @@ C03L010,Germany,Poland,Hai vai,reply,fog,snap,Poland. You're wearing it.
 C03L011,Poland,,Một vai,hop,fog,,I thought my glasses needed cleaning.
 C03L012,Germany,,Một vai,reply,files,,You don't wear glasses.
 C03L013,Poland,,Một vai,hop,fog,,Then whose glasses have I been cleaning?
-C04L001,USA,,Một vai,power,mic,,"As the only country here with perfectly normal weather, I'd like to offer my assistance."
+C04L001,USA,,establish+pull,power,mic,,"As the only country here with perfectly normal weather, I'd like to offer my assistance."
 C04L002,Canada,USA,Hai vai,bounce,sign,,"America, there's a cloud following you."
 C04L003,USA,,Một vai,power,cloud,,That's a very small cloud. I wouldn't even call it weather.
 C04L004,USA,Canada,Hai vai,power,rain,splash,Ow! Why is the rain warm?
@@ -48,7 +48,7 @@ C04L010,Mexico,,Một vai,hop,shovel,,Could we please fix the snow before we sta
 C04L011,Japan,,Một vai,reply,scanner,,The weather exchange has a help page. It says we can reverse the deliveries.
 C04L012,Mexico,,Một vai,hop,phone,,Great. What's the catch?
 C04L013,Japan,,Một vai,reply,paper,,We have to return each item in its original condition.
-C05L001,UK,,Một vai,nod,sun,,I've got a problem. I used some of the sunshine.
+C05L001,UK,,establish,nod,sun,,I've got a problem. I used some of the sunshine.
 C05L002,Mexico,,Một vai,hop,phone,,How much did you use?
 C05L003,UK,,Một vai,nod,laundry,,Two loads of laundry. A picnic. About eleven minutes of sitting on a wall.
 C05L004,France,,Một vai,snap,sun,,And a whole afternoon telling everyone you thought it was too hot.
@@ -61,7 +61,7 @@ C05L010,Mexico,,Một vai,hop,snow,,My snow is still here. Every single bit of i
 C05L011,Canada,,Một vai,bounce,phone,,That's good. We can start with yours.
 C05L012,Mexico,,Một vai,hop,ice,,Except for the part I turned into a little ice rink.
 C05L013,Canada,,Một vai,bounce,skate,slam,You made a rink?
-C06L001,Mexico,,Một vai,hop,skate,,"My neighbors helped. We put up lights, we made a scoreboard..."
+C06L001,Mexico,,establish,hop,skate,,"My neighbors helped. We put up lights, we made a scoreboard..."
 C06L002,Mexico,,Một vai,hop,hat,,And this is the trophy. I washed it first.
 C06L003,Canada,,Một vai,bounce,skate,,Could you keep it frozen until Saturday? Just asking for a friend.
 C06L004,Mexico,,Một vai,hop,ice,,Canada. The whole point of this call was to get my sunshine back.
@@ -69,23 +69,23 @@ C06L005,Canada,,Một vai,bounce,sign,,My friend understands.
 C06L006,USA,,Một vai,power,clock,,Hang on. You all got packages. Did anybody actually read the labels?
 C06L007,Japan,,Cận vật,reply,scanner,click,Mine says borrowed weather. Please forward when finished.
 C06L008,Germany,,Một vai,reply,paper,,Forward. We don't need to reverse anything. We just need to finish the route.
-C06L009,Poland,,Một vai,hop,jar,,Found the jar!
-C06L010,Germany,Poland,Hai vai,reply,fog,splash,Why did you open it?
-C06L011,Poland,,Một vai,hop,jar,,I had to check it was the right fog.
-C07L001,Germany,,Một vai,reply,clock,,"At noon, everyone passes their weather to its proper owner. One at a time."
+C06L009,Poland,,medium,hop,jar,,Found the jar!
+C06L010,Germany,Poland,two,reply,fog,splash,Why did you open it?
+C06L011,Poland,,medium,hop,jar,,I had to check it was the right fog.
+C07L001,Germany,,establish+dip,reply,clock,,"At noon, everyone passes their weather to its proper owner. One at a time."
 C07L002,Japan,,Một vai,reply,rain,,"Britain, your rain is leaving the station. Please stand behind the yellow line."
 C07L003,UK,,Một vai,nod,umbrella,splash,Ah. There it is. Cold down the back of the neck. Perfect.
 C07L004,UK,,Một vai,nod,sun,,"Mexico, I'm sending your sunshine. I tucked in a photograph of the picnic."
 C07L005,Mexico,,Một vai,hop,sun,,"Oh, that feels good. Wait. My rink!"
 C07L006,Mexico,,Một vai,hop,ice,,"The edges are melting. Canada, how fast can you take the snow?"
-C07L007,Canada,,Một vai,bounce,shovel,,"I've got a truck, two buses and a guy who owes me a favor."
+C07L007,Canada,,medium,bounce,truck_fleet,,"I've got a truck, two buses and a guy who owes me a favor."
 C07L008,Mexico,,Một vai,hop,skate,,And the middle of the rink?
 C07L009,Canada,,Một vai,bounce,sign,,Leave that to my friend.
 C07L010,USA,,Một vai,power,cloud,,"Before you finish, would somebody please collect the tea cloud?"
 C07L011,UK,,Một vai,nod,tea,,I'm afraid that's a two-person job.
 C07L012,USA,,Một vai,power,cloud,,Why?
 C07L013,UK,,Một vai,nod,tea,,One to pour. One to ask if you'd like milk.
-C08L001,Mexico,,Một vai,hop,sun,,"Saturday morning. Sunshine, blue skies, and not a single snowdrift in sight."
+C08L001,Mexico,,establish+pull,hop,sun,,"Saturday morning. Sunshine, blue skies, and not a single snowdrift in sight."
 C08L002,Mexico,,Một vai,hop,hat,,"I have to admit, I miss the rink a little."
 C08L003,Canada,,Một vai,bounce,parcel,,Good thing you kept the trophy. I brought the rest of it back.
 C08L004,Mexico,,Một vai,hop,ice,,How did you get a sheet of ice all the way down here without it melting?
@@ -94,4 +94,4 @@ C08L006,Mexico,,Một vai,hop,skate,,So who's this mysterious friend you kept ta
 C08L007,Canada,,Một vai,bounce,skate,,Me. I haven't been invited to a birthday party in a while.
 C08L008,Mexico,,Một vai,hop,hat,,Well then. Happy extremely late birthday to me. You're on my team.
 C08L009,Germany,,Một vai,reply,fog,,Excuse me. Has anybody seen our referee?
-C08L010,Poland,,Một vai,hop,jar,whistle,I can hear a whistle in the jar.
+C08L010,Poland,,insert,hop,jar,whistle,I can hear a whistle in the jar.

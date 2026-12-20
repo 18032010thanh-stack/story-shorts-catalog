@@ -9,3 +9,5 @@ Deliver one complete preview. Wait for approval before FINAL.
 For a revealed or moving prop, define the keyword, the visible state on both sides of it, and what survives the next cut. Add a boundary check when fixing a recurring failure. Run sparse checks before an approved full render rather than using a full render to diagnose code. Packaging, rules and documentation updates must not trigger a film render.
 
 Track GitHub Actions by exact commit and run ID. Use `bash series/github-run.sh RUN_ID` for a single status check or its `--wait` mode at 90-second intervals. Open the failed job log only if the run fails. Use the workflow summary and artifact links on success.
+
+Private foreground props use distinct owner/model IDs. Shared props preserve one instance and state across cuts. Review the literal cue, object and effect together when changing dialogue. Prefer a small hosted smoke test before a film render and reuse verified two-chapter renders with matching content hashes.

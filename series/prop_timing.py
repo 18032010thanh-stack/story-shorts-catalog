@@ -6,6 +6,12 @@ import re
 CUES = {
     'EP02': {
         'C04L012': ('fish', 'tea', 'fish'),
+        'C05L003': ('sign', None, 'queue_sign'),
+        'C05L004': ('twelve', 'queue', 'queue'),
+        'C05L009': ('hours', 'queue', 'queue'),
+        'C07L008': ('hour', 'queue', 'queue'),
+        'C07L013': ('hours', 'queue', 'queue'),
+        'C08L011': ('off', 'tv', 'tv_off'),
         'C08L001': ('batteries', 'remote', 'battery'),
         'C08L012': ('battery', 'fish', 'fish_battery'),
     },
@@ -15,6 +21,7 @@ CUES = {
         'C06L009': ('jar', None, 'jar'),
         'C06L010': ('open', 'jar', 'jar_open'),
         'C06L011': ('', 'jar_open', 'jar_open'),
+        'C07L007': ('truck', None, 'truck_fleet'),
         'C08L010': ('', 'jar_open', 'jar_open'),
     },
     'EP04': {
@@ -51,6 +58,10 @@ def word_start(row, word):
 
 
 def compile_cue(episode, row):
+    row['episode'] = episode
+    if episode=='EP02' and row['prop']=='queue':
+        row['queue_display'] = {'C05L004':'812','C05L007':'812','C05L009':'6 HOURS',
+                                'C07L008':'5 HOURS','C07L013':'1 HOUR'}.get(row['cue'],'')
     item = CUES.get(episode, {}).get(row['cue'])
     if item is None:
         if episode=='EP04' and row['chapter']==1 and row['prop']=='ruler':
@@ -60,6 +71,8 @@ def compile_cue(episode, row):
     word, before, after = item
     at = word_start(row, word) if word else row['a']
     row['prop_timing'] = [at, before, after]
+    if episode=='EP02' and row['prop']=='queue':
+        row['queue_before'] = {'C05L009':'812','C07L008':'6 HOURS','C07L013':'5 HOURS'}.get(row['cue'],'')
     if episode=='EP04' and row['cue']=='C07L001':
         row['bench_at'] = word_start(row,'bench')
         row['bakery_at'] = word_start(row,'bakery')

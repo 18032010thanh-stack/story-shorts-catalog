@@ -1,0 +1,1 @@
+881dfd8f6e253ab466e31de0dff9ea5103c5d24037346639db25349a3a3bf9cd  kit/runtime/Studio-3.6.1.zip

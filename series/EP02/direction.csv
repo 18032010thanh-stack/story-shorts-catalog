@@ -1,6 +1,6 @@
 ﻿Mã câu,Vai nói,Vai nghe trong hình,Góc máy,Diễn xuất nền,Đạo cụ,Nhịp nhấn,Lời đọc thử
-C01L001,Japan,,Cận vật,reply,remote,click,This should mute the TV.
-C01L002,USA,,Một vai,power,mic,cut,And one more thing I think the entire world needs to hear is...
+C01L001,Japan,,insert,reply,remote,click,This should mute the TV.
+C01L002,USA,,close,power,mic,cut,And one more thing I think the entire world needs to hear is...
 C01L003,Canada,USA,Hai vai,bounce,mute,gasp,That's the first time I've seen him finish a sentence.
 C01L004,Japan,,Một vai,reply,tv,,The TV is still on. Why is the news anchor waving at me?
 C01L005,Canada,USA,Hai vai,bounce,mute,,I'm reading his lips. He wants me to call Japan.
@@ -9,7 +9,7 @@ C01L007,Japan,,Cận vật,reply,remote,click,Sorry! Let me put it back.
 C01L008,USA,,Một vai,power,mic,slam,...AND THAT'S WHY WE NEED A BIGGER MICROPHONE!
 C01L009,Canada,USA,Hai vai,bounce,sign,,I had almost finished my book.
 C01L010,Japan,,Một vai,reply,manual,,The box says universal remote. I think I've been using that word wrong.
-C02L001,USA,,Một vai,power,phone,,"Japan, buddy, I need you to do that again. Just for five minutes."
+C02L001,USA,,establish,power,phone,,"Japan, buddy, I need you to do that again. Just for five minutes."
 C02L002,Japan,,Một vai,reply,remote,,You want me to mute you?
 C02L003,USA,,Một vai,power,clock,,At eleven I have to give a speech at the opening of a library.
 C02L004,Canada,,Một vai,bounce,sign,,He wrote a speech about the importance of silence. It's forty pages.
@@ -20,7 +20,7 @@ C02L008,Canada,,Một vai,bounce,paper,,There's a little squeak coming from unde
 C02L009,Canada,USA,Hai vai,bounce,sign,,"Oh, that's your pen. Are you trying to tell me something?"
 C02L010,Canada,,Một vai,bounce,paper,,Please stop narrating my silence.
 C02L011,Canada,USA,Hai vai,bounce,sign,,Fair enough.
-C03L001,Germany,,Một vai,reply,files,,"Japan, I have an urgent request. I just shredded the wrong document."
+C03L001,Germany,,establish+pull,reply,files,,"Japan, I have an urgent request. I just shredded the wrong document."
 C03L002,Japan,,Một vai,reply,remote,,Is it something I can fix by making you quieter?
 C03L003,Germany,,Một vai,reply,shred,,It was the only copy of my instructions for reassembling the shredder.
 C03L004,Japan,,Cận vật,reply,rewind,click,There's a button marked back. I'll give it one tap.
@@ -34,7 +34,7 @@ C03L011,Poland,Germany,Hai vai,hop,files,snap,Got it! Why were you putting a per
 C03L012,Germany,,Một vai,reply,files,,"Poland, that is a folder."
 C03L013,Poland,Germany,Hai vai,hop,sandwich,,Then why does it say confidential filling?
 C03L014,Germany,,Một vai,reply,paper,,Filing. One L. Please put down the mustard.
-C04L001,UK,,Một vai,nod,tea,,Could you switch me over to the cricket? My TV's only showing the sea.
+C04L001,UK,,establish+dip,nod,tea,,Could you switch me over to the cricket? My TV's only showing the sea.
 C04L002,Japan,,Một vai,reply,remote,,I really should take the batteries out.
 C04L003,UK,,Một vai,nod,tea,,Just channel two. Nothing can possibly go wrong with channel two.
 C04L004,Japan,,Cận vật,reply,channel,click,Two.
@@ -45,12 +45,12 @@ C04L008,France,,Một vai,snap,buoy,,"Well, don't just float there. Give me your
 C04L009,UK,France,Hai vai,nod,tea,,I can't. This is my last dry biscuit.
 C04L010,Japan,,Cận vật,reply,remote,click,I'm switching you back.
 C04L011,UK,,Một vai,nod,tea,,Lovely. The sofa's back. The biscuit's back.
-C04L012,UK,France,Hai vai,nod,fish,splash,France? There's a very small fish in my tea.
+C04L012,UK,France,two,nod,fish,splash,France? There's a very small fish in my tea.
 C04L013,France,UK,Hai vai,snap,fish,,His name is Philippe. He takes two sugars.
 C05L001,Canada,,Một vai,bounce,sign,,"Japan, your timer just went off. I heard the little bell."
 C05L002,Japan,,Một vai,reply,timer,,Good. Is America speaking again?
-C05L003,Canada,USA,Hai vai,bounce,mute,,"No. He's holding up a sign. It says, please check the queue."
-C05L004,Japan,,Một vai,reply,queue,,Oh. There are eight hundred and twelve messages waiting to play.
+C05L003,Canada,USA,two,bounce,queue_sign,,"No. He's holding up a sign. It says, please check the queue."
+C05L004,Japan,,insert,reply,queue,,Oh. There are eight hundred and twelve messages waiting to play.
 C05L005,Germany,,Một vai,reply,paper,,"What did he do, write another speech?"
 C05L006,Canada,USA,Hai vai,bounce,files,,Several. And he appears to have continued taking questions.
 C05L007,Japan,,Một vai,reply,queue,,"When I muted him, the sound didn't disappear. It went into storage."
@@ -60,7 +60,7 @@ C05L010,Canada,,Một vai,bounce,sign,,That sounds about right.
 C05L011,Japan,,Cận vật,reply,fast,click,Maybe if I play it back at double speed...
 C05L012,USA,,Một vai,power,mic,fast,Thank you for that excellent question. I have a question about your question.
 C05L013,Germany,,Một vai,reply,clock,,At this rate the library will close before he gets to the opening.
-C06L001,Mexico,,Một vai,hop,remote,,There's a little red button at the top. Have you tried that one?
+C06L001,Mexico,,establish+pull,hop,remote,,There's a little red button at the top. Have you tried that one?
 C06L002,Japan,,Một vai,reply,remote,,Power? We don't know what it's connected to.
 C06L003,Mexico,,Một vai,hop,sun,,Turn it off for one second. Count to one. Turn it back on.
 C06L004,Japan,,Một vai,reply,remote,,"Mexico, the last time you gave me technical advice I had to buy a new toaster."
@@ -74,7 +74,7 @@ C06L011,Poland,Germany,Hai vai,hop,freeze,,Germany? Why is that folder hanging i
 C06L012,Poland,,Một vai,hop,sandwich,,"More importantly, is anyone going to finish that sandwich?"
 C06L013,Japan,,Cận vật,reply,pause,click,Sorry. Everything should be moving again.
 C06L014,Germany,Poland,Hai vai,reply,files,slam,Poland!
-C07L001,Canada,,Một vai,bounce,sign,,What if we just let him say one word? Then we let somebody else talk.
+C07L001,Canada,,establish,bounce,sign,,What if we just let him say one word? Then we let somebody else talk.
 C07L002,Japan,,Một vai,reply,remote,,There's a little round button with a picture of two arrows.
 C07L003,Canada,,Một vai,bounce,sign,,That's usually for taking turns. We have one at the ice rink.
 C07L004,Japan,,Một vai,reply,queue,,The display says the next person has to agree to listen.
@@ -90,7 +90,7 @@ C07L013,Japan,,Một vai,reply,queue,,We just lost four more hours.
 C07L014,Mexico,,Một vai,hop,clock,,Give me the last one. I can take it.
 C07L015,USA,,Một vai,power,mic,,Sorry.
 C07L016,Mexico,USA,Hai vai,hop,sign,,You know what? That actually sounded like you.
-C08L001,Japan,,Một vai,reply,battery,,The queue is empty. Nobody touch anything. I'm taking the batteries out.
+C08L001,Japan,,medium,reply,battery,,The queue is empty. Nobody touch anything. I'm taking the batteries out.
 C08L002,USA,,Một vai,power,mic,,Hang on. I owe Canada an apology. I didn't realize how often I interrupt.
 C08L003,Canada,USA,Hai vai,bounce,sign,,"Well, I was going to say..."
 C08L004,USA,,Một vai,power,mic,,"And the thing about interrupting is, sometimes you feel like you're helping."
@@ -100,5 +100,5 @@ C08L007,USA,,Một vai,power,mic,,"Anyway, I've made a short list of the things 
 C08L008,Canada,USA,Hai vai,bounce,sign,,Could I borrow your microphone for just a second?
 C08L009,USA,,Một vai,power,mic,,Oh. Sure.
 C08L010,Canada,,Một vai,bounce,mic,,I finally got a word in.
-C08L011,Japan,,Một vai,reply,tv,,That's strange. The TV just turned itself off.
-C08L012,UK,,Một vai,nod,fish,,Philippe. Spit out the battery.
+C08L011,Japan,,insert,reply,tv_off,,That's strange. The TV just turned itself off.
+C08L012,UK,,insert,nod,fish,,Philippe. Spit out the battery.

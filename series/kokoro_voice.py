@@ -31,7 +31,9 @@ def cues():
             expected.append((episode, f"C{chapter:02}L{line_in_chapter[chapter]:03}", row['text']))
     actual = [(r['Tập'], r['Câu'], r['Lời hiện chữ']) for r in table]
     assert len(actual) == len(expected) == 291
-    assert [(ep, cue) for ep, cue, _ in actual] == [(ep, cue) for ep, cue, _ in expected]
+    for entry, script in zip(actual, expected, strict=True):
+        if entry != script:
+            raise ValueError(f'{entry[0]} {entry[1]}: align takes.csv with script and review its cues')
     assert all(text.strip() and not re.search(r'[\[\]]', text) for _, _, text in actual)
     return actual
 

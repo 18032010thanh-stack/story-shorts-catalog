@@ -1,9 +1,21 @@
 from world import *
 from art340 import draw_model
 from story import LIB
+from prop_registry import PALLETTES, asset
 box=m.boxy;dot=m.dot;label=m.label;shape=m.shape2
 gold='ffcb43';cyan='2fefde';red='fa4756';navy='203157';paper='fffae6'
 def prop(k,t,p,r):
+    if k=='truck_fleet':
+        push(-102,-24,.72)
+        prop('truck',t,p,r)
+        end()
+        for i,(x,y) in enumerate(((49,16),(147,59))):
+            push(x,y,.53)
+            box(-108,-70,104,59,20,('ffcb43','c5464f')[i],8)
+            for xw in (-61,-14,33,78):box(xw-14,-54,xw+15,-10,4,'a5f4ff')
+            for wheel in (-65,60):dot(wheel,66,24,navy)
+            end()
+        return
     if k in LIB:
         if k in ('manual','files','paper','card'):
             if k=='files':box(-126,-102,115,145,9,gold)
@@ -16,7 +28,14 @@ def prop(k,t,p,r):
                 line((-80,-59),(82,89),red,11);line((82,-59),(-80,89),red,11)
             end();return
         if k in ('clock','timer'):
-            dot(0,0,122,navy);dot(0,0,108,paper)
+            shape_id, bezel, _ = PALLETTES[r['cast'][0]]
+            if k=='clock' and shape_id<22:
+                box(-127,-119,127,119,shape_id,bezel,8)
+            else:
+                dot(0,0,122,bezel)
+                if k=='clock' and shape_id>=31:
+                    for foot in (-84,84):box(foot-18,75,foot+18,134,10,bezel)
+            dot(0,0,108,paper)
             for j in range(12):
                 push(0,0,1,j*30);line((0,-96),(0,-83),navy,7);end()
             push(0,0,1,p*360);line((0,0),(0,-74),red,8);end()
@@ -25,7 +44,12 @@ def prop(k,t,p,r):
                 box(-75,68,75,124,10,navy);label('05 MIN' if r['chapter']==2 else '00:00',0,105,28)
             return
         if k=='phone':
-            box(-72,-127,72,134,19,navy,7);rec(-58,-106,58,95,10,'087ac2')
+            corner, screen, trim = PALLETTES[asset(r.get('episode','DEMO'),r,k)['owner']]
+            half_width = 58 + corner//3
+            box(-half_width,-127,half_width,134,corner,navy,7)
+            rec(14-half_width,-106,half_width-14,95,min(20,corner),screen)
+            if corner%2:rec(-32,-122,32,-116,2,trim)
+            else:box(-half_width-13,-75,-half_width,-33,5,trim)
             dot(0,2,38,cyan);line((-17,6),(10,28),navy,12)
             line((-20,-6),(-17,7),navy,14);line((10,27),(21,18),navy,14)
             label('CALL',0,-58,24);disk(0,114,9,W)
@@ -59,16 +83,31 @@ def prop(k,t,p,r):
     elif k=='mute':
         dot(0,0,134,red,8);shape([(-84,-33),(-55,-33),(-6,-75),(-6,75),(-55,33),(-84,33)],W)
         for j in [-1,1]:line((27,-32*j),(83,32*j),W,17)
-    elif k in ('tv','queue','sign'):
-        if k=='sign':box(-12,40,12,165,4,'bf803f')
+    elif k in ('tv','tv_off','queue','sign','queue_sign'):
+        if k in ('sign','queue_sign'):
+            owner=asset(r.get('episode','DEMO'),r,k)['owner']
+            corner,color,_=PALLETTES[owner]
+            box(-12,40,12,165,4,'bf803f')
+            box(-163,-104,163,94,corner,color,8)
+            rec(-147,-90,147,78,max(4,corner-8),paper)
+            if k=='queue_sign':
+                label('CHECK THE',0,-24,38,navy);label('QUEUE',0,28,51,navy)
+            else:
+                label(('MY TURN?' if r['chapter']>5 else 'SHHH...') if 'friend' not in r['text'] else 'SATURDAY?',0,8,38,K)
+            return
         else:
             box(-19,55,19,129,5,navy);box(-90,115,90,128,6,navy)
         box(-163,-104,163,94,19,navy,7);rec(-147,-90,147,78,9,paper if k=='sign' else '0d759e')
+        if k=='tv_off':
+            rec(-147,-90,147,78,9,'182333')
+            return
         if k=='tv':
             for j in range(6):rec(-138+46*j,-80,-92+46*j,65,1,[gold,cyan,red,'5def8e','5a49ea','ee83e0'][j])
             box(-80,-32,80,27,5,navy);label('LIVE',0,13,32)
         elif k=='queue':
-            label('PLAYBACK',0,-36,29,cyan);label('812' if r['chapter']==5 else 'REPLAY',0,30,50)
+            label('PLAYBACK',0,-36,29,cyan);state=r.get('prop_timing')
+            value=r.get('queue_before','') if state and t<state[0] else r.get('queue_display','')
+            label(value,0,30,50)
         else:
             label(('MY TURN?' if r['chapter']>5 else 'SHHH...') if 'friend' not in r['text'] else 'SATURDAY?',0,8,38,K)
     elif k=='battery':

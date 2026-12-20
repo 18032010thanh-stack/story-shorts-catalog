@@ -13,3 +13,7 @@
 - Mỗi đạo cụ có cú lộ hoặc thay đổi trạng thái cần từ khóa, trạng thái trước và sau, và quyết định giữ hay bỏ qua lần cắt. Kiểm tra hiệu ứng âm thanh ở cùng mốc.
 - Chạy một lượt kiểm tra code, sau đó thử đúng các khung quanh từ khóa và lần cắt cần kiểm. Khi lỗi đã lộ trong code hoặc log, sửa tại nguồn.
 - Theo dõi một run GitHub theo đúng commit. Ưu tiên summary và log của bước thất bại. Tách phát hành thư viện khỏi dựng phim.
+
+## Phân biệt đạo cụ
+
+Đồ riêng của các vai khác nhau có mẫu phù hợp chủ sở hữu. Đồ dùng chung giữ nguyên mã vật và trạng thái khi đổi người cầm. Cập nhật lời, cảnh, âm thanh, vật và chủ sở hữu cùng ID. Soát code và hai phía điểm nối trước khi render.

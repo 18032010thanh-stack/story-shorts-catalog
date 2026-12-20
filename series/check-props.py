@@ -13,6 +13,8 @@ from story import parse
 BOUNDARIES = {
     'EP02': [
         ('C04L012', 'fish', 'tea', 'fish'),
+        ('C05L003', 'sign', None, 'queue_sign'),
+        ('C08L011', 'off', 'tv', 'tv_off'),
         ('C08L001', 'batteries', 'remote', 'battery'),
         ('C08L012', 'battery', 'fish', 'fish_battery'),
     ],
@@ -22,6 +24,7 @@ BOUNDARIES = {
         ('C06L009', 'jar', None, 'jar'),
         ('C06L010', 'open', 'jar', 'jar_open'),
         ('C06L011', '', 'jar_open', 'jar_open'),
+        ('C07L007', 'truck', None, 'truck_fleet'),
         ('C08L010', '', 'jar_open', 'jar_open'),
     ],
     'EP04': [

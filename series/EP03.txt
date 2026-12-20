@@ -85,7 +85,7 @@ B umbrella splash | [relieved] Ah. There it is. Cold down the back of the neck. 
 B sun | Mexico, I'm sending your sunshine. I tucked in a photograph of the picnic.
 M sun | Oh, that feels good. Wait. My rink!
 M ice | The edges are melting. Canada, how fast can you take the snow?
-C shovel | I've got a truck, two buses and a guy who owes me a favor.
+C truck_fleet | I've got a truck, two buses and a guy who owes me a favor.
 M skate | And the middle of the rink?
 C sign | Leave that to my friend.
 U cloud | Before you finish, would somebody please collect the tea cloud?

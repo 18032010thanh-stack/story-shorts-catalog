@@ -6,6 +6,7 @@ from objects import prop,navy
 from speech_motion import speech_pose, startled
 from camera_plan import layout, dip_opacity
 from prop_timing import active_prop, zip_visible
+from prop_registry import stage_anchor
 ep=book['project']['name']
 part=int(sys.argv[1])
 events=book['rows']
@@ -24,10 +25,11 @@ def draw(frame,level,width):
     origin=HOME[lead]
     k=dict(U=31,C=24,M=43,G=86,B=97,J=76,P=78,F=75,D=119,X=29)[lead]
     radius=232 if n%4 else 260
-    if duo:
-        other=cast[1]
-        origin=tuple((x+y)/2 for x,y in zip(origin,HOME[other]))
-        h,v=xy(HOME[lead],HOME[other],1)
+    anchor=stage_anchor(ep,row)
+    if duo or anchor:
+        loc_a,loc_b=(HOME[c] for c in anchor[0]) if anchor else (origin,HOME[cast[1]])
+        origin=tuple((x+y)/2 for x,y in zip(loc_a,loc_b))
+        h,v=xy(loc_a,loc_b,1)
         k=min(99,563/max(1,abs(h)),414/max(1,abs(v)),492/max(1,hypot(h,v)))
         radius=169
     side=1 if (n//3+row['chapter'])%2 else -1
@@ -38,6 +40,12 @@ def draw(frame,level,width):
     if reaction:cx=0;cy=-38;radius=283
     # Stage the prop first so camera movement reveals a stationary object.
     ox=cx+side*(480 if duo else 383);oy=-54+16*sin(4*t)
+    if anchor:
+        country,lon,lat=anchor[1]
+        ox,oy=xy((HOME[country][0]+lon,HOME[country][1]+lat),origin,k)
+    elif obj=='queue_sign':
+        px,py=xy(HOME['U'],origin,k)
+        ox,oy=px+side*245,py-20
     draw_cast=cast
     z=1.;shake=angle=0.
     if 'camera' in row:
@@ -98,7 +106,7 @@ def draw(frame,level,width):
         amp=book['volume'][frame] if speaker and a<=t<b else 0
         actor(c,tt,(x,y,r),motion,look,face,amp,.84 if speaker else .71,minimal=c in 'UC' or (c=='M' and obj=='hat' and not reaction))
     close=not duo and cue=='click' and t>b-.18
-    scale=1.31 if duo else 1.59
+    scale=1.31 if duo or anchor else 1.59
     push(ox,oy-22,scale*(.86+.14*zoom(p,0,.1))*(1.19 if close else 1),3*sin(t*3))
     if obj is not None and (managed or not reaction):
         prop(obj,t,p,row)

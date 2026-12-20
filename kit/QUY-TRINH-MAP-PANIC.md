@@ -46,3 +46,9 @@ Demo [The World Put Tuesday in a Parcel](../series/demo/EP05.txt) chạy bằng 
 5. Cập nhật thư viện, quy tắc hoặc tài liệu qua workflow bảo trì riêng. Chỉ đổi series/start khi cần một preview phim mới. FINAL luôn đợi duyệt.
 
 [Phiên bản bảo trì 3.6.1](UPDATE-3.6.1.md)
+
+## Luật từ 3.6.2
+
+Chỉ dùng lại cùng mẫu khi vật là đồ dùng chung hoặc được chuyền tay trong kịch bản. Đồ riêng cần mã vật, người sở hữu và biến thể nhận ra bằng dáng. Đồ nền có thể dùng lại. Các trạng thái quan trọng có mốc lộ và giữ qua cảnh cắt. Khi đổi lời, cập nhật cả takes.csv và kịch bản, kiểm lại đạo cụ, hiệu ứng và góc máy của cue đó.
+
+Lượt dựng lại dùng bản phối và mốc đã ghim, chia theo khối hai chương và dùng lại khối có cùng checksum. Các bước nặng chạy trên GitHub Actions công khai. Kiểm tra code và các khung quanh điểm cắt trước, rồi chờ workflow theo đúng run ID. Đọc [ghi chú 3.6.2](UPDATE-3.6.2.md) để biết quy tắc và giới hạn.

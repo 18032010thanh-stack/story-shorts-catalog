@@ -54,7 +54,7 @@ FB fish | His name is Philippe. He takes two sugars.
 ## The queue
 C sign | Japan, your timer just went off. I heard the little bell.
 J timer | Good. Is America speaking again?
-CU mute | No. He's holding up a sign. It says, please check the queue.
+CU queue_sign | No. He's holding up a sign. It says, please check the queue.
 J queue | [nervous] Oh. There are eight hundred and twelve messages waiting to play.
 G paper | What did he do, write another speech?
 CU files | Several. And he appears to have continued taking questions.
@@ -108,5 +108,5 @@ U mic | Anyway, I've made a short list of the things I'm going to do differently
 CU sign | Could I borrow your microphone for just a second?
 U mic | Oh. Sure.
 C mic | [quietly] I finally got a word in.
-J tv | That's strange. The TV just turned itself off.
+J tv_off | That's strange. The TV just turned itself off.
 B fish | [whispers] Philippe. Spit out the battery.

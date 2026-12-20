@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340,director340,motion350}.py studio/
-          cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion,prop_timing}.py series/EP0?.txt studio/
+          cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion,prop_timing,prop_registry}.py series/EP0?.txt studio/
           cp unpacked/Film/{camera_plan,export_preview}.py studio/
           mkdir -p checks build
           sudo apt-get update -qq
