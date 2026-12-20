@@ -4,6 +4,7 @@ import cinema as cam
 from cast340 import CAST,performance
 from objects import prop,navy
 from speech_motion import speech_pose, startled
+from camera_plan import layout
 ep=book['project']['name']
 part=int(sys.argv[1])
 events=book['rows']
@@ -29,8 +30,21 @@ def draw(frame,level,width):
     cx=side*(272 if duo else 318);cy=-23 if duo else -63
     if obj in ('hat','splitrule','tree','globe','warning','water'):reaction=False
     if reaction:cx=0;cy=-38;radius=283
+    # Stage the prop first so camera movement reveals a stationary object.
+    ox=cx+side*(480 if duo else 383);oy=-54+16*sin(4*t)
+    draw_cast=cast
     z=1.;shake=angle=0.
-    if cue in ('gasp','slam','snap','splash'):
+    if 'camera' in row:
+        mode, move = row['camera']
+        reaction = mode == 'close'
+        if mode == 'insert':
+            draw_cast = ''
+        track = layout(row, cx, cy, ox, -54, side)
+        _,cx,cy,z = cam.shot_at([track],max(a,t))
+        if move == 'shock':
+            impact,shake,angle = lens(t,[(a+.18,'shock')],level)
+            z *= impact
+    elif cue in ('gasp','slam','snap','splash'):
         z,shake,angle=lens(t,[(a+.1,'shock' if cue!='snap' else 'snap')],3)
         shake+=29*sin(58*(t-a))*exp(-4*max(0,t-a)) if t>=a else 0
     elif cue=='rewind':angle=2.7*sin(9*t);shake=14*sin(35*t)
@@ -40,12 +54,11 @@ def draw(frame,level,width):
     if ep in ('EP03','EP04'):
         from atmosphere import background
         background(ep,row,t,p,cx,cy,origin,k)
-    ox=cx+side*(480 if duo else 383);oy=-54+16*sin(4*t)
     poses={}
     if ep=='EP02' and obj=='sea':
         for j in range(11):disk(52*j-259,30+sin(t*6+j)*15,51,'b132dbff')
     m.caller=cast[-1];m.tall=False;m.reaction=n%5;m.length=b-a
-    for c in reversed(cast):
+    for c in reversed(draw_cast):
         speaker=c==lead
         x,y=xy(HOME[c],origin,k)
         look=xy(HOME[cast[1] if speaker else lead],HOME[c],k) if duo else (ox-x,oy-y)

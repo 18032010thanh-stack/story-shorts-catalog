@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from story import parse
+from camera_plan import apply_plan
 
 DURATION = 180
 FPS = 30
@@ -21,6 +22,8 @@ def prepare(source):
         row.update(a=cursor, b=cursor + length - .38,
                    first=(index == 0 or row['chapter'] != rows[index-1]['chapter']))
         cursor += length
+    plan = json.loads(Path(source).with_name("camera.json").read_text())
+    apply_plan(rows, plan)
     return story
 
 

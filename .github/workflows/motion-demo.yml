@@ -39,7 +39,7 @@ jobs:
           (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340}.py studio/
-          cp series/{story,objects,speech_motion,draw}.py series/demo/{score.py,EP05.txt} studio/
+          cp series/{story,objects,speech_motion,camera_plan,draw}.py series/demo/{score.py,EP05.txt,camera.json} studio/
           mkdir -p checks build demo
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core
@@ -51,6 +51,7 @@ jobs:
           test "$(ffprobe -v error -show_entries format=duration -of csv=p=0 ../demo/Map-Panic-Club-demo.mp4)" = 180.000000
           test "$(ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 ../demo/Map-Panic-Club-demo.mp4)" = ""
           cp Map-Panic-Club-demo.en.srt ../demo/
+          cp ../checks/part0.jpg ../demo/storyboard.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: Map-Panic-Club-3-minute-demo
