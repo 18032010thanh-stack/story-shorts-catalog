@@ -4,10 +4,13 @@ import cinema as cam
 from cast340 import CAST,performance
 from objects import prop,navy
 from speech_motion import speech_pose, startled
-from camera_plan import layout
+from camera_plan import layout, dip_opacity
 ep=book['project']['name']
 part=int(sys.argv[1])
 events=book['rows']
+width=int(os.environ.get('STUDIO_WIDTH','960'))
+assert width in (960,1920)
+
 def draw(frame,level,width):
     t=frame/30
     i=max(0,bisect_right(starts,t+.00001)-1)
@@ -39,10 +42,17 @@ def draw(frame,level,width):
         reaction = mode == 'close'
         if mode == 'insert':
             draw_cast = ''
-        track = layout(row, cx, cy, ox, -54, side)
+        listener = xy(HOME[cast[1]], origin, k) if mode == 'reaction' else None
+        if mode == 'reaction':
+            draw_cast = cast[1:]
+            reaction = True
+        if mode == 'establish':
+            radius *= .87
+        track = layout(row, cx, cy, ox, -54, side, listener)
         _,cx,cy,z = cam.shot_at([track],max(a,t))
-        if move == 'shock':
-            impact,shake,angle = lens(t,[(a+.18,'shock')],level)
+        if move == 'shock' or move is None and cue in {'gasp','slam','snap','splash'}:
+            effect = 'snap' if cue == 'snap' else 'shock'
+            impact,shake,angle = lens(t,[(a+.18,effect)],level)
             z *= impact
     elif cue in ('gasp','slam','snap','splash'):
         z,shake,angle=lens(t,[(a+.1,'shock' if cue!='snap' else 'snap')],3)
@@ -107,8 +117,14 @@ def draw(frame,level,width):
         m.label(title,54+len(title)*11.5,80,30,'fff09a')
     if cue=='rewind':
         for q in range(3):rec(0,(t*640+q*387)%1080,1920,(t*640+q*387)%1080+11,0,'40ffffff')
+    next_row=events[i+1] if i+1<len(events) else None
+    incoming = row.get('camera',[None,None])[1]=='dip' and i>0
+    outgoing = next_row is not None and next_row.get('camera',[None,None])[1]=='dip'
+    opacity = dip_opacity(t,a,next_row['a'] if next_row else b,incoming,outgoing)
+    if opacity:
+        rec(0,0,1920,1080,0,f'{opacity:02x}07101c')
     assert m.g.getSaveCount()==1
     return shot.makeImageSnapshot()
 cam.draw=draw
 marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
-cam.movie('part'+str(part),0,book['frames'],960,3,marks)
+cam.movie('part'+str(part),0,book['frames'],width,3,marks)

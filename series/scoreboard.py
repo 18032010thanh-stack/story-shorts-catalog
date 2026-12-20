@@ -1,9 +1,12 @@
 """Score the current part from current Kokoro WAVs. No subtitles in the picture pass."""
 from story import *
+from camera_plan import assign_cue_ids, read_plan
 import numpy as np,soundfile as sf
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
 ep,part=sys.argv[1:3];part=int(part)
 data=parse(ep+'.txt')
+assign_cue_ids(data['rows'])
+read_plan(Path('../series') / ep / 'direction.csv', data['rows'])
 rate=24000
 rows=[];aud=[];pos=0
 def silence(d):

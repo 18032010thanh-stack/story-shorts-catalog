@@ -24,7 +24,11 @@ jobs:
           set -euo pipefail
           test "${{ github.event.repository.private }}" = false
           echo "RUNNER_ENVIRONMENT=${{ runner.environment }}" >> "$GITHUB_ENV"
-          test "$(head -n 1 series/start)" = kokoro-preview
+          case "$(head -n 1 series/start)" in
+            kokoro-preview) echo STUDIO_WIDTH=960 >> "$GITHUB_ENV" ;;
+            kokoro-preview-1080) echo STUDIO_WIDTH=1920 >> "$GITHUB_ENV" ;;
+            *) exit 1 ;;
+          esac
           bash series/check-preview.sh
       - uses: actions/download-artifact@v4
         with:
@@ -42,7 +46,8 @@ jobs:
           (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340,director340,motion350}.py studio/
-          cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion,camera_plan}.py series/EP0?.txt studio/
+          cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion}.py series/EP0?.txt studio/
+          cp kit/camera_plan.py studio/
           mkdir -p checks build
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core espeak-ng

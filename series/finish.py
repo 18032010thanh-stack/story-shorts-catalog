@@ -2,6 +2,7 @@
 import os,sys,subprocess as sp,json,wave,math,re
 from pathlib import Path
 from dialogue import STYLE,export_srt
+from export_preview import export_preview
 PARTS = ('EP02', 'EP03', 'EP04')
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
 out=Path('delivery');out.mkdir(exist_ok=True)
@@ -33,7 +34,7 @@ def ff(*args):
 ff('-f','concat','-safe','0','-i','playlist.txt','-i','mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af',
    f'apad=pad_dur=0.5,loudnorm=I=-16:TP=-1.6:LRA=9,aresample=48000,atrim=end_sample={total*1600},asetpts=N/SR/TB',
    '-ar','48000','-c:a','aac','-b:a','192k','clean.mp4')
-# The picture is locked. Build both caption formats from the same v4 timestamps.
+# The picture is locked. Build both caption formats from the same Kokoro WAV timing.
 caps=[]
 for i,(offset,r) in enumerate(lines):
     stop=offset+r['b']
@@ -67,9 +68,6 @@ for a,b,c,words in caps:
     ass.append(f'Dialogue: 0,{stamp(a)},{stamp(b)},Talk,,0,0,0,,{effect}{words}')
 Path('dialogue.ass').write_text('\n'.join(ass)+'\n')
 dest=out/'Map-Panic-Club-Kokoro-PREVIEW.mp4'
-ff('-i','clean.mp4','-vf','ass=dialogue.ass','-c:v','libx264','-preset','veryfast','-crf','17','-c:a','copy','-movflags','+faststart',dest)
-v,a=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',dest]))['streams']
-assert int(v['nb_frames'])==total and abs(float(a['duration'])-total/30)<.04 and abs(float(v['duration'])-total/30)<.04
-ff('-i',dest,'-f','null','-')
+export_preview(Path('clean.mp4'),dest,int(os.environ.get('STUDIO_WIDTH','960')),total,True,'ass=dialogue.ass')
 print('OK',total,'frames',len(lines),'cues',len(caps),'captions',round(total/30,2),'seconds')
 (out/'chapters.txt').write_text('\n'.join(f'{int(max(0,t))//60:02}:{int(max(0,t))%60:02} {title}' for t,title in chapters)+'\n')

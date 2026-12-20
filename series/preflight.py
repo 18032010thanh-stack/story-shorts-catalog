@@ -2,6 +2,7 @@ from pathlib import Path
 import ast,sys
 from story import parse,LIB
 from catalog import ART as registry
+from camera_plan import assign_cue_ids, read_plan
 src=Path(__file__).parent
 for f in src.glob('*.py'):compile(f.read_text(),str(f),'exec')
 episode=sys.argv[1]
@@ -21,3 +22,6 @@ rows=list(csv.reader((src/episode/'direction.csv').open(encoding='utf-8-sig')))
 assert len(rows)==len(book['rows'])+1
 assert all(q[-1]==r['text'] for q,r in zip(rows[1:],book['rows']))
 assert (src/episode/'Script.md').read_text().count('## ')==len(book['chapters'])
+
+assign_cue_ids(book["rows"])
+read_plan(src / episode / "direction.csv", book["rows"])
