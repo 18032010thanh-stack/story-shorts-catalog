@@ -1,137 +1,33 @@
-name: Map Panic Club • Studio 3.5.0 • Draft only
+name: Countryballs Studio 3.5.0 • One long episode
 on:
   push:
     branches: [production/ep02-04]
-    paths: [series/selected, series/retry]
+    paths: [series/start]
 permissions:
   contents: read
   actions: read
 concurrency:
-  group: map-panic-series-drafts
+  group: map-panic-one-long-episode
   cancel-in-progress: false
-env:
-  PYTHONDONTWRITEBYTECODE: '1'
 jobs:
-  check:
+  production:
     runs-on: ubuntu-24.04
-    outputs:
-      episode: ${{ steps.test.outputs.episode }}
+    timeout-minutes: 90
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Validate code and story before render
-        id: test
+      - name: Check all three scripts and code
         run: |
           set -euo pipefail
           test "${{ github.event.repository.private }}" = false
-          episode=$(cat series/selected)
-          PYTHONPATH=kit python3 series/preflight.py "$episode"
+          export PYTHONPATH=kit
+          for part in EP02 EP03 EP04; do python3 series/preflight.py "$part"; done
           python3 series/review_code.py
-          echo "episode=$episode" >> "$GITHUB_OUTPUT"
-  draw:
-    needs: check
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0,1,2,3]
-    env:
-      EP: ${{ needs.check.outputs.episode }}
-      PART: ${{ matrix.part }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50634967587
-          name: Countryballs-Studio-3.5.0
-          path: unpacked
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Set up public Studio and temporary English voices
-        run: |
-          set -euo pipefail
-          test "$(cat unpacked/VERSION)" = 3.5.0
-          (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
-          cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
-          cp unpacked/NightDesk/{art340,catalog,cast340,director340,motion350}.py studio/
-          cp series/*.py series/$EP.txt studio/
-          mkdir -p checks build
-          python -m pip install -q -r studio/requirements.txt kokoro-onnx==0.6.1 &
-          pid=$!
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core espeak-ng
-          wait "$pid"
-          for f in kokoro-v1.0.int8.onnx voices-v1.0.bin; do
-            curl -fLsS --retry 3 "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f" -o "$f"
-          done
-      - name: Generate draft sound and timing
+      - name: Check v4 availability and quota without generating audio
         env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
-        run: cd studio && python -u scoreboard.py "$EP" "$PART"
-      - name: Test staging then draw two chapters
-        env:
-          RUNNER_ENVIRONMENT: ${{ runner.environment }}
-        run: cd studio && python -u draw.py "$PART"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: storyboard-${{ matrix.part }}
-          path: |
-            checks/
-            build/
-          retention-days: 3
-          compression-level: 0
-  review:
-    needs: [check, draw]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
-          pattern: storyboard-*
-          merge-multiple: true
-      - name: Check timing, subtitles and full MP4 decode
-        env:
-          RUNNER_ENVIRONMENT: ${{ runner.environment }}
-          EP: ${{ needs.check.outputs.episode }}
-        run: |
-          if ! command -v ffmpeg; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
-          cp series/$EP.txt .
-          PYTHONPATH=kit:. python3 series/join.py "$EP"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ needs.check.outputs.episode }}-ANIMATIC
-          path: |
-            review/
-            checks/
-          retention-days: 60
-          compression-level: 0
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ needs.check.outputs.episode }}-QA
-          path: checks/
-          retention-days: 30
-
-      - name: Check loudness and prepare listening samples
-        env:
-          RUNNER_ENVIRONMENT: ${{ runner.environment }}
-        run: |
-          mkdir source
-          ln -s ../review source/review
-          ln -s ../checks source/checks
-          python3 series/listen.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ needs.check.outputs.episode }}-sound-check
-          path: listen/
-          retention-days: 7
+        run: PYTHONPATH=kit python3 series/eleven.py
