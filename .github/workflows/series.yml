@@ -24,11 +24,8 @@ jobs:
           set -euo pipefail
           test "${{ github.event.repository.private }}" = false
           echo "RUNNER_ENVIRONMENT=${{ runner.environment }}" >> "$GITHUB_ENV"
-          test "$(cat series/start)" = kokoro-preview
-          export PYTHONPATH=kit
-          for part in EP02 EP03 EP04; do python3 series/preflight.py "$part"; done
-          python3 series/review_code.py
-          python3 series/kokoro_voice.py --check
+          test "$(head -n 1 series/start)" = kokoro-preview
+          bash series/check-preview.sh
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -70,7 +67,14 @@ jobs:
           set -euo pipefail
           for part in EP02 EP03 EP04; do bash series/picture.sh "$part"; done
       - name: Assemble film, add subtitles and verify playback
-        run: PYTHONPATH=kit:. python -u series/finish.py
+        run: |
+          set -euo pipefail
+          PYTHONPATH=kit:. python -u series/finish.py | tee preview-result.txt
+          {
+            echo '### Map Panic Club preview'
+            tail -n 1 preview-result.txt
+            echo 'Tải MP4 và SRT trong artifact Map-Panic-Club-Kokoro-PREVIEW.'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: Map-Panic-Club-Kokoro-PREVIEW

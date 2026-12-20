@@ -9,3 +9,5 @@ Mỗi tập tối thiểu **8 phút**. Nếu các câu chuyện ngắn đã duy�
 **Bàn giao.** Kiểm tra tự động thứ tự, thời lượng, âm thanh, phụ đề và khả năng phát. Giao một preview đầy đủ, chỉ chờ duyệt trước FINAL 1080p. Không tạo Shorts hoặc đăng kênh. Nếu bị chặn bởi chi phí hay lỗi dịch vụ, nêu đúng điều cần giải quyết. Khi máy chạy, làm phần tiếp theo đã duyệt và hạn chế kiểm tra GitHub.
 
 [Workflow công khai](../.github/workflows/series.yml) · [Tài liệu gốc lưu trong lịch sử](https://github.com/18032010thanh-stack/story-shorts-catalog/tree/a3f8eab18c13629364c55f936692c03c51b5ed8e/production)
+
+[Hướng dẫn sửa, chạy và xử lý lỗi Map Panic Club](../kit/QUY-TRINH-MAP-PANIC.md)
