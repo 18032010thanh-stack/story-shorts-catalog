@@ -30,14 +30,13 @@ jobs:
           python3 series/review_code.py
           echo "episode=$episode" >> "$GITHUB_OUTPUT"
   draw:
-    if: "!contains(github.event.head_commit.message, '[join-ep02]')"
     needs: check
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
-        part: [0,1,2,3]
+        part: ${{ fromJSON(contains(github.event.head_commit.message, '[finish04]') && '[3]' || '[0,1,2,3]') }}
     env:
       EP: ${{ needs.check.outputs.episode }}
       PART: ${{ matrix.part }}
@@ -88,7 +87,6 @@ jobs:
           retention-days: 3
           compression-level: 0
   review:
-    if: always() && needs.check.result == 'success' && (needs.draw.result == 'success' || (needs.draw.result == 'skipped' && needs.check.outputs.episode == 'EP02' && contains(github.event.head_commit.message, '[join-ep02]')))
     needs: [check, draw]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -99,7 +97,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ needs.draw.result == 'skipped' && '50638431566' || github.run_id }}
+          run-id: ${{ github.run_id }}
+          pattern: storyboard-*
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        if: needs.check.outputs.episode == 'EP04' && contains(github.event.head_commit.message, '[finish04]')
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50639630016
           pattern: storyboard-*
           merge-multiple: true
       - name: Check timing, subtitles and full MP4 decode

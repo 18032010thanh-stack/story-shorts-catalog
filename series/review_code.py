@@ -12,3 +12,10 @@ for name in ['objects','atmosphere','paint']:
         a,b=limits[key];cnt+=1
         assert a<=len(call.args)<=b,(file,call.lineno,key,len(call.args))
     print(file,cnt,'draw calls checked')
+import symtable
+for f in folder.glob('*.py'):
+    root=symtable.symtable(f.read_text(),str(f),'exec')
+    for block in root.get_children():
+        for name in ('navy','gold','red','cyan','paper','box','dot','shape','label'):
+            if name in block.get_identifiers() and block.lookup(name).is_global():
+                assert name in root.get_identifiers(),(f,name)

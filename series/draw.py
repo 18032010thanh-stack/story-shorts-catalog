@@ -2,7 +2,7 @@ from math import hypot
 from cinema import *
 import cinema as cam
 from cast340 import CAST,performance
-from objects import prop
+from objects import prop,navy
 from director340 import Monitor,review
 from motion350 import suggestions
 from story import parse
@@ -67,7 +67,7 @@ def draw(frame,level,width):
         motion=pose(c,tt,keys);r=radius*(1 if speaker else .88)
         poses[c]=(motion[0]*r,motion[1]*r,motion[3],face)
         amp=book['volume'][frame] if speaker and a<=t<b else 0
-        actor(c,tt,(x,y,r),motion,look,face,amp,.84 if speaker else .71,minimal=c in 'UC')
+        actor(c,tt,(x,y,r),motion,look,face,amp,.84 if speaker else .71,minimal=c in 'UC' or (c=='M' and obj=='hat' and not reaction))
     close=not duo and cue=='click' and t>b-.18
     scale=1.31 if duo else 1.59
     push(ox,oy-22,scale*(.86+.14*zoom(p,0,.1))*(1.19 if close else 1),3*sin(t*3))
