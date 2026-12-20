@@ -90,7 +90,6 @@ jobs:
         part: [0, 1, 2, 3]
     env:
       PART_ID: ${{ matrix.episode }}-${{ matrix.part }}
-      RUNNER_ENVIRONMENT: ${{ runner.environment }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -122,6 +121,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Render this two-chapter block
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
         if: steps.picture.outputs.cache-hit != 'true'
         run: |
           set -euo pipefail
