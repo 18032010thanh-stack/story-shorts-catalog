@@ -13,3 +13,5 @@ Mỗi tập tối thiểu **8 phút**. Nếu các câu chuyện ngắn đã duy�
 [Hướng dẫn sửa, chạy và xử lý lỗi Map Panic Club](../kit/QUY-TRINH-MAP-PANIC.md)
 
 Phiên bản thư viện của cả phim dài và demo lấy từ [kit/studio-runtime.json](../kit/studio-runtime.json). Cập nhật ghim sau khi workflow thư viện đã qua kiểm tra. Chỉ đổi series/start hoặc series/demo/start khi cần xuất một preview mới.
+
+Với EP02–EP04, luồng ghép lại từ đồng hồ đã ghim chạy khi thay series/timing/start. Luồng này giữ nguyên bản phối đã có và chỉ dựng hình mới. Khi thư viện trên Actions hết hạn, dựng lại từ ZIP gốc 3.6.1 có checksum trong kit/runtime rồi áp dụng code đóng gói hiện hành.

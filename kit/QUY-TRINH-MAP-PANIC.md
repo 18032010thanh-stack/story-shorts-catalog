@@ -52,3 +52,5 @@ Demo [The World Put Tuesday in a Parcel](../series/demo/EP05.txt) chạy bằng 
 Chỉ dùng lại cùng mẫu khi vật là đồ dùng chung hoặc được chuyền tay trong kịch bản. Đồ riêng cần mã vật, người sở hữu và biến thể nhận ra bằng dáng. Đồ nền có thể dùng lại. Các trạng thái quan trọng có mốc lộ và giữ qua cảnh cắt. Khi đổi lời, cập nhật cả takes.csv và kịch bản, kiểm lại đạo cụ, hiệu ứng và góc máy của cue đó.
 
 Lượt dựng lại dùng bản phối và mốc đã ghim, chia theo khối hai chương và dùng lại khối có cùng checksum. Các bước nặng chạy trên GitHub Actions công khai. Kiểm tra code và các khung quanh điểm cắt trước, rồi chờ workflow theo đúng run ID. Đọc [ghi chú 3.6.2](UPDATE-3.6.2.md) để biết quy tắc và giới hạn.
+
+Nếu GitHub báo lỗi workflow và không có job, kiểm tra phạm vi biểu thức trước khi sửa code dựng. runner.environment đặt ở bước cần dùng, tránh env cấp job. check-preview.sh bắt lỗi này ở các workflow hiện hành.

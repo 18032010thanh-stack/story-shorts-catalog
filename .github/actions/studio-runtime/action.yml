@@ -18,11 +18,27 @@ runs:
         print('run_id=' + str(run_id))
         PY
     - uses: actions/download-artifact@v4
+      id: download
+      continue-on-error: true
       with:
         github-token: ${{ github.token }}
         run-id: ${{ steps.library.outputs.run_id }}
         name: Countryballs-Studio-${{ steps.library.outputs.version }}
         path: unpacked
+    - name: Rebuild if the pinned artifact expired
+      if: steps.download.outcome == 'failure'
+      shell: bash
+      env:
+        EXPECTED_STUDIO_VERSION: ${{ steps.library.outputs.version }}
+      run: |
+        set -euo pipefail
+        test "$EXPECTED_STUDIO_VERSION" = 3.6.2
+        sha256sum -c kit/runtime/SHA256SUMS.txt
+        unzip -q kit/runtime/Studio-3.6.1.zip -d reconstructed-studio
+        (cd reconstructed-studio && sha256sum -c --quiet SHA256SUMS.txt)
+        python3 -B kit/package362.py reconstructed-studio
+        if test -d unpacked; then mv unpacked incomplete-studio; fi
+        mv reconstructed-studio unpacked
     - name: Verify Studio version and checksums
       shell: bash
       env:
