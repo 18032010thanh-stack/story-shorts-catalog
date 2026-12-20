@@ -92,4 +92,4 @@ def draw(frame,level,width):
     return shot.makeImageSnapshot()
 cam.draw=draw
 marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
-cam.movie('part'+str(part),0,book['frames'],480 if os.getenv('MODE')=='test' else 1280,3,marks)
+cam.movie('part'+str(part),0,book['frames'],960,3,marks)

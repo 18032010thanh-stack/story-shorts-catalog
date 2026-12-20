@@ -23,22 +23,12 @@ jobs:
         run: |
           set -euo pipefail
           test "${{ github.event.repository.private }}" = false
-          mode=$(cat series/start)
-          case "$mode" in
-            test|preview) echo "MODE=$mode" >> "$GITHUB_ENV" ;;
-            *) exit 1 ;;
-          esac
           echo "RUNNER_ENVIRONMENT=${{ runner.environment }}" >> "$GITHUB_ENV"
+          test "$(cat series/start)" = kokoro-preview
           export PYTHONPATH=kit
           for part in EP02 EP03 EP04; do python3 series/preflight.py "$part"; done
           python3 series/review_code.py
-      - name: Check v4 availability and quota without generating audio
-        if: env.MODE == 'preview'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          RUNNER_ENVIRONMENT: ${{ runner.environment }}
-        run: PYTHONPATH=kit python3 series/eleven.py
-
+          python3 series/kokoro_voice.py --check
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -58,39 +48,32 @@ jobs:
           cp series/{story,objects,atmosphere,paint,scoreboard,draw}.py series/EP0?.txt studio/
           mkdir -p checks build
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core
-          python -m pip install -q -r studio/requirements.txt
+          sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core espeak-ng
+          python -m pip install -q -r studio/requirements.txt kokoro-onnx==0.6.1
 
-      - name: Record EP02 once in ElevenLabs v4
-        if: env.MODE == 'preview'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: PYTHONPATH=kit python -S -u series/eleven.py EP02
-      - name: Draw EP02 and mix its music and effects
-        run: bash series/picture.sh EP02
 
-      - name: Record EP03 once in ElevenLabs v4
-        if: env.MODE == 'preview'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: PYTHONPATH=kit python -S -u series/eleven.py EP03
-      - name: Draw EP03 and mix its music and effects
-        run: bash series/picture.sh EP03
-
-      - name: Record EP04 once in ElevenLabs v4
-        if: env.MODE == 'preview'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: PYTHONPATH=kit python -S -u series/eleven.py EP04
-      - name: Draw EP04 and mix its music and effects
-        run: bash series/picture.sh EP04
-
-      - name: Finish film before adding subtitles and verify playback
+      - uses: actions/cache/restore@v4
+        id: wav-cache
+        with:
+          path: kokoro-wav
+          key: kokoro-cpu-${{ hashFiles('series/kokoro_voice.py') }}-${{ hashFiles('series/takes.csv') }}
+          restore-keys: kokoro-cpu-${{ hashFiles('series/kokoro_voice.py') }}-
+      - name: Generate and verify all 291 WAVs
+        run: PYTHONPATH=kit python -u series/kokoro_voice.py
+      - uses: actions/cache/save@v4
+        if: steps.wav-cache.outputs.cache-hit != 'true'
+        with:
+          path: kokoro-wav
+          key: ${{ steps.wav-cache.outputs.cache-primary-key }}
+      - name: Draw and mix in episode order
+        run: |
+          set -euo pipefail
+          for part in EP02 EP03 EP04; do bash series/picture.sh "$part"; done
+      - name: Assemble film, add subtitles and verify playback
         run: PYTHONPATH=kit:. python -u series/finish.py
       - uses: actions/upload-artifact@v4
-        if: env.MODE == 'preview'
         with:
-          name: EP02-Three-Stories-PREVIEW
+          name: Map-Panic-Club-Kokoro-PREVIEW
           path: delivery/
           if-no-files-found: error
           compression-level: 0

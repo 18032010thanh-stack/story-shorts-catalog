@@ -1,43 +1,42 @@
-"""Score the current part from fresh v4 takes. No subtitles in the picture pass."""
+"""Score the current part from current Kokoro WAVs. No subtitles in the picture pass."""
 from story import *
-import numpy as np,soundfile as sf,subprocess as sp
+import numpy as np,soundfile as sf
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
 ep,part=sys.argv[1:3];part=int(part)
-test=os.environ.get('MODE')=='test'
 data=parse(ep+'.txt')
 rate=24000
 rows=[];aud=[];pos=0
 def silence(d):
     global pos
     n=round(d*rate);aud.append(np.zeros(n,'f'));pos+=n
-for i in (part*2+1,part*2+2):
-    lines=[r for r in data['rows'] if r['chapter']==i]
-    folder=Path('../session')/ep
+manifest = json.loads(Path('../kokoro-voices.json').read_text())
+voice_rows = [item for item in manifest if item['episode'] == ep]
+assert len(voice_rows) == len(data['rows'])
+for i in (part*2+1, part*2+2):
+    lines = [r for r in data['rows'] if r['chapter'] == i]
     silence(.54)
-    if test:
-        lines=lines[:1]
-        x=np.zeros(rate,'f')
-        r=lines[0]
-        r.update(a=pos/rate,b=pos/rate+1,first=True,words=[[w,round(pos/rate+k/len(r['text'].split()),4)] for k,w in enumerate(r['text'].split())])
-    else:
-        doc=json.loads((folder/f'{i}.json').read_text())
-        align=doc['alignment']
-        x=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(folder/f'{i}.mp3'),'-ar','24000','-ac','1','-f','f32le','-']),dtype='<f4')
-        assert np.isfinite(x).all() and np.std(x)>.0001 and len(doc['voice_segments'])==len(lines)
-        x=x*min(2,.107/np.std(x))
-        for j,(r,seg) in enumerate(zip(lines,doc['voice_segments'])):
-            lo,hi=seg['character_start_index'],seg['character_end_index']
-            raw=''.join(align['characters'][lo:hi])
-            start=pos/rate+seg['start_time_seconds']
-            stop=pos/rate+seg['end_time_seconds']
-            assert start<stop<=pos/rate+len(x)/rate+.12 and raw.strip()==r['raw']
-            clean=re.sub(r'\[[^\]]*\]',lambda m:' '*len(m[0]),raw)
-            words=[[m[0],pos/rate+align['character_start_times_seconds'][lo+m.start()]] for m in re.finditer(r'\S+',clean)]
-            assert ' '.join(w for w,t in words)==' '.join(r['text'].split())
-            r.update(a=start,b=stop,first=j==0,words=words)
+    for j, row in enumerate(lines):
+        voice = voice_rows[row['id'] - 1]
+        samples, sr = sf.read(Path('..') / voice['wav'], dtype='float32')
+        assert sr == rate and samples.shape == (voice['frames'],)
+        samples *= min(2, .107 / max(.004, np.std(samples)))
+        start = pos / rate
+        aud.append(samples)
+        pos += len(samples)
+        end = pos / rate
+        tokens = voice['text'].split()
+        weights = [max(2, len(word)) + (3 if word.endswith((',', '.', '?', '!', '…')) else 0) for word in tokens]
+        starts = np.cumsum([0] + weights[:-1]) / sum(weights)
+        timed = [[word, start + float(at) * (end - start)] for word, at in zip(tokens, starts)]
+        row.update(text=voice['text'], cue=voice['cue'], a=start, b=end, first=j == 0, words=timed)
+        if j+1 < len(lines):
+            changed_role = row['cast'][0] != lines[j+1]['cast'][0]
+            gap = .22 if changed_role else .13
+            if row['text'].endswith(('?', '!', '...', '…')):
+                gap += .13
+            silence(gap)
     rows.extend(lines)
-    aud.append(x);pos+=len(x)
-    silence(.8 if i==8 else .28)
+    silence(.8 if i == 8 else .28)
 frames=math.ceil(pos/800);v=np.pad(np.concatenate(aud),(0,frames*800-pos))
 vol=np.clip(np.sqrt((v.reshape(-1,800)**2).mean(1))*6.5,0,1)
 bg=np.zeros(len(v),'f');effects=np.zeros_like(bg)

@@ -2,9 +2,8 @@
 import os,sys,subprocess as sp,json,wave,math,re
 from pathlib import Path
 from dialogue import STYLE,export_srt
-from eleven import PARTS
+PARTS = ('EP02', 'EP03', 'EP04')
 assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted'
-test=os.environ['MODE']=='test'
 out=Path('delivery');out.mkdir(exist_ok=True)
 videos=[];lines=[];total=0;chapters=[]
 with wave.open('mix.wav','wb') as mix:
@@ -23,8 +22,11 @@ with wave.open('mix.wav','wb') as mix:
                 mix.writeframes(seg.readframes(seg.getnframes()))
             videos.append(f"file '{root}/part{i}.mp4'\nduration {frames/30:.9f}\n")
             total+=frames
-assert len(chapters)==24 and len(lines)==(24 if test else 291)
-if not test and total<480*30:raise ValueError('Film shorter than eight minutes')
+assert len(chapters) == 24 and len(lines) == 291
+voice_rows = json.loads(Path('kokoro-voices.json').read_text())
+assert [(r['cue'], r['text']) for _, r in lines] == [(v['cue'], v['text']) for v in voice_rows]
+assert all(abs((r['b'] - r['a']) * 24000 - v['frames']) < .1 for (_, r), v in zip(lines, voice_rows))
+if total<480*30:raise ValueError('Film shorter than eight minutes')
 Path('playlist.txt').write_text(''.join(videos))
 def ff(*args):
     sp.run(['ffmpeg','-y','-v','error','-xerror',*args],check=True)
@@ -64,7 +66,7 @@ for a,b,c,words in caps:
     effect=r'{\1c&H'+bgr+r'&\fscx110\fscy106\t(0,125,\fscx104\fscy100)}'
     ass.append(f'Dialogue: 0,{stamp(a)},{stamp(b)},Talk,,0,0,0,,{effect}{words}')
 Path('dialogue.ass').write_text('\n'.join(ass)+'\n')
-dest=out/'EP02-PREVIEW.mp4'
+dest=out/'Map-Panic-Club-Kokoro-PREVIEW.mp4'
 ff('-i','clean.mp4','-vf','ass=dialogue.ass','-c:v','libx264','-preset','veryfast','-crf','17','-c:a','copy','-movflags','+faststart',dest)
 v,a=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',dest]))['streams']
 assert int(v['nb_frames'])==total and abs(float(a['duration'])-total/30)<.04 and abs(float(v['duration'])-total/30)<.04
