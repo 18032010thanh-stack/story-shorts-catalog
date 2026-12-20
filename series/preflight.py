@@ -9,7 +9,7 @@ assert episode in ['EP02','EP03','EP04']
 inputfile=src/(episode+'.txt')
 book=parse(inputfile)
 assert all(x in registry for x in LIB.values())
-artfiles=[src/'objects.py']+([src/'atmosphere.py'] if episode!='EP02' else [])
+artfiles=[src/'objects.py']+([src/'atmosphere.py'] if episode!='EP02' else [])+([src/'paint.py'] if episode=='EP04' else [])
 keys={n.value for f in artfiles for n in ast.walk(ast.parse(f.read_text())) if isinstance(n,ast.Constant) and isinstance(n.value,str)}
 props={r['prop'] for r in book['rows']}
 assert not props-set(LIB)-keys,props-set(LIB)-keys

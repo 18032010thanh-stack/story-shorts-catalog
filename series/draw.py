@@ -30,6 +30,7 @@ def draw(frame,level,width):
     if duo:side=1 if xy(HOME[lead],origin,k)[0]>0 else -1
     reaction=not duo and not cue and (n%5==0 or (i>0 and events[i-1]['prop']==obj and n%2==0))
     cx=side*(272 if duo else 318);cy=-23 if duo else -63
+    if obj in ('splitrule','tree','globe','warning','water'):reaction=False
     if reaction:cx=0;cy=-38;radius=283
     z=1.;shake=angle=0.
     if cue in ('gasp','slam','snap','splash'):
@@ -70,7 +71,15 @@ def draw(frame,level,width):
     close=not duo and cue=='click' and t>b-.18
     scale=1.31 if duo else 1.59
     push(ox,oy-22,scale*(.86+.14*zoom(p,0,.1))*(1.19 if close else 1),3*sin(t*3))
-    if not reaction:prop(obj,t,p,row)
+    if not reaction:
+        prop(obj,t,p,row)
+        if cue=='zip':
+            gap=66*p
+            poly([(-gap,-146),(gap,-146),(0,110)],navy)
+            for j in range(10):
+                for d in (-1,1):
+                    u=(1-j/10)*gap*d;v=-138+25*j
+                    rec(u-8,v,u+8,v+10,2,'ffe130')
     end()
     end()
     rec(0,0,1920,1080,0,m.rad(960,540,1200,'00041531','00041531','44041531'))

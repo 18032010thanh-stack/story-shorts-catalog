@@ -6,8 +6,8 @@ LIB=dict(mic='microphone/right',phone='phone/USA',files='clipboard/plan',paper='
     clock='clock/day',timer='clock/deadline',sandwich='sandwich/lunch',card='document/flip',
     manual='clipboard/register',ruler='ruler/measure',parcel='parcel/Texas',scanner='scanner/laser',
     truck='truck/Texas',music='music/notes',beret='beret/France',globe='globe/world',pencil='pencil/write')
-ART=set('snow shovel hat laundry rain umbrella fog cloud jar ice skate remote mute tv sign shred rewind tea channel sea buoy fish queue fast sun toast pause freeze battery'.split())
-FX=set('whistle gust click cut gasp slam snap rewind splash fast'.split())
+ART=set('splitrule roller paint warning can ring butter bread crumbs hole drop tree water snow shovel hat laundry rain umbrella fog cloud jar ice skate remote mute tv sign shred rewind tea channel sea buoy fish queue fast sun toast pause freeze battery'.split())
+FX=set('zip swish whistle gust click cut gasp slam snap rewind splash fast'.split())
 def parse(file):
     lines=Path(file).read_text().splitlines()
     assert lines[0].startswith('# ')
