@@ -7,7 +7,7 @@ C snow | [excited] You got my snow day! Happy birthday!
 M hat | Thank you. It's July. My birthday was in March.
 C parcel | I know. I sent it in February. Apparently weather travels by ground.
 M hat | I've been shoveling for an hour. Look at my hat.
-CM shovel | You're holding it upside down.
+CM hat | You're holding it upside down.
 M hat | Exactly. It's the biggest shovel I own.
 C clock | Relax. It's only one day. It'll all be gone by tomorrow morning.
 M snow gust | That's what you said yesterday morning.

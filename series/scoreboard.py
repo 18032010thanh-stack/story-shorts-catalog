@@ -23,6 +23,13 @@ def read(r):
     gain=.072 if 'whisper' in r['raw'] else .126 if 'shout' in r['raw'] else .10
     return x*min(3,gain/max(.004,np.std(x)))
 def groups(r):
+    # Keep short questions together and delay the London reveal until its word.
+    directed={'What does it look like?':['What does it look like?'],
+              'Done. Hey, why did it suggest London?':['Done. Hey,','why did it suggest','London?']}
+    if r['text'] in directed:
+        chunks=directed[r['text']]
+        assert ' '.join(chunks)==r['text']
+        return chunks
     words=r['text'].split();out=[]
     for w in words:
         if not out or len(out[-1].split())>=4 or len(out[-1]+' '+w)>21 or out[-1][-1] in '?!.,':out.append(w)
