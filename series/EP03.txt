@@ -1,0 +1,105 @@
+# Every Country Swapped Weather
+## One day of snow
+M snow gust | [shivering] Canada? How do you turn it off?
+C phone | Turn what off?
+M shovel | The sky. It's been dropping little pieces of your country into my breakfast.
+C snow | [excited] You got my snow day! Happy birthday!
+M hat | Thank you. It's July. My birthday was in March.
+C parcel | I know. I sent it in February. Apparently weather travels by ground.
+M hat | I've been shoveling for an hour. Look at my hat.
+CM shovel | You're holding it upside down.
+M hat | Exactly. It's the biggest shovel I own.
+C clock | Relax. It's only one day. It'll all be gone by tomorrow morning.
+M snow gust | That's what you said yesterday morning.
+## Return to sender
+C paper | Oh dear. I checked the little box that says annual plan.
+M snow | Once a year would be fine. Read the line underneath it.
+C paper | [quietly] Every day. For a year.
+M sun | You know what? I'll send you my sunshine. You can use it to melt this stuff.
+C phone | Okay. Put Canada in the address field. Make sure it's the one with a leaf.
+M scanner click | Done. Hey, why did it suggest London?
+C phone | Wait. London, Ontario, or...
+B sun gasp | [gasps] There is an enormous yellow object directly above my garden.
+F phone | Is it making a noise?
+B tea | No. But my shadow is back. I haven't seen the little fellow since May.
+FB sun | Britain, that's the sun.
+B tea | Are you absolutely certain? It's standing exactly where the rain should be.
+## Everybody gets a parcel
+J rain splash | My apologies. I believe I have your rain.
+B phone | Can you describe it?
+J umbrella | It's very fine. It comes in sideways. And every time I put my umbrella away...
+J rain splash | [sighs] There it is.
+B tea | That's ours. Don't make eye contact. It takes that as encouragement.
+G fog | Has anyone received a bank of dense fog? We need it for a safety demonstration.
+P fog | What does it look like?
+G files | It's a large gray mass. You can't see anything through it.
+PG fog | [quietly] Could you step a little closer? I can hear you, but...
+GP fog snap | Poland. You're wearing it.
+P fog | I thought my glasses needed cleaning.
+G files | You don't wear glasses.
+P fog | Then whose glasses have I been cleaning?
+## A fair trade
+U mic | As the only country here with perfectly normal weather, I'd like to offer my assistance.
+CU sign | America, there's a cloud following you.
+U cloud | That's a very small cloud. I wouldn't even call it weather.
+UC rain splash | [startled] Ow! Why is the rain warm?
+C tea | That smells like tea.
+B tea | I did try to send back the sunshine. I may have left my cup on the windowsill.
+U cloud | Well, can you take this back? It's getting into my shoes.
+CU cloud | You don't have shoes.
+U tea | I know. That's how much tea there is.
+M shovel | Could we please fix the snow before we start serving refreshments?
+J scanner | The weather exchange has a help page. It says we can reverse the deliveries.
+M phone | Great. What's the catch?
+J paper | We have to return each item in its original condition.
+## Original condition
+B sun | I've got a problem. I used some of the sunshine.
+M phone | How much did you use?
+B laundry | Two loads of laundry. A picnic. About eleven minutes of sitting on a wall.
+F sun | And a whole afternoon telling everyone you thought it was too hot.
+B laundry | Well, that's part of the experience.
+J umbrella | My rain's in seventeen umbrellas, three train stations and a sock.
+P fog | I put all of Germany's fog in a jar.
+GP jar | Excellent. Where's the jar?
+P fog | [hesitates] Somewhere in the fog.
+M snow | My snow is still here. Every single bit of it.
+C phone | That's good. We can start with yours.
+M ice | Except for the part I turned into a little ice rink.
+C skate slam | [excited] You made a rink?
+## The last patch
+M skate | My neighbors helped. We put up lights, we made a scoreboard...
+M hat | And this is the trophy. I washed it first.
+C skate | Could you keep it frozen until Saturday? Just asking for a friend.
+M ice | Canada. The whole point of this call was to get my sunshine back.
+C sign | [quietly] My friend understands.
+U clock | Hang on. You all got packages. Did anybody actually read the labels?
+J scanner click | Mine says borrowed weather. Please forward when finished.
+G paper | Forward. We don't need to reverse anything. We just need to finish the route.
+P jar | Found the jar!
+GP fog splash | Why did you open it?
+P jar | I had to check it was the right fog.
+## The relay
+G clock | At noon, everyone passes their weather to its proper owner. One at a time.
+J rain | Britain, your rain is leaving the station. Please stand behind the yellow line.
+B umbrella splash | [relieved] Ah. There it is. Cold down the back of the neck. Perfect.
+B sun | Mexico, I'm sending your sunshine. I tucked in a photograph of the picnic.
+M sun | Oh, that feels good. Wait. My rink!
+M ice | The edges are melting. Canada, how fast can you take the snow?
+C shovel | I've got a truck, two buses and a guy who owes me a favor.
+M skate | And the middle of the rink?
+C sign | Leave that to my friend.
+U cloud | Before you finish, would somebody please collect the tea cloud?
+B tea | I'm afraid that's a two-person job.
+U cloud | Why?
+B tea | One to pour. One to ask if you'd like milk.
+## Saturday
+M sun | Saturday morning. Sunshine, blue skies, and not a single snowdrift in sight.
+M hat | I have to admit, I miss the rink a little.
+C parcel | [cheerfully] Good thing you kept the trophy. I brought the rest of it back.
+M ice | How did you get a sheet of ice all the way down here without it melting?
+C truck | A refrigerated truck. The driver wanted to play goalie.
+M skate | So who's this mysterious friend you kept talking about?
+C skate | [softly] Me. I haven't been invited to a birthday party in a while.
+M hat | Well then. Happy extremely late birthday to me. You're on my team.
+G fog | Excuse me. Has anybody seen our referee?
+P jar whistle | [whispers] I can hear a whistle in the jar.

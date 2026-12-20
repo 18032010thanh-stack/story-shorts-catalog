@@ -66,7 +66,14 @@ for r in rows:
     t=r['a'];fx=r['fx']
     if r['first']:
         for j in range(3):tone(effects,t-.42+.11*j,330*1.26**j,.22,.059)
-    if fx:
+    if fx=='whistle':
+        for offset in (0,.18):tone(effects,r['b']+.04+offset,1850,.22,.058,.06)
+    elif fx=='gust':
+        u=np.arange(int(.61*rate))/rate
+        a0=max(0,int((t-.16)*rate))
+        air=np.random.default_rng(r['id']).normal(size=len(u))
+        effects[a0:a0+len(u)]+=.18*np.sin(u*5)*np.convolve(air,np.ones(31)/31,'same')
+    elif fx:
         hz={'click':990,'cut':690,'gasp':220,'slam':92,'snap':1450,'rewind':1100,'splash':310,'fast':720}.get(fx,470)
         t=r['b'] if fx in ('click','cut') else t+.09
         for j in range(4 if fx in ('rewind','splash','fast') else 2):

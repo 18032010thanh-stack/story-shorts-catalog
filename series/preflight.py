@@ -16,3 +16,10 @@ assert not props-set(LIB)-keys,props-set(LIB)-keys
 assert all(max(map(len,r['text'].split()))<=20 for r in book['rows'])
 assert len({r['id'] for r in book['rows']})==len(book['rows'])
 print(summary(inputfile))
+# Keep review worksheets and the exact file handed to the muxer aligned.
+import csv
+rows=list(csv.reader((src/episode/'direction.csv').open(encoding='utf-8-sig')))
+assert len(rows)==len(book['rows'])+1
+assert all(q[-1]==r['text'] for q,r in zip(rows[1:],book['rows']))
+assert (src/episode/'Script.md').read_text().count('## ')==len(book['chapters'])
+assert "summary(ep+'.txt')" in (src/'join.py').read_text()

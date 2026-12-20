@@ -4,7 +4,47 @@ from story import LIB
 box=m.boxy;dot=m.dot;label=m.label;shape=m.shape2
 gold='ffcb43';cyan='2fefde';red='fa4756';navy='203157';paper='fffae6'
 def prop(k,t,p,r):
-    if k in LIB:return draw_model(LIB[k],t,p)
+    if k in LIB:
+        if k in ('manual','files','paper','card'):
+            if k=='files':box(-126,-102,115,145,9,gold)
+            push(0,12*sin(7*t) if r['fx']=='rewind' else 0,1,5*sin(4*t))
+            box(-111,-142,111,130,7,paper,6)
+            h={'manual':'MANUAL','files':'FILING','paper':'NOTE','card':'MEETINGS'}[k]
+            label(h,0,-77,32,navy)
+            for i in range(5):line((-73,-33+i*25),(74-(i%3)*18,-33+i*25),navy,4)
+            if k=='card':
+                line((-80,-59),(82,89),red,11);line((82,-59),(-80,89),red,11)
+            end();return
+        if k in ('clock','timer'):
+            dot(0,0,122,navy);dot(0,0,108,paper)
+            for j in range(12):
+                push(0,0,1,j*30);line((0,-96),(0,-83),navy,7);end()
+            push(0,0,1,p*360);line((0,0),(0,-74),red,8);end()
+            line((0,0),(48,17),navy,10);dot(0,0,9,gold)
+            if k=='timer':
+                box(-75,68,75,124,10,navy);label('05 MIN' if r['chapter']==2 else '00:00',0,105,28)
+            return
+        if k=='phone':
+            box(-72,-127,72,134,19,navy,7);rec(-58,-106,58,95,10,'087ac2')
+            dot(0,2,38,cyan);line((-17,6),(10,28),navy,12)
+            line((-20,-6),(-17,7),navy,14);line((10,27),(21,18),navy,14)
+            label('CALL',0,-58,24);disk(0,114,9,W)
+            for side in [-1,1]:
+                for j in range(2):
+                    u=side*(92+22*j);path(P().moveTo(u,-45).quadTo(u+side*(38+13*sin(t*17)),0,u,45),gold,8)
+            return
+        if k=='parcel':
+            box(-131,-87,131,104,8,'d8a16a',7);rec(-19,-82,19,99,0,'ffd69e')
+            box(-92,-48,92,56,5,paper)
+            label('ON ICE' if r['chapter']==8 else 'SNOW DAY',0,1,27,navy)
+            for j in range(24):line((-69+j*6,15),(-69+j*6,39),navy,1+j%4)
+            return
+        if k=='truck':
+            box(-148,-79,48,63,8,'e6fcff',7);box(49,-36,136,63,8,red)
+            rec(64,-22,121,13,3,'97def7');label('ICE',-52,12,48,navy)
+            for x in (-94,90):dot(x,65,32,navy);dot(x,65,14,W)
+            return
+        return draw_model(LIB[k],t,p)
     if k in ('remote','rewind','channel','fast','pause'):
         push(0,0,1,-10)
         box(-91,-172,91,174,26,navy,7)
@@ -30,7 +70,7 @@ def prop(k,t,p,r):
         elif k=='queue':
             label('PLAYBACK',0,-36,29,cyan);label('812' if r['chapter']==5 else 'REPLAY',0,30,50)
         else:
-            label('MY TURN?' if r['chapter']>5 else 'SHHH...',0,8,43,K)
+            label(('MY TURN?' if r['chapter']>5 else 'SHHH...') if 'friend' not in r['text'] else 'SATURDAY?',0,8,38,K)
     elif k=='battery':
         for j in [-1,1]:
             push(j*64,16*sin(t*5+j),1,12*j);box(-23,-119,23,-82,4,W)
@@ -45,6 +85,8 @@ def prop(k,t,p,r):
         if k=='fish':
             shape([(-56,0),(-146,-68),(-146,68)],gold);oval(0,0,102,68,'f58425');oval(0,0,102,68,K,7)
             dot(54,-14,17,W);disk(60,-14,7,K)
+            if 'Philippe.' in r['text']:
+                push(125+14*abs(sin(t*11)),26,1,-18);box(-33,-17,47,17,5,navy);rec(18,-14,42,14,2,gold);end()
             for j in range(3):disk(112+10*j,-35-36*((j+t)%3),12-2*j,'c0ffffff')
         elif k=='buoy':
             oval(0,0,106,106,red,54);oval(0,0,135,135,K,7);oval(0,0,78,78,K,7)
@@ -59,4 +101,6 @@ def prop(k,t,p,r):
         dot(0,0,91,gold,6)
     elif k=='toast':m.bread(0,0,2.45)
     elif k=='freeze':box(-144,-92,144,92,13,navy);label('PAUSED',0,15,48,cyan)
-    else:raise ValueError(k)
+    else:
+        from atmosphere import local_object
+        local_object(k,t,p,r)

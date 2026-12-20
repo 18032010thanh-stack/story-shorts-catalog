@@ -27,6 +27,7 @@ jobs:
           test "${{ github.event.repository.private }}" = false
           episode=$(cat series/selected)
           PYTHONPATH=kit python3 series/preflight.py "$episode"
+          python3 series/review_code.py
           echo "episode=$episode" >> "$GITHUB_OUTPUT"
   draw:
     if: "!contains(github.event.head_commit.message, '[join-ep02]')"

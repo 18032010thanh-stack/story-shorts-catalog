@@ -28,7 +28,9 @@ def draw(frame,level,width):
         radius=169
     side=1 if (n//3+row['chapter'])%2 else -1
     if duo:side=1 if xy(HOME[lead],origin,k)[0]>0 else -1
+    reaction=not duo and not cue and (n%5==0 or (i>0 and events[i-1]['prop']==obj and n%2==0))
     cx=side*(272 if duo else 318);cy=-23 if duo else -63
+    if reaction:cx=0;cy=-38;radius=283
     z=1.;shake=angle=0.
     if cue in ('gasp','slam','snap','splash'):
         z,shake,angle=lens(t,[(a+.1,'shock' if cue!='snap' else 'snap')],3)
@@ -42,11 +44,14 @@ def draw(frame,level,width):
         background(ep,row,t,p,cx,cy,origin,k)
     ox=cx+side*(480 if duo else 383);oy=-54+16*sin(4*t)
     poses={}
+    if ep=='EP02' and obj=='sea':
+        for j in range(11):disk(52*j-259,30+sin(t*6+j)*15,51,'b132dbff')
     m.caller=cast[-1];m.tall=False;m.reaction=n%5;m.length=b-a
     for c in reversed(cast):
         speaker=c==lead
         x,y=xy(HOME[c],origin,k)
         look=xy(HOME[cast[1] if speaker else lead],HOME[c],k) if duo else (ox-x,oy-y)
+        if reaction:look=(-250*side,75*sin(5*t))
         face=CAST[c][1]
         if '?' in say and speaker:face='doubt'
         if cue in ('gasp','splash','slam') or '!' in say:face='stern' if speaker and cue=='slam' else 'panic'
@@ -65,7 +70,8 @@ def draw(frame,level,width):
     close=not duo and cue=='click' and t>b-.18
     scale=1.31 if duo else 1.59
     push(ox,oy-22,scale*(.86+.14*zoom(p,0,.1))*(1.19 if close else 1),3*sin(t*3))
-    prop(obj,t,p,row);end()
+    if not reaction:prop(obj,t,p,row)
+    end()
     end()
     rec(0,0,1920,1080,0,m.rad(960,540,1200,'00041531','00041531','44041531'))
     if row['first'] and t<a+1.7:
@@ -76,7 +82,7 @@ def draw(frame,level,width):
         for q in range(3):rec(0,(t*640+q*387)%1080,1920,(t*640+q*387)%1080+11,0,'40ffffff')
     text.draw(m.g,t)
     assert m.g.getSaveCount()==1
-    if width==960:monitor.frame(frame,n,lead,(cast,k,cx),poses,obj)
+    if width==960:monitor.frame(frame,n,lead,(cast,k,cx),poses,None if reaction else obj)
     return shot.makeImageSnapshot()
 cam.draw=draw
 marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
