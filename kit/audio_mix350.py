@@ -3,7 +3,7 @@ import numpy as np, math, json, re, os, subprocess as sp
 assert os.getenv('RUNNER_ENVIRONMENT')=='github-hosted'
 from dialogue import export_srt
 from audio350 import Bank,stamp
-bank=Bank()
+voice_clip_bank=Bank()
 rate=32000
 out=Path('timed');out.mkdir(exist_ok=True)
 names=dict(zip('USA Canada Mexico UK Germany Poland France Russia Belarus China Japan South_Korea North_Korea'.split(),'UCMBGPFRYXJDK'))
@@ -20,7 +20,7 @@ for scene,(title,parts) in enumerate(script,1):
     chapters.append([clock/rate,title]);silence(.9 if scene==1 else .48)
     for idx,(c,raw) in enumerate(parts):
         n=len(lines)+1
-        x,scale,seg,a,text=bank.get(scene,idx,n,c,raw)
+        x,scale,seg,a,text=voice_clip_bank.get(scene,idx,n,c,raw)
         start=seg['start_time_seconds'];ci=seg['character_start_index']
         clean=re.sub(r'\[[^]]+\]',lambda m:' '*len(m[0]),text)
         # Add intentional reaction holds only at sentence boundaries.
@@ -66,5 +66,5 @@ export_srt(captions,out/'EP01.en.srt')
 print(frames,t,len(captions),chapters)
 
 (out/'lock.json').write_text(json.dumps(stamp(out),indent=2))
-(out/'reuse.json').write_text(json.dumps(dict(lines=len(bank.used),hits=bank.hits)))
-print('Reused dry clips:',len(bank.hits),'of',len(bank.used))
+(out/'reuse.json').write_text(json.dumps(dict(lines=len(voice_clip_bank.used),hits=voice_clip_bank.hits)))
+print('Reused dry clips:',len(voice_clip_bank.hits),'of',len(voice_clip_bank.used))
