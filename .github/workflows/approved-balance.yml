@@ -1,52 +1,56 @@
-name: EP02 approved v4 recording
+name: EP02 assemble recorded v4 dialogue
 on:
   push:
     branches: [production/ep02-04]
-    paths: [series/batch-641]
+    paths: [series/delivery-85]
 permissions:
   contents: read
+  actions: read
 jobs:
-  voice:
+  deliver:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          persist-credentials: false
-      - name: Validate script and review code
-        run: |
-          set -eu
-          test "${{ github.event.repository.private }}" = false
-          export PYTHONPATH=kit
-          python3 -B series/preflight.py EP02
-          python3 -B series/review_code.py
-      - name: Record approved lines once
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          RUNNER_ENVIRONMENT: ${{ runner.environment }}
-        run: PYTHONPATH=kit python3 -B -S series/current_credit.py
-      - uses: actions/upload-artifact@v4
-        if: always()
+          github-token: ${{ github.token }}
+          run-id: 50646096254
+          name: EP02-v4-voices
+          path: first
+      - uses: actions/download-artifact@v4
         with:
+          github-token: ${{ github.token }}
+          run-id: 50646376039
           name: EP02-v4-next
-          path: takes/
-          retention-days: 90
-          if-no-files-found: warn
-      - name: Check audio and assemble continuous lines 65 through 82
+          path: next
+      - name: Assemble in script order
         run: |
           set -eu
           if ! command -v ffmpeg; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
-          cd takes/EP02
+          mkdir -p delivery/originals
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,shutil
+          dest=Path('delivery/originals')
+          lines=[]
+          for part in ['first','next']:
+              folder=Path(part)/'EP02'
+              lines+=json.loads((folder/'lines.json').read_text())
+              for src in folder.glob('L*'):shutil.copy(src,dest/src.name)
+          lines.sort(key=lambda r:r['line'])
+          assert [r['line'] for r in lines]==[*range(1,83),87,89,99]
+          (dest/'lines.json').write_text(json.dumps(lines,indent=2))
+          PY
+          cd delivery/originals
           for f in L*.mp3; do
-            ffmpeg -v error -xerror -i "$f" -f null -
-            if [[ $f != L087* ]]; then echo "file '$f'" >> list.txt; fi
+            if [[ $f != L087* && $f != L099* ]]; then echo "file '$f'" >> list.txt; fi
           done
-          mkdir ../../listen
-          ffmpeg -v error -xerror -f concat -safe 0 -i list.txt -c:a copy ../../listen/EP02-L065-L082.mp3
-          cp L087-L089.mp3 ../../listen/EP02-L087-and-L089.mp3
-          ffprobe -v error -show_entries format=duration ../../listen/EP02-L065-L082.mp3
+          ffmpeg -v error -xerror -f concat -safe 0 -i list.txt -c:a copy ../EP02-L001-L082.mp3
+          ffmpeg -v error -xerror -i ../EP02-L001-L082.mp3 -f null -
+          ffprobe -v error -show_entries format=duration ../EP02-L001-L082.mp3
+          cp L087-L089.mp3 ../EP02-L087-and-L089.mp3
+          cp L099-L099.mp3 ../
       - uses: actions/upload-artifact@v4
         with:
-          name: EP02-v4-listen-next
-          path: listen/
+          name: EP02-v4-85-lines
+          path: delivery/
           retention-days: 90
