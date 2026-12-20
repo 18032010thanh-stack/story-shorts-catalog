@@ -1,5 +1,6 @@
 from world import *
 from objects import box,dot,label,shape,gold,cyan,red,navy,paper
+from prop_timing import zip_visible
 wet='fa3878';dry='ffe35a'
 def trail(r,t,p,x,y,origin,k):
     # Geographic anchors stay fixed even when the camera cuts to the other side.
@@ -26,21 +27,19 @@ def trail(r,t,p,x,y,origin,k):
         for j in range(6):line((u-.67*z,v+(j-2.5)*z*.16),(u+.67*z,v+(j-2.5)*z*.16),'965337',6)
         oval(u,v,z*.61,z*.55,'30181a',18)
     path(path0,navy,26);path(path0,wet if stage<7 else dry,15)
-    if stage<4 or (r["fx"]=="zip" and t>=r["prop_timing"][0]):
+    if stage<4 or zip_visible(r,t):
         cx,cy=pt(*HOME[who])
         curve=P().moveTo(ax,ay).cubicTo(ax-80,ay+146,cx-80+bob,cy+300,cx,cy+132)
         path(curve,navy,23);path(curve,wet,14)
         for j in range(5):disk(cx+72*sin(j+1)+bob,cy+155+j*14,9-j*.9,wet)
-    if r['fx']=='zip' and t>=r['prop_timing'][0]:
+    if zip_visible(r,t):
         p=min(1,(t-r['prop_timing'][0])/.9)
         for j in range(17):
             for sign in [-1,1]:
                 u=x+sign*(23+max(0,p*18-j)*14)
                 box(u-26,y-575+65*j+sign*13,u+26,y-550+65*j+sign*13,4,gold)
         box(x-38,y-610+1200*p,x+38,y-530+1200*p,14,navy)
-    if stage==8 and who=='P' and r.get('cue') not in {'C08L008','C08L010','C08L012'}:
-        u,v=pt(*HOME['P'])
-        for j in range(8):box(u-44+54*(j%2),v-320+32*j,u-4+54*(j%2),v-296+32*j,4,gold)
+
 def paint_object(k,t,p,r):
     if k=='water':
         shape([(-90,-111),(90,-111),(67,115),(-67,115)],'cbffff',8)

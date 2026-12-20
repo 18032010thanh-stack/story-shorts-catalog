@@ -73,3 +73,9 @@ def active_prop(row, time):
         return row['prop']
     at, before, after = plan
     return after if time >= at else before
+
+
+def zip_visible(row, time):
+    """Only the authored reveal can open the map zipper."""
+    timing = row.get('prop_timing')
+    return row['fx'] == 'zip' and timing is not None and active_prop(row, time) == 'globe'

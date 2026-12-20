@@ -29,3 +29,20 @@ Các mục trên dựa trên commit và nhật ký chạy. Chưa đo mức tiế
 Khi đối thoại, giữ thân gần mặt đất. Nghiêng nhẹ theo người nghe, nén thân ít khi nhấn từ và cho người nghe gật chậm hơn. Nhảy cao dành cho hoảng hốt, phấn khích và thông báo bất ngờ. Dấu hỏi hoặc dấu chấm than đơn lẻ không điều khiển cú nhảy.
 
 Demo [The World Put Tuesday in a Parcel](../series/demo/EP05.txt) chạy bằng workflow motion-demo.yml. Bản demo 3 phút dùng phụ đề và mốc hình đặt sẵn để duyệt chuyển động. Workflow không cần tạo giọng.
+
+## Tránh lặp lại lỗi đạo cụ
+
+- Viết từ khóa, trạng thái trước và sau khi lộ, và trạng thái cần giữ ở lần cắt tiếp theo. Camera phản ứng vẫn phải giữ vật nếu cú đùa phụ thuộc vào vật. Hiệu ứng tiếng cũng phải đợi cùng mốc.
+- Chạy check-preview.sh để khớp ID, thứ tự thoại, từ khóa và các trường hợp từng sai. Bước thử hình gọi trình dựng ở hai phía của từ khóa và điểm cắt. Khi nghi ngờ độ trễ thực tế, chỉ xem đoạn cần kiểm sau khi đã kiểm tra code và mốc phụ đề.
+- Khi sửa lỗi có khả năng lặp lại, thêm một ca kiểm tra có thể thất bại nếu lỗi quay lại. Ví dụ răng khóa trên bản đồ chỉ được hiện sau từ “unzipping”. Ở thoại thường, tránh đưa nhảy mạnh trở lại khi chỉ có dấu hỏi hoặc dấu chấm than.
+- Giữ nguồn WAV theo ID và không tái tạo giọng khi chỉ sửa camera hay đạo cụ. Không đánh đồng bài thử ít khung hình hoặc gói thư viện với một preview mới đã duyệt.
+
+## Theo dõi GitHub Actions theo nhu cầu
+
+1. Sau khi đẩy commit, ghi commit và run ID đúng workflow. Theo dõi run đó, không dùng run mới nhất của cả nhánh để kết luận.
+2. Trong lúc máy chạy, làm phần khác hoặc dùng `bash series/github-run.sh RUN_ID --wait`. Chế độ chờ kiểm cách nhau 90 giây. Khi chỉ cần một lần cập nhật, gọi lệnh không có `--wait`.
+3. Nếu thất bại, xem tên bước và ID job từ lệnh, rồi mở `gh run view RUN_ID --job JOB_ID --log-failed`. Sửa nguyên nhân ở nguồn và chỉ chạy lại phần cần thiết. Không lặp lại lần dựng đang chạy. Nếu dùng artifact lại, đối chiếu phiên bản, commit và checksum trước.
+4. Nếu thành công, đọc summary, lấy link artifact và kiểm tra tệp giao. Với MP4 mở trực tiếp trong trình duyệt, thử yêu cầu Range ở giữa tệp và xác nhận HTTP 206 cùng Content-Range.
+5. Cập nhật thư viện, quy tắc hoặc tài liệu qua workflow bảo trì riêng. Chỉ đổi series/start khi cần một preview phim mới. FINAL luôn đợi duyệt.
+
+[Phiên bản bảo trì 3.6.1](UPDATE-3.6.1.md)

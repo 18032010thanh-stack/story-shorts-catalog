@@ -1,11 +1,11 @@
-from math import hypot
+from math import hypot, ceil
 from cinema import *
 import cinema as cam
 from cast340 import CAST,performance
 from objects import prop,navy
 from speech_motion import speech_pose, startled
 from camera_plan import layout, dip_opacity
-from prop_timing import active_prop
+from prop_timing import active_prop, zip_visible
 ep=book['project']['name']
 part=int(sys.argv[1])
 events=book['rows']
@@ -102,7 +102,7 @@ def draw(frame,level,width):
     push(ox,oy-22,scale*(.86+.14*zoom(p,0,.1))*(1.19 if close else 1),3*sin(t*3))
     if obj is not None and (managed or not reaction):
         prop(obj,t,p,row)
-        if cue=='zip' and obj=='globe':
+        if zip_visible(row,t):
             opening=clip((t-row['prop_timing'][0])/.9)
             gap=66*opening
             poly([(-gap,-146),(gap,-146),(0,110)],navy)
@@ -129,12 +129,32 @@ def draw(frame,level,width):
         rec(0,0,1920,1080,0,f'{opacity:02x}07101c')
     assert m.g.getSaveCount()==1
     return shot.makeImageSnapshot()
+def check_prop_frames():
+    checked = set()
+    for i, row in enumerate(events):
+        if 'prop_timing' not in row:
+            continue
+        at, _, _ = row['prop_timing']
+        key_times = [at, *(row[key] for key in ('bench_at', 'bakery_at') if key in row)]
+        frames = [ceil(mark * 30) + delta for mark in key_times for delta in (-1, 1)]
+        frames.extend((ceil(row['a'] * 30) - 1, ceil(row['a'] * 30)))
+        if i + 1 < len(events):
+            cut = ceil(events[i + 1]['a'] * 30)
+            frames.extend((cut - 1, cut))
+        for frame in sorted(set(frames)-checked):
+            if 0 <= frame < book['frames']:
+                try:
+                    draw(frame,3,480)
+                except Exception as exc:
+                    raise RuntimeError(f"{ep} {row['cue']} prop check at frame {frame}") from exc
+                checked.add(frame)
+    return len(checked)
+
+
 cam.draw=draw
-for row in events:
-    if 'prop_timing' not in row:
-        continue
-    at, before, after = row['prop_timing']
-    for when in {max(row['a'],at-.08), min(row['b']-.04,at+.08)}:
-        draw(min(book['frames']-1,round(when*30)),3,480)
-marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
-cam.movie('part'+str(part),0,book['frames'],width,3,marks)
+checked = check_prop_frames()
+if '--check-props' in sys.argv[2:]:
+    print(f'{ep}: {checked} prop and cut frames drawn')
+else:
+    marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
+    cam.movie('part'+str(part),0,book['frames'],width,3,marks)

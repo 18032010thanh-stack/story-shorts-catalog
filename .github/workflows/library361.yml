@@ -1,0 +1,82 @@
+name: Countryballs Studio 3.6.1 • library checks
+on:
+  push:
+    branches: [production/ep02-04]
+    paths: [kit/UPDATE-3.6.1.md]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check production input
+        run: |
+          set -euo pipefail
+          test "${{ github.event.repository.private }}" = false
+          bash series/check-preview.sh
+          bash -n series/github-run.sh
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50651425721
+          name: Countryballs-Studio-3.6.0
+          path: library
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify base and package 3.6.1
+        run: |
+          set -euo pipefail
+          (cd library && sha256sum -c --quiet SHA256SUMS.txt)
+          python3 -B kit/package361.py library
+          (cd library && sha256sum -c --quiet SHA256SUMS.txt)
+      - name: Draw only the affected prop boundaries from packaged code
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          cp -r library/.agents/skills/countryballs-github/assets/studio studio
+          cp library/NightDesk/{art340,catalog,cast340}.py studio/
+          cp library/Film/{draw,story,objects,paint,atmosphere,speech_motion,camera_plan,prop_timing}.py studio/
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 fonts-dejavu-core
+          python -m pip install -q -r studio/requirements.txt
+          for episode in EP02 EP03 EP04; do
+            PYTHONPATH=library/NightDesk python -B library/Film/check-props.py "$episode" studio/score.json
+            (cd studio && python -B draw.py 0 --check-props)
+          done
+      - name: Verify MP4 seeks return byte ranges
+        run: |
+          set -euo pipefail
+          mkdir seek-test
+          printf '0123456789' > seek-test/smoke.mp4
+          node --check library/Film/serve-preview.cjs
+          node library/Film/serve-preview.cjs seek-test 3100 &
+          process_id=$!
+          trap 'kill "$process_id"' EXIT
+          response=$(curl -fsS -D seek-test/headers --retry 4 --retry-connrefused -H 'Range: bytes=3-6' http://127.0.0.1:3100/smoke.mp4)
+          test "$response" = 3456
+          grep -q '^HTTP/1.1 206 ' seek-test/headers
+          invalid=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Range: bytes=100-101' http://127.0.0.1:3100/smoke.mp4)
+          test "$invalid" = 416
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Countryballs-Studio-3.6.1
+          path: library/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Summarize the shipped library
+        run: |
+          {
+            echo '### Countryballs Studio 3.6.1'
+            echo 'Đạt checksum, 20 kiểm tra đạo cụ, kiểm tra khung hình theo mốc và tua MP4.'
+            echo 'Artifact tải về là Countryballs-Studio-3.6.1.'
+          } >> "$GITHUB_STEP_SUMMARY"
