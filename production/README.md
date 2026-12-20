@@ -11,3 +11,5 @@ Mỗi tập tối thiểu **8 phút**. Nếu các câu chuyện ngắn đã duy�
 [Workflow công khai](../.github/workflows/series.yml) · [Tài liệu gốc lưu trong lịch sử](https://github.com/18032010thanh-stack/story-shorts-catalog/tree/a3f8eab18c13629364c55f936692c03c51b5ed8e/production)
 
 [Hướng dẫn sửa, chạy và xử lý lỗi Map Panic Club](../kit/QUY-TRINH-MAP-PANIC.md)
+
+Phiên bản thư viện của cả phim dài và demo lấy từ [kit/studio-runtime.json](../kit/studio-runtime.json). Cập nhật ghim sau khi workflow thư viện đã qua kiểm tra. Chỉ đổi series/start hoặc series/demo/start khi cần xuất một preview mới.

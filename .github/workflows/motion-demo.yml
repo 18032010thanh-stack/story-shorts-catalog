@@ -1,4 +1,4 @@
-name: Countryballs Studio 3.6.0 • library and camera preview
+name: Map Panic Club • native 1080p camera demo
 on:
   push:
     branches: [production/ep02-04]
@@ -7,51 +7,22 @@ permissions:
   contents: read
   actions: read
 jobs:
-  library:
+  demo:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check camera wiring and script
+      - name: Check demo code and story
         run: |
-          set -eu
+          set -euo pipefail
           test "${{ github.event.repository.private }}" = false
           bash series/check-preview.sh
           PYTHONPATH=series:kit python3 series/demo/score.py series/demo/EP05.txt --check
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50634967587
-          name: Countryballs-Studio-3.5.0
-          path: library
-      - name: Package Studio 3.6.0
-        run: |
-          set -eu
-          (cd library && sha256sum -c --quiet SHA256SUMS.txt)
-          python3 kit/package360.py library
-          (cd library && sha256sum -c --quiet SHA256SUMS.txt)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Countryballs-Studio-3.6.0
-          path: library/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 90
-  demo:
-    needs: library
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      PYTHONDONTWRITEBYTECODE: '1'
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: Countryballs-Studio-3.6.0
-          path: unpacked
+      - uses: ./.github/actions/studio-runtime
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -60,12 +31,11 @@ jobs:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
         run: |
           set -euo pipefail
-          test "$(cat unpacked/VERSION)" = 3.6.0
-          (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340}.py studio/
-          cp unpacked/Film/{story,objects,speech_motion,camera_plan,prop_timing,draw,export_preview}.py studio/
-          cp unpacked/Film/demo/{score.py,EP05.txt,direction.csv} studio/
+          cp unpacked/Film/{camera_plan,export_preview}.py studio/
+          cp series/{story,objects,speech_motion,prop_timing,draw}.py studio/
+          cp series/demo/{score.py,EP05.txt,direction.csv} studio/
           mkdir -p checks build demo
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core
@@ -78,7 +48,7 @@ jobs:
           cp Map-Panic-Club-demo.en.srt ../demo/
       - uses: actions/upload-artifact@v4
         with:
-          name: Camera-3.6.0-native-1080p-PREVIEW
+          name: Camera-native-1080p-PREVIEW
           path: demo/
           if-no-files-found: error
           retention-days: 60

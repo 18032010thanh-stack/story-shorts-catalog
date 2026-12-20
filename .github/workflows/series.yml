@@ -1,4 +1,4 @@
-name: Countryballs Studio 3.6.0 • One long episode
+name: Map Panic Club • film preview
 on:
   push:
     branches: [production/ep02-04]
@@ -30,29 +30,28 @@ jobs:
             *) exit 1 ;;
           esac
           bash series/check-preview.sh
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 50651425721
-          name: Countryballs-Studio-3.6.0
-          path: unpacked
+      - uses: ./.github/actions/studio-runtime
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Set up Studio
         run: |
           set -euo pipefail
-          test "$(cat unpacked/VERSION)" = 3.6.0
-          (cd unpacked && sha256sum -c --quiet SHA256SUMS.txt)
           cp -r unpacked/.agents/skills/countryballs-github/assets/studio studio
           cp unpacked/NightDesk/{art340,catalog,cast340,director340,motion350}.py studio/
           cp series/{story,objects,atmosphere,paint,scoreboard,draw,speech_motion,prop_timing}.py series/EP0?.txt studio/
-          cp unpacked/Film/camera_plan.py studio/
+          cp unpacked/Film/{camera_plan,export_preview}.py studio/
           mkdir -p checks build
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg libegl1 libgl1 fonts-dejavu-core espeak-ng
           python -m pip install -q -r studio/requirements.txt kokoro-onnx==0.6.1
-
+      - name: Probe affected prop frames before synth and full render
+        run: |
+          set -euo pipefail
+          for episode in EP02 EP03 EP04; do
+            PYTHONPATH=kit python -B series/check-props.py "$episode" studio/score.json
+            (cd studio && python -B draw.py 0 --check-props)
+          done
 
       - uses: actions/cache/restore@v4
         id: wav-cache
@@ -74,7 +73,7 @@ jobs:
       - name: Assemble film, add subtitles and verify playback
         run: |
           set -euo pipefail
-          PYTHONPATH=kit:. python -u series/finish.py | tee preview-result.txt
+          PYTHONPATH=studio:kit:. python -u series/finish.py | tee preview-result.txt
           {
             echo '### Map Panic Club preview'
             tail -n 1 preview-result.txt
