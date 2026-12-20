@@ -1,0 +1,112 @@
+# The World Got One Remote
+## A problem with the volume
+J remote click | [quietly] This should mute the TV.
+U mic cut | And one more thing I think the entire world needs to hear is...
+CU mute gasp | [whispers] That's the first time I've seen him finish a sentence.
+J tv | The TV is still on. Why is the news anchor waving at me?
+CU mute | I'm reading his lips. He wants me to call Japan.
+C card | [dryly] Do you have a button for meetings?
+J remote click | Sorry! Let me put it back.
+U mic slam | [shouts] ...AND THAT'S WHY WE NEED A BIGGER MICROPHONE!
+CU sign | [sighs] I had almost finished my book.
+J manual | The box says universal remote. I think I've been using that word wrong.
+## Five minutes of peace
+U phone | Japan, buddy, I need you to do that again. Just for five minutes.
+J remote | You want me to mute you?
+U clock | At eleven I have to give a speech at the opening of a library.
+C sign | He wrote a speech about the importance of silence. It's forty pages.
+U mic | [proudly] Forty one. I added a moment of reflection.
+J timer click | Okay. I've set a timer. Don't press anything at your end.
+CU mute | Five minutes. Wow. I've never actually heard this room before.
+C paper | There's a little squeak coming from under the table.
+CU sign | Oh, that's your pen. Are you trying to tell me something?
+C paper | [reading] Please stop narrating my silence.
+CU sign | Fair enough.
+## The last button
+G files | Japan, I have an urgent request. I just shredded the wrong document.
+J remote | Is it something I can fix by making you quieter?
+G shred | It was the only copy of my instructions for reassembling the shredder.
+J rewind click | There's a button marked back. I'll give it one tap.
+G files rewind | [relieved] Oh! There it is. I'll just put it safely on the...
+G shred snap | Oh.
+J remote | Did that work?
+G files | The document came back. Unfortunately, so did the decision to shred it.
+J rewind click | Ready? Catch it this time.
+G files rewind | I'll just put it safely on the...
+PG files snap | [excited] Got it! Why were you putting a perfectly good sandwich in there?
+G files | Poland, that is a folder.
+PG sandwich | Then why does it say confidential filling?
+G paper | Filing. One L. Please put down the mustard.
+## Channel two
+B tea | Could you switch me over to the cricket? My TV's only showing the sea.
+J remote | I really should take the batteries out.
+B tea | Just channel two. Nothing can possibly go wrong with channel two.
+J channel click | Two.
+BF sea splash | [gasps] Oh, good heavens. That's very cold.
+FB buoy | Britain? What are you doing in the middle of the English Channel?
+B tea | I asked for channel two. I seem to have got the first one.
+F buoy | Well, don't just float there. Give me your hand.
+BF tea | I can't. This is my last dry biscuit.
+J remote click | I'm switching you back.
+B tea | [relieved] Lovely. The sofa's back. The biscuit's back.
+BF fish splash | France? There's a very small fish in my tea.
+FB fish | His name is Philippe. He takes two sugars.
+## The queue
+C sign | Japan, your timer just went off. I heard the little bell.
+J timer | Good. Is America speaking again?
+CU mute | No. He's holding up a sign. It says, please check the queue.
+J queue | [nervous] Oh. There are eight hundred and twelve messages waiting to play.
+G paper | What did he do, write another speech?
+CU files | Several. And he appears to have continued taking questions.
+J queue | When I muted him, the sound didn't disappear. It went into storage.
+G clock | How much sound are we talking about?
+J queue | The counter says six hours. He's been quiet for five minutes.
+C sign | [whispers] That sounds about right.
+J fast click | Maybe if I play it back at double speed...
+U mic fast | [rushed] Thank you for that excellent question. I have a question about your question.
+G clock | At this rate the library will close before he gets to the opening.
+## A very bad idea
+M remote | There's a little red button at the top. Have you tried that one?
+J remote | Power? We don't know what it's connected to.
+M sun | Turn it off for one second. Count to one. Turn it back on.
+J remote | Mexico, the last time you gave me technical advice I had to buy a new toaster.
+M toast | And how's the new toaster?
+J remote | [reluctantly] It's excellent.
+M toast | You're welcome.
+J manual | Wait. There's a tiny warning on the back. Do not remove batteries during playback.
+G paper | Can you pause it?
+J pause click | I'll try.
+PG freeze | Germany? Why is that folder hanging in the air?
+P sandwich | [whispers] More importantly, is anyone going to finish that sandwich?
+J pause click | Sorry. Everything should be moving again.
+GP files slam | [angry] Poland!
+## A word at a time
+C sign | What if we just let him say one word? Then we let somebody else talk.
+J remote | There's a little round button with a picture of two arrows.
+C sign | That's usually for taking turns. We have one at the ice rink.
+J queue | The display says the next person has to agree to listen.
+CU card | Okay. I'll take the first word.
+U mic click | [softly] Thank...
+CU sign | You're welcome.
+J queue | Look! The counter dropped an hour. Those were all the times he thanked the audience.
+G files | It groups identical remarks. Try the next one.
+B tea | Very well. I consent to one word.
+U mic click | Basically...
+B tea | [deadpan] That was a mistake.
+J queue | We just lost four more hours.
+M clock | Give me the last one. I can take it.
+U mic | [hesitates] Sorry.
+MU sign | You know what? That actually sounded like you.
+## Low battery
+J battery | The queue is empty. Nobody touch anything. I'm taking the batteries out.
+U mic | Hang on. I owe Canada an apology. I didn't realize how often I interrupt.
+CU sign | Well, I was going to say...
+U mic | And the thing about interrupting is, sometimes you feel like you're helping.
+C sign | [sighs] Japan?
+J battery click | Both batteries are out. It's just a piece of plastic now.
+U mic | Anyway, I've made a short list of the things I'm going to do differently.
+CU sign | Could I borrow your microphone for just a second?
+U mic | Oh. Sure.
+C mic | [quietly] I finally got a word in.
+J tv | That's strange. The TV just turned itself off.
+B fish | [whispers] Philippe. Spit out the battery.

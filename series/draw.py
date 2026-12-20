@@ -1,0 +1,88 @@
+from math import hypot
+from cinema import *
+import cinema as cam
+from cast340 import CAST,performance
+from objects import prop
+from director340 import Monitor,review
+from motion350 import suggestions
+from story import parse
+monitor=Monitor(30)
+ep=book['project']['name']
+part=int(sys.argv[1])
+events=book['rows']
+def draw(frame,level,width):
+    t=frame/30
+    i=max(0,bisect_right(starts,t+.00001)-1)
+    row=events[i];n=row['id'];a=row['a'];b=row['b'];p=clip((t-a)/(b-a))
+    cast=row['cast'];lead=cast[0];obj=row['prop'];cue=row['fx'];say=row['text']
+    shot=s.Surface(width,width*9//16);m.g=shot.getCanvas();m.g.scale(width/1920,width/1920);m.g.clear(m.col('1b9afa'))
+    duo=len(cast)==2
+    origin=HOME[lead]
+    k=dict(U=31,C=24,M=43,G=86,B=97,J=76,P=78,F=75,D=119,X=29)[lead]
+    radius=232 if n%4 else 260
+    if duo:
+        other=cast[1]
+        origin=tuple((x+y)/2 for x,y in zip(origin,HOME[other]))
+        h,v=xy(HOME[lead],HOME[other],1)
+        k=min(99,563/max(1,abs(h)),414/max(1,abs(v)),492/max(1,hypot(h,v)))
+        radius=169
+    side=1 if (n//3+row['chapter'])%2 else -1
+    if duo:side=1 if xy(HOME[lead],origin,k)[0]>0 else -1
+    cx=side*(272 if duo else 318);cy=-23 if duo else -63
+    z=1.;shake=angle=0.
+    if cue in ('gasp','slam','snap','splash'):
+        z,shake,angle=lens(t,[(a+.1,'shock' if cue!='snap' else 'snap')],3)
+        shake+=29*sin(58*(t-a))*exp(-4*max(0,t-a)) if t>=a else 0
+    elif cue=='rewind':angle=2.7*sin(9*t);shake=14*sin(35*t)
+    elif row['first']:z=1+.055*(1-zoom(t,a,a+.6))
+    camera(cx,cy,z,shake,angle)
+    m.g.drawImage(m.load(tile(origin,k,0)),-1500,-950,s.SamplingOptions(s.FilterMode.kLinear))
+    if ep!='EP02':
+        from atmosphere import background
+        background(ep,row,t,p,cx,cy,origin,k)
+    ox=cx+side*(480 if duo else 383);oy=-54+16*sin(4*t)
+    poses={}
+    m.caller=cast[-1];m.tall=False;m.reaction=n%5;m.length=b-a
+    for c in reversed(cast):
+        speaker=c==lead
+        x,y=xy(HOME[c],origin,k)
+        look=xy(HOME[cast[1] if speaker else lead],HOME[c],k) if duo else (ox-x,oy-y)
+        face=CAST[c][1]
+        if '?' in say and speaker:face='doubt'
+        if cue in ('gasp','splash','slam') or '!' in say:face='stern' if speaker and cue=='slam' else 'panic'
+        if '[dryly]' in row['raw'] or '[deadpan]' in row['raw']:face='dry'
+        if obj=='mute' and c=='U':face='panic'
+        sign=1 if look[0]>=0 else -1
+        keys=performance(c,speaker,face,row['raw'],a,b,sign)
+        if not speaker and b-a>2.7:keys.append((b-.42,'lean' if n%2 else 'nod',-sign))
+        if cue=='rewind':keys=[(a+.32,'snap',-sign),(a+.94,'reply',sign)]
+        if cue in ('splash','slam') and speaker:keys=[(a+.24,'panic',sign),(a+.92,'recoil',-sign)]
+        tt=a+.2 if obj=='freeze' and not speaker else t
+        motion=pose(c,tt,keys);r=radius*(1 if speaker else .88)
+        poses[c]=(motion[0]*r,motion[1]*r,motion[3],face)
+        amp=book['volume'][frame] if speaker and a<=t<b else 0
+        actor(c,tt,(x,y,r),motion,look,face,amp,.84 if speaker else .71,minimal=c in 'UC')
+    close=not duo and cue=='click' and t>b-.18
+    scale=1.31 if duo else 1.59
+    push(ox,oy-22,scale*(.86+.14*zoom(p,0,.1))*(1.19 if close else 1),3*sin(t*3))
+    prop(obj,t,p,row);end()
+    end()
+    rec(0,0,1920,1080,0,m.rad(960,540,1200,'00041531','00041531','44041531'))
+    if row['first'] and t<a+1.7:
+        title=book['chapters'][row['chapter']-1].upper()
+        rec(36,34,72+len(title)*23,105,18,'e9162848')
+        m.label(title,54+len(title)*11.5,80,30,'fff09a')
+    if cue=='rewind':
+        for q in range(3):rec(0,(t*640+q*387)%1080,1920,(t*640+q*387)%1080+11,0,'40ffffff')
+    text.draw(m.g,t)
+    assert m.g.getSaveCount()==1
+    if width==960:monitor.frame(frame,n,lead,(cast,k,cx),poses,obj)
+    return shot.makeImageSnapshot()
+cam.draw=draw
+marks=[round((r['a']*.56+r['b']*.44)*30) for r in events]
+for r in events:
+    for p in (.09,.5,.94):draw(round(30*(r['a']+(r['b']-r['a'])*p)),3,480)
+print('Frame preflight OK',len(events)*3,flush=True)
+cam.movie('part'+str(part),0,book['frames'],960,3,marks)
+notes=review(monitor.shots)
+Path(f'../checks/acting{part}.json').write_text(json.dumps(dict(notes=notes,moves=suggestions(monitor.shots,notes)),indent=2))
