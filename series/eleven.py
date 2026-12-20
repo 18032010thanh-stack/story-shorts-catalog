@@ -25,7 +25,7 @@ def check(ep=None, *, batch=None):
     assert need==13517,'Recheck budget after script edit'
     if ep:need=sum(len(r['raw']) for part in PARTS[PARTS.index(ep):] for r in script(part)['rows'])
     if batch is not None:
-        assert batch==3201 and ep=="EP02"
+        assert batch in (3201,641) and ep=="EP02"
         need=batch
     x=api('user/subscription')
     model=next((m for m in api('models') if m['model_id']==MODEL),None)
